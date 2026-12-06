@@ -673,10 +673,22 @@ public class KeyboardView extends View {
     }
 
     /* JADX INFO: renamed from: a */
+    private static final float INCOGNITO_HINT_SIZE_DP = 13.0f;
+    private final IncognitoMark mIncognitoHint = new IncognitoMark();
+
     protected void m6277a(Key key, Canvas canvas, Paint paint, KeyDrawParams keyDrawParams) {
         if (key.m6182D() == EnumC0963c.HIDDEN) {
-            // Not in the original app: a long-press action with no on-key hint (the incognito toggle
-            // on the voice key) has neither label nor icon; nothing is drawn for a hidden hint anyway.
+            // Not in the original app: the incognito toggle (long press on the voice key) has no icon
+            // in the icon set. Its hint is a small hat-and-glasses mark drawn where the keyboard key
+            // has its gear: top right corner, in the hint colour.
+            if (key.m6235d() == com.blackberry.inputmethod.core.IncognitoMode.CODE_TOGGLE) {
+                float size = INCOGNITO_HINT_SIZE_DP * getResources().getDisplayMetrics().density;
+                this.mIncognitoHint.layout((key.m6219ae() - this.f4992d) - size, this.mKeyPopupHintLetterPadding, size, 9.0f);
+                // The gear image is itself partly transparent; the same hint colour is toned down here
+                // so that the two hints look alike.
+                int color = keyDrawParams.f6247o;
+                this.mIncognitoHint.draw(canvas, (color & 0x00ffffff) | (((color >>> 24) * 7 / 10) << 24));
+            }
             return;
         }
         m6280a(key, key.m6241f(), key.m6208a(this.mKeyboard.mIconsSet), key.m6182D(), canvas, paint, keyDrawParams);

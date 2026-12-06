@@ -6,10 +6,7 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.preference.PreferenceManager;
@@ -839,45 +836,8 @@ public final class MainKeyboardView extends KeyboardView implements C0950a.a, Ti
 
     // Not in the original app: a faint grey hat-and-glasses mark behind the key labels while incognito
     // mode is on (see IncognitoMode).
-    private static final int PRIVATE_MARK_COLOR = 0x2A808080;
-    private final Paint mPrivateMarkFillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint mPrivateMarkStrokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Path mPrivateMarkHat = new Path();
-    private final Path mPrivateMarkGlasses = new Path();
-    private int mPrivateMarkWidth = -1;
-    private int mPrivateMarkHeight = -1;
-
-    private void updatePrivateMark(int width, int height) {
-        this.mPrivateMarkWidth = width;
-        this.mPrivateMarkHeight = height;
-        // The mark is described on a 100 x 100 grid, then scaled and centred in the view.
-        Path hat = this.mPrivateMarkHat;
-        hat.rewind();
-        hat.moveTo(29.0f, 47.0f);
-        hat.lineTo(37.0f, 17.0f);
-        hat.quadTo(50.0f, 10.0f, 63.0f, 17.0f);
-        hat.lineTo(71.0f, 47.0f);
-        hat.close();
-        hat.addRoundRect(new RectF(6.0f, 46.0f, 94.0f, 54.0f), 4.0f, 4.0f, Path.Direction.CW);
-        Path glasses = this.mPrivateMarkGlasses;
-        glasses.rewind();
-        glasses.addCircle(31.0f, 75.0f, 12.0f, Path.Direction.CW);
-        glasses.addCircle(69.0f, 75.0f, 12.0f, Path.Direction.CW);
-        glasses.moveTo(43.0f, 73.0f);
-        glasses.quadTo(50.0f, 67.0f, 57.0f, 73.0f);
-        float size = Math.min(width * 0.5f, height * 0.8f);
-        float scale = size / 100.0f;
-        Matrix matrix = new Matrix();
-        matrix.setScale(scale, scale);
-        matrix.postTranslate((width - size) / 2.0f, (height - size) / 2.0f);
-        hat.transform(matrix);
-        glasses.transform(matrix);
-        this.mPrivateMarkFillPaint.setStyle(Paint.Style.FILL);
-        this.mPrivateMarkFillPaint.setColor(PRIVATE_MARK_COLOR);
-        this.mPrivateMarkStrokePaint.setStyle(Paint.Style.STROKE);
-        this.mPrivateMarkStrokePaint.setStrokeWidth(5.0f * scale);
-        this.mPrivateMarkStrokePaint.setColor(PRIVATE_MARK_COLOR);
-    }
+    private static final int INCOGNITO_MARK_COLOR = 0x2A808080;
+    private final IncognitoMark mIncognitoMark = new IncognitoMark();
 
     @Override // com.blackberry.inputmethod.keyboard.KeyboardView
     protected void onDrawKeyUnderlay(Key key, Canvas canvas, int keyLeft, int keyTop) {
@@ -887,16 +847,14 @@ public final class MainKeyboardView extends KeyboardView implements C0950a.a, Ti
         }
         int width = getWidth();
         int height = getHeight();
-        if (width != this.mPrivateMarkWidth || height != this.mPrivateMarkHeight) {
-            updatePrivateMark(width, height);
-        }
+        float size = Math.min(width * 0.5f, height * 0.8f);
+        this.mIncognitoMark.layout((width - size) / 2.0f, (height - size) / 2.0f, size, 5.0f);
         // Each key paints its own slice of the mark, so it stays under the labels and survives
         // single-key redraws.
         canvas.save();
         canvas.clipRect(0, 0, key.m6219ae(), key.m6215aa());
         canvas.translate(-keyLeft, -keyTop);
-        canvas.drawPath(this.mPrivateMarkHat, this.mPrivateMarkFillPaint);
-        canvas.drawPath(this.mPrivateMarkGlasses, this.mPrivateMarkStrokePaint);
+        this.mIncognitoMark.draw(canvas, INCOGNITO_MARK_COLOR);
         canvas.restore();
     }
 
