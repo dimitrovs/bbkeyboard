@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android" android:oneshot="false">
+    <item
+        android:duration="120"
+        android:drawable="@drawable/ic_voice_input_btn_active_state1_100dp"/>
+    <item
+        android:duration="120"
+        android:drawable="@drawable/ic_voice_input_btn_active_state2_100dp"/>
+    <item
+        android:duration="120"
+        android:drawable="@drawable/ic_voice_input_btn_active_state3_100dp"/>
+    <item
+        android:duration="120"
+        android:drawable="@drawable/ic_voice_input_btn_active_state4_100dp"/>
+    <item
+        android:duration="120"
+        android:drawable="@drawable/ic_voice_input_btn_active_state3_100dp"/>
+    <item
+        android:duration="120"
+        android:drawable="@drawable/ic_voice_input_btn_active_state2_100dp"/>
+    <item
+        android:duration="120"
+        android:drawable="@drawable/ic_voice_input_btn_active_state1_100dp"/>
+</animation-list>

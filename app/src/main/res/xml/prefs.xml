@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:latin="http://schemas.android.com/apk/res-auto" android:key="english_ime_settings">
+    <PreferenceScreen
+        android:title="@string/multi_language_input_settings_screen_title"
+        android:key="screen_multilanguage_input"
+        android:fragment="com.blackberry.inputmethod.core.multilanguageinput.MultiLanguageInputSettings"/>
+    <PreferenceScreen
+        android:title="@string/settings_screen_correction"
+        android:key="screen_correction"
+        android:fragment="com.blackberry.inputmethod.core.settings.CorrectionSettingsFragment"/>
+    <PreferenceScreen
+        android:title="@string/settings_screen_CKB_gesture"
+        android:key="screen_CKB_gesture"
+        android:fragment="com.blackberry.inputmethod.core.settings.CKBGestureSettingsFragment"/>
+    <PreferenceScreen
+        android:title="@string/settings_screen_preferences"
+        android:key="screen_preferences"
+        android:fragment="com.blackberry.inputmethod.core.settings.PreferencesSettingsFragment"/>
+    <PreferenceScreen
+        android:title="@string/settings_screen_multilingual"
+        android:key="screen_multilingual"
+        android:fragment="com.blackberry.inputmethod.core.settings.MultiLingualSettingsFragment"/>
+    <PreferenceScreen
+        android:title="@string/settings_screen_type_by_swiping"
+        android:key="type_by_swiping"
+        android:summary="@string/settings_screen_type_by_swiping_summary"
+        android:fragment="com.blackberry.inputmethod.core.settings.GestureSettingsFragment"/>
+    <PreferenceScreen
+        android:title="@string/settings_screen_statistics"
+        android:key="screen_statistics"
+        android:fragment="com.blackberry.inputmethod.core.settings.StatsFragment"/>
+    <PreferenceScreen
+        android:title="@string/settings_screen_advanced"
+        android:key="screen_advanced"
+        android:fragment="com.blackberry.inputmethod.core.settings.AdvancedSettingsFragment"/>
+    <PreferenceScreen
+        android:title="@string/settings_screen_slideboard"
+        android:key="screen_slideboard"
+        android:fragment="com.blackberry.inputmethod.core.settings.SlideboardSettingsFragment"/>
+</PreferenceScreen>

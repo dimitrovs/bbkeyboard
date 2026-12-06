@@ -1,0 +1,940 @@
+{
+    "languages": [
+        {
+            "default": true,
+            "language": "zh",
+            "name": "Chinese Simplified",
+            "path": "ldb/Blackberry_1305_r1-17-10-3_ZHsbUNps_GB2312_xt9_big_ALM.ldb",
+            "preinstalled": true,
+            "version": "1902.01"
+        },
+        {
+            "country": "UK",
+            "language": "en",
+            "name": "English (United Kingdom)",
+            "path": "ldb/Blackberry_1305_r1-17_ENubUNUK_xt9_ALM3.ldb",
+            "preinstalled": true,
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "it",
+            "name": "Italian",
+            "path": "ldb/Blackberry_1305_r1-18_ITusUN_xt9_ALM3.ldb",
+            "preinstalled": true,
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "de",
+            "name": "German",
+            "path": "ldb/Blackberry_1305_r1-20_DEusUN_xt9_ALM3.ldb",
+            "preinstalled": true,
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "fr",
+            "name": "French",
+            "path": "ldb/Blackberry_1305_r1-21_FRusUN_xt9_ALM3.ldb",
+            "preinstalled": true,
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "es",
+            "name": "Spanish",
+            "path": "ldb/Blackberry_1305_r1-28_ESusUN_xt9_ALM3.ldb",
+            "preinstalled": true,
+            "version": "1902.01"
+        },
+        {
+            "country": "US",
+            "language": "en",
+            "name": "English (United States)",
+            "path": "ldb/Blackberry_1305_r1-5_ENubUNUS_xt9_ALM3.ldb",
+            "preinstalled": true,
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "en",
+            "name": "English",
+            "path": "ldb/Blackberry_1305_r1-76_ENubUN_xt9_ALM3.ldb",
+            "preinstalled": true,
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "af",
+            "name": "Afrikaans",
+            "path": "af/Blackberry_1305_r1-2_AFlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "dcdff750ad2af395124476844c51b99dfc0bfdaa00085f6cc94652770d4e2b1c",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "am",
+            "name": "Amharic",
+            "path": "am/Blackberry_1305_r1-1_AMlsUN_xt9.zip",
+            "preinstalled": false,
+            "sha256": "36c5337ce4be19379482fbf67a3cce66752a1bdaae4a02f1c9a6f3208e0eb12c",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "be",
+            "name": "Belarusian",
+            "path": "be/Blackberry_1305_r1-2_BElsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "505e71813a037ba6ef66f0c7cc72d5a6519cb9efd69f5046d1797b9a5bc30724",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "bg",
+            "name": "Bulgarian",
+            "path": "bg/Blackberry_1305_r1-4_BGlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "2b257314cb1776c358ecfd242fdf4de08239fcb9d606f58b8f08b7dac350dd4a",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "cs",
+            "name": "Czech",
+            "path": "cs/Blackberry_1305_r1-5_CSlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "4bba3975b3acdc7f1f92764ec9b41fddf0879ef1a7a80c610113a55067110b6a",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "cy",
+            "name": "Welsh",
+            "path": "cy/Blackberry_1305_r1-1_CYlsUN_xt9_2.zip",
+            "preinstalled": false,
+            "sha256": "792c1151c82ae01639dc8119630d77ed517f096c48bd382476096ab737cee834",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "da",
+            "name": "Danish",
+            "path": "da/Blackberry_1305_r1-6_DAusUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "b4533b3c356cf5c475655072a885027cd522cc61e388ca3dbd62b8f16e5b9681",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "el",
+            "name": "Greek",
+            "path": "el/Blackberry_1305_r1-5_ELusUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "1a259791c318bd51bcfb579d16268b74ec16ba4b3f5f3f085ace9ceba4653f54",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "et",
+            "name": "Estonian",
+            "path": "et/Blackberry_1305_r1-4_ETlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "d329a8152f50f8b4586d081f582e6cda2a859e141874a519d57df645b434b316",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "eu",
+            "name": "Basque",
+            "path": "eu/Blackberry_1305_r1-3_EUlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "25a3740e8b538ec387e93ac5fe00fa1f010b356b943bd877a1b80cabe470a521",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "gl",
+            "name": "Galician",
+            "path": "gl/Blackberry_1305_r1-4_GLlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "a9dae2a1566c505326c53f81eedb4bc03dc41d2e4551c45a7d74e66b8050e37a",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "ha",
+            "name": "Hausa",
+            "path": "ha/Blackberry_1305_r1-1_HAlsUN_xt9_2.zip",
+            "preinstalled": false,
+            "sha256": "d100ad4f4b29f9102cf6e0c8a95783e12ceb183e7e700639beb0f454d1046912",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "hr",
+            "name": "Croatian",
+            "path": "hr/Blackberry_1305_r1-4_HRlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "5b933d3920a7076a82f0376705b3935f602efbafd2b397f2095139a7961a8036",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "is",
+            "name": "Icelandic",
+            "path": "is/Blackberry_1305_r1-4_ISlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "441a3f315c110225cdb8c29480b7166fe8758f60dcd6709e236a9ad4537f9333",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "jv",
+            "name": "Javanese",
+            "path": "jv/Blackberry_1305_r1-2_JWlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "ff34fe1df8473eb21c799df9ad29af5c2b2dd5e32ac761893697e4c3600a8781",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "kk",
+            "name": "Kazakh",
+            "path": "kk/Blackberry_1305_r1-2_KKlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "9f59d566f430637a490f8af14875fdbdc52d2f55fc198e41e5750a0274b66586",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "ku",
+            "name": "Kurdish",
+            "path": "ku/Blackberry_1305_r1-1_KUusUN_xt9_2.zip",
+            "preinstalled": false,
+            "sha256": "54e4dd97bfaa896c8d999fe2331b3243ba16c0d13be3fc261a4778d9b1e0225b",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "ln",
+            "name": "Lingala",
+            "path": "ln/Blackberry_1305_r1-1_LNlsUN_xt9_2.zip",
+            "preinstalled": false,
+            "sha256": "6757716dcdff2e13492ccd9ba00a0fba6a2aac4f1b9594ba774b1ad23eea9761",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "lv",
+            "name": "Latvian",
+            "path": "lv/Blackberry_1305_r1-4_LVlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "81a8393d47db4d9d48b8d1936404044fa0c04e12577602505c5c40647235f06b",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "mg",
+            "name": "Malagasy",
+            "path": "mg/Blackberry_1305_r1-1_MGlsUN_xt9_2.zip",
+            "preinstalled": false,
+            "sha256": "4f5e1c98383c15060743ccba1141cfeaa5e9429ca0563c088f776a1dc842c5ed",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "mk",
+            "name": "Macedonian",
+            "path": "mk/Blackberry_1305_r1-2_MKlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "9e9e1f26e473aa38b2e15a6b9b142f9ce97e8c40c5cd3b2e54342c45784ca2f4",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "ms",
+            "name": "Malay",
+            "path": "ms/Blackberry_1305_r1-4_MSlbUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "61fef72f363441edbb35e48efefee1eef2e459eb0afa15604cf5ab8c315165e9",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "nl",
+            "name": "Dutch",
+            "path": "nl/Blackberry_1305_r1-6_NLusUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "f0485ddc933c4e21f95a0fb72bfdd976c8053cf5d1443f1060a8b40e3ee7a7c6",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "nb",
+            "name": "Norwegian",
+            "path": "nb/Blackberry_1305_r1-6_NOusUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "96c65aec83cee9517be73bb7233e06cad9dbe98a6b504a0bd15ef838364ed499",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "pl",
+            "name": "Polish",
+            "path": "pl/Blackberry_1305_r1-6_PLusUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "90fe9c3f8ae14cdf8309cc988963ac9eb4e2d6715cc56e42f8cf7619f55b1558",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "ps",
+            "name": "Pashto",
+            "path": "ps/Blackberry_1305_r1-1_PSlsUN_xt9_2.zip",
+            "preinstalled": false,
+            "sha256": "c173a1700af3b5c23002fe1bcfb1f3133619c0d6c3c112d69d0d1f291ddb1f74",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "sk",
+            "name": "Slovak",
+            "path": "sk/Blackberry_1305_r1-5_SKlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "5f40705227274f68a30285e1e0fc5cf2bacef4c280a7283bcb1e5f8fd4041291",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "sq",
+            "name": "Albanian",
+            "path": "sq/Blackberry_1305_r1-4_SQlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "c749b7b89d694ba3f27f0c0aa232cbec576f8c1b094ce87c78460a1524b8b778",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "sr",
+            "name": "Serbian",
+            "path": "sr/Blackberry_1305_r1-4_SRlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "296e4c7d972800fa1f61f34d8e3e482b7f758609b96d30cc1fdce7fcddb3e4e2",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "st",
+            "name": "Sesotho",
+            "path": "st/Blackberry_1305_r1-1_STlbUN_xt9_2.zip",
+            "preinstalled": false,
+            "sha256": "2edfea9abf08ef76a87e1874015d4e842c54294a8fa2708c4e90ba417052a29e",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "su",
+            "name": "Sundanese",
+            "path": "su/Blackberry_1305_r1-2_SUlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "c2244be594e8f87a45b42bbe4cb335feb149580c299b24f68f5acec24607de40",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "sv",
+            "name": "Swedish",
+            "path": "sv/Blackberry_1305_r1-6_SVusUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "8f6f8b947e35373a4dc1586f57250c6de304e03d9e9b6d4c69b91b4b621da959",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "tt",
+            "name": "Tatar",
+            "path": "tt/Blackberry_1305_r1-1_TTlsUNcyrillic_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "28be1f95188851528e01e983f2520149e0fd1f2fb8410f28285bb53d5b5910a1",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "ug",
+            "name": "Uyghur",
+            "path": "ug/Blackberry_1305_r1-1_UGlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "9ffc26beadb2bba1a69faaec10b84c632c30759be558314125c868c6f42123bd",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "uz",
+            "name": "Uzbek",
+            "path": "uz/Blackberry_1305_r1-1_UZlsUN_xt9_2.zip",
+            "preinstalled": false,
+            "sha256": "fbf2c53336b337f8a96bc5b4cd3027bbac98778d1ca31d8a04e2d7385647c0fb",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "yo",
+            "name": "Yoruba",
+            "path": "yo/Blackberry_1305_r1-1_YOlsUN_xt9_2.zip",
+            "preinstalled": false,
+            "sha256": "10e3b728b5455b0041a79a7a6cde7901ebe679e9864d05a2226ac5dbe1b12d12",
+            "version": "1902.01"
+        },
+        {
+            "country": "ES",
+            "language": "es",
+            "name": "Spanish (Spain)",
+            "path": "es_ES/Blackberry_1305_r1-12_ESusUNES_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "77aa8a790638d7ea90742b2903389a030975c92f5da1857edeb0a6db681fcdf7",
+            "version": "1902.01"
+        },
+        {
+            "country": "419",
+            "language": "es",
+            "name": "Spanish (Latin America)",
+            "path": "es_419/Blackberry_1305_r1-11_ESusUNlatam_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "ad1b53d45b0a67eb140a955f4e9666f73cb897d589768c35c33e63cf83eeb159",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "ru",
+            "name": "Russian",
+            "path": "ldb/Blackberry_1305_r1-10_RUusUN_xt9_ALM3.ldb",
+            "preinstalled": true,
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "pt",
+            "name": "Portuguese",
+            "path": "pt/Blackberry_1305_r1-11_PTusUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "b8d1e5b7ced3b3a34e2824a58d46280c4c60461deaaf54890b033c3ff6ac57cb",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "ar",
+            "name": "Arabic",
+            "path": "ar/Blackberry_1305_r1-12_ARlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "a9ec70814547c692b6524f08d241e8a57104d9a30973bb9a90cc96367e881c50",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "hi",
+            "name": "Hindi",
+            "path": "hi/Blackberry_1305_r1-17_HIlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "d031dffb46b44ef045e0b45c37003d3ea9ec2672d4d98ac53f5acef05bc2eb98",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "ko",
+            "name": "Korean",
+            "path": "ko/Blackberry_1305_r1-31_KOusUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "7fb4c34e4be7a1d1521d21d199ad1d6d31449aedaa342893b9c8de2f22fb4fc9",
+            "version": "1902.01"
+        },
+        {
+            "country": "TW",
+            "language": "zh",
+            "name": "Chinese Taiwan",
+            "path": "zh_TW/Blackberry_1305_r1-15-2-6_ZHtbUNps_Big5HKSCS_bpmf_pinyin_CJ_xt9_bigTW_ALM.zip",
+            "preinstalled": false,
+            "sha256": "ca6f689dcbb7ec60e0564cb879a95b4328b16177a61d0108ae1c2108850913e5",
+            "version": "1902.01"
+        },
+        {
+            "country": "HK",
+            "language": "zh",
+            "name": "Chinese Hongkong",
+            "path": "zh_HK/Blackberry_1305_r1-22-2-5_ZHtbUNps_Big5HKSCS_bpmf_pinyin_CJ_xt9_big_ALM.zip",
+            "preinstalled": false,
+            "sha256": "07b41033cb467fe041f2d9654ad95e62b4774da7814b62418f2eb527f97ffde1",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "az",
+            "name": "Azerbaijani",
+            "path": "az/Blackberry_1305_r1-2_AZlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "30a3ed2e693d2a7cea2a58190471519b6639848f106276ac9238fd2b525888aa",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "bo",
+            "name": "Tibetan",
+            "path": "bo/Blackberry_1305_r1-2_BOlsUN_xt9_2.zip",
+            "preinstalled": false,
+            "sha256": "2af402f1e08fd4abff2a5cd37c53a83b75aa5075ba8aed5d5cd6ebf3f78bcb74",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "bs",
+            "name": "Bosnian",
+            "path": "bs/Blackberry_1305_r1-6_BSlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "251fb3dc7a90494a45e9857e8d2f69718f4801f59e2ff68a020d4321707fe199",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "ca",
+            "name": "Catalan",
+            "path": "ca/Blackberry_1305_r1-7_CAlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "6a17333710f8d8ac36fbca7a0573efb619f8873e0a737121da93d1300d818e6e",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "fi",
+            "name": "Finnish",
+            "path": "fi/Blackberry_1305_r1-4_FIusUN_xt9_HC_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "7415a3c53297b05c0914574e341e0e18aa2640d3e28ba3d9496cb1056634a69a",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "ga",
+            "name": "Irish",
+            "path": "ga/Blackberry_1305_r1-2_GAlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "c7526fb73d235cc1980de2a358e1159f9cd970a6156f010fe6ee332acf23b0af",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "iw",
+            "name": "Hebrew",
+            "path": "iw/Blackberry_1305_r1-6_HElsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "65249dc904ddbe03c11879a4471a26a06157d114f4fcc848b3019b447b99b3fc",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "hy",
+            "name": "Interlingua",
+            "path": "hy/Blackberry_1305_r1-2_HYlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "6b9206960fecdafc8cf0e5abbc0295386b16929ed28b231c7cacead2e4006a54",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "in",
+            "name": "Indonesian",
+            "path": "in/Blackberry_1305_r1-6_IDlbUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "a3b46607590e2f7a91a15b81e8486583c135371a6a762657876b2595f42b8e97",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "kn",
+            "name": "Kannada",
+            "path": "kn/Blackberry_1305_r1-2_KNlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "a64ae8085c001985f8f04cfab9bbb4d28858cf112f948aee492a5ef3c27b6877",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "ks",
+            "name": "Kashmiri",
+            "path": "ks/Blackberry_1305_r1-2_KSlsUNdevanagari_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "77d5a1acbb6518c43603387c5c823ddb348c6abc73588e42e52a6d4f5aba740b",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "ky",
+            "name": "Kirghiz",
+            "path": "ky/Blackberry_1305_r1-2_KYlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "6d8ffa75b37e59161926dd856218d813db3ea0671a1abc08e6340f271ae5d79e",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "lt",
+            "name": "Lithuanian",
+            "path": "lt/Blackberry_1305_r1-5_LTlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "8cc595b89774c77763aa54fe4d03889be5e15342502d4fc56609579c8835d7f9",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "ml",
+            "name": "Malayalam",
+            "path": "ml/Blackberry_1305_r1-6_MLlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "16a5bb032871f72219336d11b39cfed1fbe4b3c43366da7ad1098509ff875163",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "mn",
+            "name": "Mongolian",
+            "path": "mn/Blackberry_1305_r1-2_MNlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "2000c90a990830a709fb97764f4775bfe46adbcb78224330f7be5ef6463bddc0",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "my",
+            "name": "Burmese",
+            "path": "my/Blackberry_1305_r1-2_MYlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "c1ded3fc6e7352f565486c89d970fe2809e69fc299861f76e6c49ffc2c312b91",
+            "version": "1902.01"
+        },
+        {
+            "country": "BR",
+            "language": "pt",
+            "name": "Portuguese",
+            "path": "pt_BR/Blackberry_1305_r1-2_PTusUNBR_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "61a932351ed2034ef1f7135199dc41263e07b0f15a3b374a0af4f93228ed7449",
+            "version": "1902.01"
+        },
+        {
+            "country": "PT",
+            "language": "pt",
+            "name": "Portuguese",
+            "path": "pt_PT/Blackberry_1305_r1-2_PTusUNPT_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "bcba53d850e26aef7f6bb7a4f23849c24d8ecb388c280cf1ecabf1ea442d81d6",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "ro",
+            "name": "Romanian",
+            "path": "ro/Blackberry_1305_r1-5_ROlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "bffd13c4f02f05dc43729acdd98c92cf2caac99fbc8113f8f64582d8dd48e706",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "sa",
+            "name": "Sanskrit",
+            "path": "sa/Blackberry_1305_r1-2_SAlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "666e588d36cd155546cd0ad1c6a051250030308fb4241b53842fb3b91e2790f7",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "si",
+            "name": "Sinhala",
+            "path": "si/Blackberry_1305_r1-2_SIlsUNAlternate_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "b056e897b3eae8ec65ff1aad1c0773af5cfafd21174c7bd1966f6562d6326671",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "sl",
+            "name": "Slovenian",
+            "path": "sl/Blackberry_1305_r1-5_SLlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "a00509b9705ef2b3001f0dc00ff0311808a009c53778e60da12e006c7a3769f7",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "sw",
+            "name": "Swahili",
+            "path": "sw/Blackberry_1305_r1-2_SWlbUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "f9c570ddde238fadf050ae6742e5ae2d82b1fab3391884c31e11f329aee8017d",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "tg",
+            "name": "Tajik",
+            "path": "tg/Blackberry_1305_r1-2_TGlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "b81a1dda9e54d7a5f586c215ac4f9c3472515fede21844151bd22f53a28eae48",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "th",
+            "name": "Thai",
+            "path": "th/Blackberry_1305_r1-4_THlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "628a8af7be4fe3b5fb1a7006d177ce1b88dd0a4da57fe219dc019f7896ecbd70",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "tk",
+            "name": "Turkmen",
+            "path": "tk/Blackberry_1305_r1-2_TKlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "dc55ccec538c6186348b8823f6732e075380acc83f397c115a646c63a8e5fa6f",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "fil",
+            "name": "Tagalog",
+            "path": "tl/Blackberry_1305_r1-7_TLlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "40ee3bdf6ad08f3ed295c25dc40934d74f7b34d8ddb50449cc9e9ce64424b3f7",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "xh",
+            "name": "Xhosa",
+            "path": "xh/Blackberry_1305_r1-2_XHlbUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "e719b01f28add932a63e5cbe1fa46e4c9c0356adab749076d1daf87f2b227a1b",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "zu",
+            "name": "Zulu",
+            "path": "zu/Blackberry_1305_r1-2_ZUlbUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "6d4259cbedab6b058278f675fefda25832c4dd07a26e213116d3f2ca94591923",
+            "version": "1902.01"
+        },
+        {
+            "country": "ZH",
+            "language": "en",
+            "name": "English (China)",
+            "path": "en_ZH/Blackberry_1305_r1-3_ENubUNZH_xt9_2.zip",
+            "preinstalled": false,
+            "sha256": "5bcc3195e3246195e6550fbba52be045f8449a26d657aa4f7b069fdda58fe412",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "fa",
+            "name": "Farsi",
+            "path": "fa/Blackberry_1305_r1-6_FAlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "3b14ed579a17ecaa8fbcee73ac47cbef837af31d2d3d26f8832fc81ddff33ea5",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "gu",
+            "name": "Gujarati",
+            "path": "gu/Blackberry_1305_r1-6_GUlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "59778019eec5e77b145166b8040e97e870343064c97610fbc94e98ccc9d58ff2",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "ka",
+            "name": "Georgian",
+            "path": "ka/Blackberry_1305_r1-3_KAlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "9066fa8064dc4f09d8d8fcb91642ada048d788d21e9814a81a641c63c0dd1309",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "lo",
+            "name": "Lao",
+            "path": "lo/Blackberry_1305_r1-3_LOlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "fd8a39bce0063a6587e34de12b8cff923c8c24e5f0c2cabd5fa8bae729c070f8",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "tr",
+            "name": "Turkish",
+            "path": "tr/Blackberry_1305_r1-3_TRlsUN_xt9_HC_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "3013b568400577808ad9e57afc509b52a15ba7941bd8555f5a7bdb52734c845e",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "uk",
+            "name": "Ukranian",
+            "path": "ldb/Blackberry_1305_r1-6_UKlsUN_xt9_ALM3.ldb",
+            "preinstalled": true,
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "ur",
+            "name": "Urdu",
+            "path": "ur/Blackberry_1305_r1-6_URlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "5915e40946913965ab0f26bc4763aee1a7481877bdbbc64c5fef7a8457120627",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "vi",
+            "name": "Vietnamese",
+            "path": "vi/Blackberry_1305_r1-8_VIlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "fbb119a3516e21627457bfde720a8f88849618d158e2ad1e946dc77249830978",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "hu",
+            "name": "Hungarian",
+            "path": "hu/Blackberry_1305_r1-4_HUlsUN_xt9_HC_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "2ff90250aeeae8a20f71a78c968f834e184d957f056f128c98176f49aca10ae4",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "mr",
+            "name": "Marathi",
+            "path": "mr/Blackberry_1305_r1-7_MRlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "35456f970298b68da1f3de64cd5cc0d3c31fc4aa463cf0bae3e5f1f6eece8800",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "ne",
+            "name": "Nepali",
+            "path": "ne/Blackberry_1305_r1-4_NElsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "bf4f4c9883cedb228ac24ac89ae4970e64731b1dc8de847ded6f03b9e3e88c98",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "te",
+            "name": "Telugu",
+            "path": "te/Blackberry_1305_r1-6_TElsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "11bc051fb80d812d215b0e5304d4739a5920417af0b8708a6f74be640f62f19c",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "as",
+            "name": "Assamese",
+            "path": "as/Blackberry_1305_r1-6_ASlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "4ec069dda467b44a9d40077cd02b2f3d8f257412cd7d46b43cc73f289060573d",
+            "version": "1902.01"
+        },
+        {
+            "country": "CA",
+            "language": "fr",
+            "name": "French (Canada)",
+            "path": "fr_CA/Blackberry_1305_r1-6_FRusUNCA_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "4c1cd37e3773b50fbe667f8c58874041f2e371dcf8d494e7c92bfb71049e9143",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "ig",
+            "name": "Igbo",
+            "path": "ig/Blackberry_1305_r1-5_IGlsUN_xt9.zip",
+            "preinstalled": false,
+            "sha256": "bfb7b4c1876a82ea6ac5e2a87583840a9065d8c13126c6aa22b7ec6202f5eb38",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "or",
+            "name": "Oriya",
+            "path": "or/Blackberry_1305_r1-5_ORlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "733d31c8ae6e01dcda0319e8903af3a9b8525322d6dddc44cb06d209eb204c04",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "pa",
+            "name": "Punjabi",
+            "path": "pa/Blackberry_1305_r1-5_PAlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "e3b7983ba24fc8bcd6a0f5fc9836cafa74c557bc56f7b554f43d746a1dbff36c",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "ta",
+            "name": "Tamil",
+            "path": "ta/Blackberry_1305_r1-8_TAlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "9e609fb4c0d0001a07e3f770b93441bc7279ae198e1c00fa31a36b1cedebe2ba",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "bn",
+            "name": "Bengali",
+            "path": "bn/Blackberry_1305_r1-7_BNlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "2f63d9571767c854ebc8dd18d0ff32686d752b34a0e1cfd5b901049620479d8b",
+            "version": "1902.01"
+        },
+        {
+            "country": "AU",
+            "language": "en",
+            "name": "English (Australia)",
+            "path": "en_AU/Blackberry_1305_r1-9_ENubUNAU_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "53128f3e64223ce4fa5196d1f25c308692732baf4d76ce8fb6212fad33c46e51",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "km",
+            "name": "Khmer",
+            "path": "km/Blackberry_1305_r1-9_KMlsUN_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "8379ef07a08c58c80484498680a7799330820394c3a40663ada046c2e4493f36",
+            "version": "1902.01"
+        },
+        {
+            "default": true,
+            "language": "ja",
+            "name": "Japanese Hiragana",
+            "path": "ja/Blackberry_JAlsUNkana_conv_xt9_ALM3.zip",
+            "preinstalled": false,
+            "sha256": "0bf812d608a52a094285e24804cd8aee5e7b96548cd80983e9ab9fefd61e832d",
+            "version": "1902.01"
+        }
+    ],
+    "server_uri": "https://bbapps.download.blackberry.com/keyboard/languages/1902.01"
+}

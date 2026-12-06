@@ -1,0 +1,9 @@
+// Compile-only stubs of hidden Android platform APIs. Never packaged into the app.
+plugins { id 'java-library' }
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+dependencies {
+    compileOnly files("${rootProject.file('local.properties').withInputStream { s -> def p = new Properties(); p.load(s); p.getProperty('sdk.dir') }}/platforms/android-28/android.jar")
+}

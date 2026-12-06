@@ -1,0 +1,75 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.blackberry.keyboard'
+    compileSdk 28
+
+    defaultConfig {
+        applicationId 'com.blackberry.keyboard'
+        minSdk 21
+        //noinspection ExpiredTargetSdkVersion
+        targetSdk 28
+        versionCode 1380
+        versionName '4.1904.3.16701'
+        ndk { abiFilters 'arm64-v8a' }  // the Nuance XT9 engine only exists as an arm64 binary
+    }
+
+    buildFeatures {
+        buildConfig false   // the original app has no BuildConfig class of its own
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    kotlinOptions { jvmTarget = '1.8' }
+
+    // Show every compile error, not just the first 100
+    tasks.withType(JavaCompile).configureEach {
+        options.compilerArgs += ['-Xmaxerrs', '5000', '-Xmaxwarns', '0', '-nowarn', '-XDshould-stop.ifError=FLOW']
+        options.encoding = 'UTF-8'
+    }
+
+    androidResources {
+        // Recovered code still contains some hard-coded resource ids (styleable arrays, the basl
+        // module's R class). Pinning every id to its original value keeps those valid.
+        additionalParameters '--stable-ids', file('stable-ids.txt').absolutePath
+    }
+
+    buildTypes {
+        // PNGs (including 9-patches, stored here in their already-compiled form as plain .png)
+        // come straight from the original APK and must be packaged untouched.
+        debug { crunchPngs false }
+        release { crunchPngs false }
+    }
+
+    packaging {
+        jniLibs { useLegacyPackaging true }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    // Same libraries and versions the original APK was built with
+    implementation 'com.android.support:appcompat-v7:28.0.0'
+    implementation 'com.android.support:design:28.0.0'
+    implementation 'com.android.support:percent:28.0.0'
+    implementation 'com.android.support:support-v4:28.0.0'
+    implementation 'com.android.support:cardview-v7:28.0.0'
+    implementation 'com.android.support:recyclerview-v7:28.0.0'
+    implementation 'com.android.databinding:library:3.3.2'
+    implementation 'com.android.databinding:adapters:3.3.2'
+    implementation 'org.jsoup:jsoup:1.10.2'
+    implementation 'commons-io:commons-io:2.6'
+    implementation 'com.google.guava:guava:20.0'
+
+    // Compile-time stand-ins for hidden Android platform classes used by the diagnostics code
+    compileOnly project(':hiddenapi')
+}

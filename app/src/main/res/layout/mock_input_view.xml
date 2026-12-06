@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_gravity="bottom"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_alignParentBottom="true"
+    android:layoutDirection="ltr">
+    <com.blackberry.inputmethod.keyboard.slideboard.QuickPhrasesView
+        android:id="@+id/quick_phrases_subpanel"
+        android:background="@color/slide_board_background_color"
+        android:clickable="false"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+    <com.blackberry.inputmethod.keyboard.slideboard.NumericSubpanelKeyboardView
+        android:id="@+id/numeric_subpanel"
+        android:background="@color/slide_board_background_color"
+        android:visibility="gone"
+        android:clickable="false"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+    <com.blackberry.inputmethod.keyboard.KeyboardView
+        android:id="@+id/keyboard_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</RelativeLayout>

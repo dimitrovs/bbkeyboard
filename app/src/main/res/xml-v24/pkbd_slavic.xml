@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:latin="http://schemas.android.com/apk/res-auto">
+    <PhysicalKeyboardExtension>
+        <switch>
+            <case latin:languageCode="ru">
+                <PhysicalKey
+                    latin:keySpec="й"
+                    latin:multitapKeys="ё"/>
+            </case>
+        </switch>
+        <PhysicalKey
+            latin:keySpec="у"
+            latin:moreKeys="!text/morekeys_cyrillic_u"/>
+        <PhysicalKey
+            latin:keySpec="к"
+            latin:moreKeys="!text/morekeys_cyrillic_ka"/>
+        <switch>
+            <case latin:languageCode="ru">
+                <PhysicalKey latin:keySpec="е"/>
+            </case>
+            <default>
+                <PhysicalKey
+                    latin:keySpec="е"
+                    latin:moreKeys="!text/morekeys_cyrillic_ie"/>
+            </default>
+        </switch>
+        <PhysicalKey
+            latin:keySpec="н"
+            latin:moreKeys="!text/morekeys_cyrillic_en"/>
+        <PhysicalKey
+            latin:keySpec="г"
+            latin:moreKeys="!text/morekeys_cyrillic_ghe"/>
+        <switch>
+            <case latin:languageCode="kk|ky|uk">
+                <PhysicalKey
+                    latin:keySpec="ш"
+                    latin:multitapKeys="щ"/>
+            </case>
+        </switch>
+        <switch>
+            <case latin:languageCode="ru">
+                <PhysicalKey
+                    latin:keySpec="з"
+                    latin:multitapKeys="щ"/>
+            </case>
+        </switch>
+        <switch>
+            <case latin:languageCode="ru">
+                <PhysicalKey
+                    latin:keySpec="х"
+                    latin:multitapKeys="э"/>
+            </case>
+            <case latin:languageCode="uk">
+                <PhysicalKey
+                    latin:keySpec="х"
+                    latin:multitapKeys="є"/>
+            </case>
+        </switch>
+        <switch>
+            <case latin:languageCode="ru">
+                <PhysicalKey
+                    latin:keySpec="ф"
+                    latin:moreKeys="!text/morekeys_east_slavic_row2_2"/>
+            </case>
+            <default>
+                <PhysicalKey
+                    latin:keySpec="ф"
+                    latin:moreKeys="!text/morekeys_east_slavic_row2_2"
+                    latin:multitapKeys="!text/keyspec_east_slavic_row2_2"/>
+            </default>
+        </switch>
+        <PhysicalKey
+            latin:keySpec="а"
+            latin:moreKeys="!text/morekeys_cyrillic_a"/>
+        <PhysicalKey
+            latin:keySpec="о"
+            latin:moreKeys="!text/morekeys_cyrillic_o"/>
+        <PhysicalKey
+            latin:keySpec="ж"
+            latin:moreKeys="!text/morekeys_east_slavic_row2_11"
+            latin:multitapKeys="!text/keyspec_east_slavic_row2_11"/>
+        <switch>
+            <case latin:languageCode="ru|uk">
+                <PhysicalKey
+                    latin:keySpec="д"
+                    latin:multitapKeys="ж"/>
+            </case>
+        </switch>
+        <switch>
+            <case latin:languageCode="ru">
+                <PhysicalKey latin:keySpec="я"/>
+            </case>
+            <default>
+                <PhysicalKey
+                    latin:keySpec="я"
+                    latin:multitapKeys="ч"/>
+            </default>
+        </switch>
+        <switch>
+            <case latin:languageCode="ru">
+                <PhysicalKey
+                    latin:keySpec="ь"
+                    latin:multitapKeys="ъ"/>
+            </case>
+            <default>
+                <PhysicalKey
+                    latin:characterMapKeys="!text/morekeys_cyrillic_soft_sign"
+                    latin:keySpec="ь"
+                    latin:moreKeys="!text/morekeys_cyrillic_soft_sign"/>
+            </default>
+        </switch>
+        <switch>
+            <case latin:languageCode="ru|uk">
+                <PhysicalKey
+                    latin:keySpec="б"
+                    latin:moreKeys="₽,!text/morekeys_currency_dollar"
+                    latin:multitapKeys="ю"/>
+            </case>
+            <default>
+                <PhysicalKey
+                    latin:keySpec="₽"
+                    latin:moreKeys="!text/morekeys_currency_dollar"/>
+            </default>
+        </switch>
+    </PhysicalKeyboardExtension>
+</merge>

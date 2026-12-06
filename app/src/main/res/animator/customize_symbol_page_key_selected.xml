@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:state_enabled="true"
+        android:state_selected="true">
+        <objectAnimator
+            android:duration="@android:integer/config_shortAnimTime"
+            android:valueFrom="0dp"
+            android:valueTo="@dimen/config_symbol_list_key_elevation"
+            android:valueType="floatType"
+            android:propertyName="translationZ"/>
+    </item>
+    <item>
+        <objectAnimator
+            android:duration="@android:integer/config_shortAnimTime"
+            android:valueFrom="@dimen/config_symbol_list_key_elevation"
+            android:valueTo="0dp"
+            android:valueType="floatType"
+            android:propertyName="translationZ"/>
+    </item>
+</selector>

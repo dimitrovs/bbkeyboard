@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="user_dict_settings_learned_words_blocked">
+        <item quantity="one">Zapamiętane słowo zablokowane</item>
+        <item quantity="few">Zapamiętane słowa zablokowane</item>
+        <item quantity="many">Zapamiętanych słów zablokowanych</item>
+        <item quantity="other">Zapamiętane słowa zablokowane</item>
+    </plurals>
+    <plurals name="user_dict_settings_learned_words_deleted">
+        <item quantity="one">Zapamiętane słowo usunięte</item>
+        <item quantity="few">Zapamiętane słowa usunięte</item>
+        <item quantity="many">Zapamiętanych słów usuniętych</item>
+        <item quantity="other">Zapamiętane słowa usunięte</item>
+    </plurals>
+</resources>

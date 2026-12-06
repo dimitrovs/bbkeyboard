@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="user_dict_settings_learned_words_blocked">
+        <item quantity="other">학습한 단어 차단됨</item>
+    </plurals>
+    <plurals name="user_dict_settings_learned_words_deleted">
+        <item quantity="other">학습한 단어 삭제됨</item>
+    </plurals>
+</resources>

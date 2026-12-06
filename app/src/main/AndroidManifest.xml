@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <permission
+        android:name="com.blackberry.keyboard.permissions.DOWNLOAD_OVER_METERED_CONNECTION"
+        android:protectionLevel="signature"/>
+    <supports-screens
+        android:normalScreens="true"
+        android:largeScreens="true"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.GET_ACCOUNTS"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.READ_CONTACTS"/>
+    <uses-permission android:name="android.permission.READ_PROFILE"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.READ_USER_DICTIONARY"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.WRITE_USER_DICTIONARY"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.DOWNLOAD_WITHOUT_NOTIFICATION"/>
+    <uses-permission android:name="com.blackberry.ddt.permission.SEND_TELEMETRY_EVENTS"/>
+    <uses-permission android:name="com.blackberry.keyboard.permissions.DOWNLOAD_OVER_METERED_CONNECTION"/>
+    <uses-permission android:name="com.blackberry.pim.permission.READ_MESSAGES"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.READ_SYNC_SETTINGS"/>
+    <uses-permission android:name="android.permission.READ_SYNC_STATS"/>
+    <application
+        android:label="@string/english_ime_name"
+        android:icon="@mipmap/ic_launcher_round"
+        android:name="com.blackberry.inputmethod.core.ImeApplication"
+        android:backupAgent="com.blackberry.inputmethod.core.BackupAgent"
+        android:allowBackup="true"
+        android:killAfterRestore="true"
+        android:supportsRtl="true"
+        android:fullBackupContent="@xml/backupscheme"
+        android:defaultToDeviceProtectedStorage="true"
+        android:directBootAware="true"
+        android:appCategory="productivity"
+        android:appComponentFactory="android.support.v4.app.CoreComponentFactory">
+        <meta-data
+            android:name="com.google.android.backup.api_key"
+            android:value="AEdPqrEAAAAICZ3rjqOf5i6g5rK4OmzobiG4DttMVbYvlWjK1g"/>
+        <service
+            android:label="@string/english_ime_name"
+            android:name="com.blackberry.inputmethod.core.BlackBerryIME"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/method"/>
+            <meta-data
+                android:name="com.blackberry.inputmethod.hidesystemkb"
+                android:value="true"/>
+        </service>
+        <service
+            android:label="@string/spell_checker_service_name"
+            android:name="com.blackberry.inputmethod.core.spellcheck.AndroidSpellCheckerService"
+            android:permission="android.permission.BIND_TEXT_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.textservice.SpellCheckerService"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.view.textservice.scs"
+                android:resource="@xml/spellchecker"/>
+        </service>
+        <receiver android:name="com.blackberry.inputmethod.core.SystemBroadcastReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.USER_INITIALIZE"/>
+                <action android:name="android.intent.action.LOCALE_CHANGED"/>
+                <action android:name="com.blackberry.inputmethod.languagepack.UPDATE_NOW"/>
+            </intent-filter>
+        </receiver>
+        <activity
+            android:theme="@style/platformSettingsTheme"
+            android:label="@string/english_ime_settings"
+            android:name="com.blackberry.inputmethod.core.settings.SettingsActivity"
+            android:uiOptions="splitActionBarWhenNarrow">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/platformSettingsTheme"
+            android:label="@string/android_spell_checker_settings"
+            android:name="com.blackberry.inputmethod.core.spellcheck.SpellCheckerSettingsActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/CustomKeyOnboardingTheme"
+            android:name="com.blackberry.inputmethod.tutorial.CustomKeyTutorial"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+            </intent-filter>
+        </activity>
+        <receiver
+            android:name="com.blackberry.inputmethod.core.SuggestionSpanPickedNotificationReceiver"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="android.text.style.SUGGESTION_PICKED"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:label="@string/keyboard_layouts_label"
+            android:name="com.blackberry.inputmethod.inputdevice.InputDeviceReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.hardware.input.action.QUERY_KEYBOARD_LAYOUTS"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.input.metadata.KEYBOARD_LAYOUTS"
+                android:resource="@xml/keyboard_layouts"/>
+        </receiver>
+        <receiver
+            android:label="@string/android_spell_checker_settings"
+            android:name="com.blackberry.inputmethod.core.settings.DeviceResetReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="tcl.intent.action.LAUNCH_DEVICE_RESET"/>
+            </intent-filter>
+        </receiver>
+        <activity
+            android:theme="@style/platformActivityTheme"
+            android:label="@string/dictionary_install_over_metered_network_prompt"
+            android:name="com.blackberry.inputmethod.languagepack.DownloadOverMeteredDialog"
+            android:permission="com.blackberry.keyboard.permissions.DOWNLOAD_OVER_METERED_CONNECTION">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.blackberry.inputmethod.core.permissions.PermissionsActivity"
+            android:exported="false"
+            android:taskAffinity=""/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:label="@string/rationale_dialog_header"
+            android:name="com.blackberry.inputmethod.core.permissions.RationaleDialog"
+            android:exported="false"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.blackberry.inputmethod.core.quicksubtypeswitcher.SubtypeSwitcherDialog"
+            android:exported="false"
+            android:windowSoftInputMode="stateVisible"/>
+        <activity
+            android:theme="@style/platformSettingsTheme"
+            android:name="com.blackberry.inputmethod.core.quicksubtypeswitcher.CombineLanguages"
+            android:exported="false"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.blackberry.inputmethod.voice.VoiceInputDialog"
+            android:exported="false"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.blackberry.inputmethod.contenttransfer.ContentReceiverActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.mediamushroom.easymigrate.WORD_SUBSTITUTION_FILE_SYNC_READY"/>
+            </intent-filter>
+        </activity>
+        <provider
+            android:name="android.support.v4.content.FileProvider"
+            android:exported="false"
+            android:authorities="com.blackberry.keyboard.fileprovider"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths"/>
+        </provider>
+        <service
+            android:name="com.blackberry.inputmethod.contenttransfer.ContentReceiverService"
+            android:exported="false"/>
+        <service
+            android:name="com.blackberry.inputmethod.core.enterprise.MainProfileFileProvider"
+            android:exported="false"/>
+        <service
+            android:name="com.blackberry.inputmethod.core.enterprise.WorkProfileFileProvider"
+            android:exported="true"/>
+        <activity
+            android:theme="@style/OnboardingTheme"
+            android:name="com.blackberry.inputmethod.tutorial.onboarding.OnboardingActivity"
+            android:excludeFromRecents="true"
+            android:screenOrientation="portrait"/>
+        <receiver android:name="com.blackberry.inputmethod.tutorial.onboarding.OnboardingSnoozeReceiver"/>
+        <service
+            android:name="com.blackberry.inputmethod.keyboard.inputboard.ClipboardWorkSender"
+            android:enabled="true"
+            android:exported="true"/>
+        <receiver android:name="com.blackberry.profile.ProfileUnifiedChangeReceiver">
+            <intent-filter>
+                <action android:name="com.blackberry.hybridagent.CROSS_PROFILE_STATE_CHANGED"/>
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

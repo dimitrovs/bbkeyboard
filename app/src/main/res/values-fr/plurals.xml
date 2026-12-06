@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="user_dict_settings_learned_words_blocked">
+        <item quantity="one">Mot appris bloqué</item>
+        <item quantity="other">Mots appris bloqués</item>
+    </plurals>
+    <plurals name="user_dict_settings_learned_words_deleted">
+        <item quantity="one">Mot appris supprimé</item>
+        <item quantity="other">Mots appris supprimés</item>
+    </plurals>
+</resources>

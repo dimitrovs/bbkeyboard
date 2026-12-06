@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <TextView
+        android:textSize="@dimen/config_symbol_list_text_size"
+        android:textColor="@color/key_text_color_lxx_light"
+        android:layout_gravity="center"
+        android:id="@+id/symbol_list_text_view"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/config_symbol_list_row_height"/>
+</FrameLayout>

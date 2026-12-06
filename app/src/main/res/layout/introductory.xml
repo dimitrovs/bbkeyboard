@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.blackberry.widget.viewCarousel.ViewCarousel xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/introductory_carousel"
+    android:background="@color/sky_blue"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"/>

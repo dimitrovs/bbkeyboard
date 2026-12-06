@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="auto_cap">Auto capitalization</string>
+    <string name="auto_cap_summary">Capitalize the first word of each sentence</string>
+    <string name="clear_learned_text">Clear Learned Words</string>
+    <string name="clear_learned_text_dialog_message">Are you sure you want to delete all the Learned Words?</string>
+    <string name="clear_learned_text_dialog_title">Clear Learned Words</string>
+    <string name="clearing_learned_text_notification">Deleting all the Learned Words</string>
+    <string name="customize_slideboard_enable">Customize the number pad</string>
+    <string name="customize_symbol_page_summary">Choose the symbols to add to the customized layout</string>
+    <string name="customize_symbol_page_title">Customize layout</string>
+    <string name="customized_symbol_page_first_summary">When you press the Symbol key or the ?123 key, the customized layout appears first</string>
+    <string name="customized_symbol_page_first_summary_pkb">When you press the Symbol key, the customized layout appears first</string>
+    <string name="customized_symbol_page_settings_title">Symbol layout customization</string>
+    <string name="dynamic_learning_delete_title">Delete learned words</string>
+    <string name="enable_customization">Use a customized layout for symbol keys</string>
+    <string name="onboarding_customkey_text">You can type faster by customizing the currency key. For instance, you can set it as CTRL key, the shift key, or to quickly switch your keyboard language.</string>
+    <string name="onboarding_slide5_text">Slowly drag the keyboard left or right to access quick phrases and the number pad. You can also customize the quick phrases as well as the number pad layout to include symbols or emojis.\n\nNote: to use the slideboard, the type by swiping feature must be turned off.</string>
+    <string name="symbol_list_category_math_title">MATH</string>
+    <string name="tutorial_hold_for_capitalization">To capitalize a letter, press and hold the letter key.</string>
+    <string name="use_personalized_dicts">Personalized suggestions</string>
+    <string name="user_dict_settings_personal_words_global_explain">Personal words allow you to add customized words to the dictionary. Once added, personal words can be predicted and automatically corrected while typing</string>
+    <string name="user_dict_settings_word_substitution_fixed_case">Always use this capitalization</string>
+    <string name="voice_input_block_offensive_words_summary">Hide recognized offensive voice results</string>
+    <string name="voice_input_settings_description">Type quickly by utilizing voice dictation</string>
+</resources>

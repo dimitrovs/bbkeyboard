@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="25dp"
+        android:layout_marginEnd="10dp">
+        <ImageView
+            android:id="@+id/statsEntryIcon"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_centerVertical="true"
+            android:alpha="0.54"
+            android:layout_marginEnd="8dp"/>
+        <TextView
+            android:textColor="?android:attr/textColorPrimary"
+            android:id="@+id/statsEntryTitle"
+            android:layout_width="230dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp"
+            android:layout_toEndOf="@+id/statsEntryIcon"
+            style="@android:style/TextAppearance.DeviceDefault.Medium"/>
+        <TextView
+            android:textColor="?android:attr/textColorPrimary"
+            android:id="@+id/statsEntryCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignBaseline="@+id/statsEntryTitle"
+            android:layout_marginEnd="10dp"
+            android:layout_alignParentEnd="true"
+            style="@android:style/TextAppearance.DeviceDefault.Medium"/>
+    </RelativeLayout>
+</merge>

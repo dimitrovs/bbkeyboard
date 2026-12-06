@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="user_dict_settings_learned_words_blocked">
+        <item quantity="one">जाना गया शब्द ब्लॉक किया गया</item>
+        <item quantity="other">जाने गए शब्द ब्लॉक किए गए</item>
+    </plurals>
+    <plurals name="user_dict_settings_learned_words_deleted">
+        <item quantity="one">जाना गया शब्द हटाया गया</item>
+        <item quantity="other">जाने गए शब्द हटाए गए</item>
+    </plurals>
+</resources>

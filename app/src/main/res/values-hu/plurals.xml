@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="user_dict_settings_learned_words_blocked">
+        <item quantity="one">Megtanult szó kizárva</item>
+        <item quantity="other">Megtanult szavak kizárva</item>
+    </plurals>
+    <plurals name="user_dict_settings_learned_words_deleted">
+        <item quantity="one">Megtanult szó törölve</item>
+        <item quantity="other">Megtanult szavak törölve</item>
+    </plurals>
+</resources>

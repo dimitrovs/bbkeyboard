@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="user_dict_settings_learned_words_blocked">
+        <item quantity="one">המערכת חסמה את המילה שנלמדה</item>
+        <item quantity="two">המערכת חסמה את המילים שנלמדו</item>
+        <item quantity="many">המערכת חסמה את המילים שנלמדו</item>
+        <item quantity="other">המערכת חסמה את המילים שנלמדו</item>
+    </plurals>
+    <plurals name="user_dict_settings_learned_words_deleted">
+        <item quantity="one">המערכת מחקה את המילה שנלמדה</item>
+        <item quantity="two">המערכת מחקה את המילים שנלמדו</item>
+        <item quantity="many">המערכת מחקה את המילים שנלמדו</item>
+        <item quantity="other">המערכת מחקה את המילים שנלמדו</item>
+    </plurals>
+</resources>

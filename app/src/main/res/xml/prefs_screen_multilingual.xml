@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/settings_screen_multilingual"
+    android:key="screen_multilingual">
+    <CheckBoxPreference
+        android:persistent="true"
+        android:title="@string/show_language_switch_key"
+        android:key="pref_show_language_switch_key"
+        android:summary="@string/show_language_switch_key_summary"
+        android:defaultValue="true"/>
+    <CheckBoxPreference
+        android:persistent="true"
+        android:title="@string/include_other_imes_in_language_switch_list"
+        android:key="pref_include_other_imes_in_language_switch_list"
+        android:summary="@string/include_other_imes_in_language_switch_list_summary"
+        android:dependency="pref_show_language_switch_key"
+        android:defaultValue="false"/>
+</PreferenceScreen>

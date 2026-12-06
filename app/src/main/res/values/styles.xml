@@ -1,0 +1,892 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <style name="AccentsBar" parent="">
+    </style>
+    <style name="AccentsBar.KLP" parent="@style/AuxBar.KLP">
+        <item name="android:keyTextSize">22sp</item>
+        <item name="android:labelTextSize">22sp</item>
+    </style>
+    <style name="AlertView" parent="">
+        <item name="attentionAppearance">@style/AlertView.AlertAppearance.Attention</item>
+        <item name="closedColor">@color/alert_grey</item>
+        <item name="closedHeight">@null</item>
+        <item name="coachmarkAppearance">@style/AlertView.AlertAppearance.Coachmark</item>
+        <item name="confirmAppearance">@style/AlertView.AlertAppearance.Confirmation</item>
+        <item name="defaultAppearance">@style/AlertView.AlertAppearance.Default</item>
+        <item name="highPrioAppearance">@style/AlertView.AlertAppearance.HighPriority</item>
+        <item name="iftttAppearance">@style/AlertView.AlertAppearance.IFTTT</item>
+        <item name="snackBarAppearance">@style/AlertView.AlertAppearance.SnackBar</item>
+    </style>
+    <style name="AlertView.AlertAppearance" parent="@style/AlertView">
+    </style>
+    <style name="AlertView.AlertAppearance.Attention" parent="@style/AlertView.AlertAppearance">
+        <item name="backgroundColor">@color/burnt_yellow</item>
+        <item name="fontColors">@style/FontColors.Bright</item>
+    </style>
+    <style name="AlertView.AlertAppearance.Coachmark" parent="@style/AlertView.AlertAppearance">
+        <item name="backgroundColor">@color/sulphur_yellow</item>
+        <item name="fontColors">@style/FontColors.Bright</item>
+    </style>
+    <style name="AlertView.AlertAppearance.Confirmation" parent="@style/AlertView.AlertAppearance">
+        <item name="backgroundColor">@color/primary_green</item>
+        <item name="fontColors">@style/FontColors.Dark</item>
+    </style>
+    <style name="AlertView.AlertAppearance.Default" parent="@style/AlertView.AlertAppearance">
+        <item name="backgroundColor">@color/sky_blue</item>
+        <item name="fontColors">@style/FontColors.Dark</item>
+    </style>
+    <style name="AlertView.AlertAppearance.HighPriority" parent="@style/AlertView.AlertAppearance">
+        <item name="backgroundColor">@color/hyper_red</item>
+        <item name="fontColors">@style/FontColors.Dark</item>
+    </style>
+    <style name="AlertView.AlertAppearance.IFTTT" parent="@style/AlertView.AlertAppearance">
+        <item name="backgroundColor">@color/base_dark</item>
+        <item name="fontColors">@style/FontColors.Dark</item>
+    </style>
+    <style name="AlertView.AlertAppearance.SnackBar" parent="@style/AlertView.AlertAppearance">
+        <item name="backgroundColor">@color/base_dark</item>
+        <item name="fontColors">@style/FontColors.Dark</item>
+    </style>
+    <style name="AuxBar.KLP" parent="@android:style/Widget.KeyboardView">
+        <item name="android:background">@drawable/keyboard_background_holo</item>
+        <item name="android:keyBackground">@drawable/btn_auxbar_key_klp</item>
+        <item name="android:keyTextColor">#ffffffff</item>
+    </style>
+    <style name="BBActionbar" parent="@style/Widget.BlackBerry.Light.ActionBar.Solid">
+    </style>
+    <style name="BBAlertDialog" parent="@style/Theme.BlackBerry.Light.Dialog.Alert">
+    </style>
+    <style name="BBDialog" parent="@style/Theme.BlackBerry.Light.Dialog">
+    </style>
+    <style name="BBFlatButton" parent="@style/Widget.BlackBerry.Light.Button.Borderless">
+    </style>
+    <style name="BBFlatButtonTextAppearance" parent="@style/TextAppearance.BlackBerry.Button.Flat">
+    </style>
+    <style name="BBFlatImageButton" parent="@style/Widget.BlackBerry.Light.ImageButton">
+    </style>
+    <style name="BBRaisedButton" parent="@style/Widget.BlackBerry.Light.Button">
+    </style>
+    <style name="BBRaisedButtonTextAppearance" parent="@style/TextAppearance.BlackBerry.Button.Raised">
+    </style>
+    <style name="BBToolbar" parent="@style/Widget.BlackBerry.Toolbar">
+    </style>
+    <style name="BlackBerryTheme" parent="@style/Theme.BlackBerry.Light">
+    </style>
+    <style name="CustomKeyOnboardingTheme" parent="@style/Theme.AppCompat.Light.NoActionBar">
+    </style>
+    <style name="DiacriticsBar.KLP" parent="@style/AuxBar.KLP">
+        <item name="android:keyTextSize">44sp</item>
+        <item name="android:labelTextSize">44sp</item>
+    </style>
+    <style name="Divider" parent="">
+        <item name="android:background">?android:attr/listDivider</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+    </style>
+    <style name="EmojiPalettesView" parent="">
+    </style>
+    <style name="EmojiPalettesView.ICS" parent="@style/MainKeyboardView.ICS">
+        <item name="categoryIndicatorBackground">@drawable/emoji_category_tab_unselected_holo_dark</item>
+        <item name="categoryIndicatorDrawable">@drawable/emoji_category_tab_selected_ics</item>
+        <item name="categoryIndicatorEnabled">true</item>
+        <item name="categoryPageIndicatorBackground">@color/emoji_tab_page_indicator_background_holo</item>
+        <item name="categoryPageIndicatorColor">@color/highlight_color_ics</item>
+        <item name="categoryPageIndicatorDefaultColor">@color/emoji_tab_page_indicator_holo</item>
+        <item name="emojiPageIndicatorHorizontalGapRatio">0.025</item>
+        <item name="emojiPageIndicatorRadiusRatio">0.5</item>
+        <item name="iconEmojiActivityTab">@drawable/ic_emoji_activity_holo_dark</item>
+        <item name="iconEmojiEmoticonTab">@drawable/ic_emoji_emoticons_holo_dark</item>
+        <item name="iconEmojiFlagTab">@drawable/ic_emoji_flag_holo_dark</item>
+        <item name="iconEmojiFoodTab">@drawable/ic_emoji_food_holo_dark</item>
+        <item name="iconEmojiNatureTab">@drawable/ic_emoji_nature_holo_dark</item>
+        <item name="iconEmojiObjectsTab">@drawable/ic_emoji_objects_holo_dark</item>
+        <item name="iconEmojiPeopleTab">@drawable/ic_emoji_people_holo_dark</item>
+        <item name="iconEmojiPlacesTab">@drawable/ic_emoji_places_holo_dark</item>
+        <item name="iconEmojiRecentsTab">@drawable/ic_emoji_recents_holo_dark</item>
+        <item name="iconEmojiSymbolsTab">@drawable/ic_emoji_symbols_holo_dark</item>
+    </style>
+    <style name="EmojiPalettesView.KLP" parent="@style/MainKeyboardView.KLP">
+        <item name="categoryIndicatorBackground">@drawable/emoji_category_tab_unselected_holo_dark</item>
+        <item name="categoryIndicatorDrawable">@drawable/emoji_category_tab_selected_klp</item>
+        <item name="categoryIndicatorEnabled">true</item>
+        <item name="categoryPageIndicatorBackground">@color/emoji_tab_page_indicator_background_holo</item>
+        <item name="categoryPageIndicatorColor">@color/highlight_color_klp</item>
+        <item name="categoryPageIndicatorDefaultColor">@color/emoji_tab_page_indicator_holo</item>
+        <item name="emojiPageIndicatorHorizontalGapRatio">0.025</item>
+        <item name="emojiPageIndicatorRadiusRatio">0.5</item>
+        <item name="iconEmojiActivityTab">@drawable/ic_emoji_activity_holo_dark</item>
+        <item name="iconEmojiEmoticonTab">@drawable/ic_emoji_emoticons_holo_dark</item>
+        <item name="iconEmojiFlagTab">@drawable/ic_emoji_flag_holo_dark</item>
+        <item name="iconEmojiFoodTab">@drawable/ic_emoji_food_holo_dark</item>
+        <item name="iconEmojiNatureTab">@drawable/ic_emoji_nature_holo_dark</item>
+        <item name="iconEmojiObjectsTab">@drawable/ic_emoji_objects_holo_dark</item>
+        <item name="iconEmojiPeopleTab">@drawable/ic_emoji_people_holo_dark</item>
+        <item name="iconEmojiPlacesTab">@drawable/ic_emoji_places_holo_dark</item>
+        <item name="iconEmojiRecentsTab">@drawable/ic_emoji_recents_holo_dark</item>
+        <item name="iconEmojiSymbolsTab">@drawable/ic_emoji_symbols_holo_dark</item>
+    </style>
+    <style name="EmojiPalettesView.LXX_Dark" parent="@style/MainKeyboardView.LXX_Dark">
+        <item name="categoryIndicatorEnabled">false</item>
+        <item name="categoryPageIndicatorBackground">@color/emoji_tab_page_indicator_background_lxx_dark</item>
+        <item name="categoryPageIndicatorColor">@color/highlight_color_lxx_dark</item>
+        <item name="categoryPageIndicatorDefaultColor">@color/emoji_tab_page_indicator_holo</item>
+        <item name="emojiPageIndicatorHorizontalGapRatio">0.025</item>
+        <item name="emojiPageIndicatorRadiusRatio">0.5</item>
+        <item name="iconEmojiActivityTab">@drawable/ic_emoji_activity_lxx_dark</item>
+        <item name="iconEmojiEmoticonTab">@drawable/ic_emoji_emoticons_lxx_dark</item>
+        <item name="iconEmojiFlagTab">@drawable/ic_emoji_flag_lxx_dark</item>
+        <item name="iconEmojiFoodTab">@drawable/ic_emoji_food_lxx_dark</item>
+        <item name="iconEmojiNatureTab">@drawable/ic_emoji_nature_lxx_dark</item>
+        <item name="iconEmojiObjectsTab">@drawable/ic_emoji_objects_lxx_dark</item>
+        <item name="iconEmojiPeopleTab">@drawable/ic_emoji_people_lxx_dark</item>
+        <item name="iconEmojiPlacesTab">@drawable/ic_emoji_places_lxx_dark</item>
+        <item name="iconEmojiRecentsTab">@drawable/ic_emoji_recents_lxx_dark</item>
+        <item name="iconEmojiSymbolsTab">@drawable/ic_emoji_symbols_lxx_dark</item>
+    </style>
+    <style name="EmojiPalettesView.LXX_Light" parent="@style/MainKeyboardView.LXX_Light">
+        <item name="categoryIndicatorEnabled">false</item>
+        <item name="categoryPageIndicatorBackground">@color/emoji_tab_page_indicator_background_lxx_light</item>
+        <item name="categoryPageIndicatorColor">@color/highlight_color_lxx_light</item>
+        <item name="categoryPageIndicatorDefaultColor">@color/emoji_tab_page_indicator_holo</item>
+        <item name="emojiPageIndicatorHorizontalGapRatio">0.025</item>
+        <item name="emojiPageIndicatorRadiusRatio">0.5</item>
+        <item name="iconEmojiActivityTab">@drawable/ic_emoji_activity_lxx_light</item>
+        <item name="iconEmojiEmoticonTab">@drawable/ic_emoji_emoticons_lxx_light</item>
+        <item name="iconEmojiFlagTab">@drawable/ic_emoji_flag_lxx_light</item>
+        <item name="iconEmojiFoodTab">@drawable/ic_emoji_food_lxx_light</item>
+        <item name="iconEmojiNatureTab">@drawable/ic_emoji_nature_lxx_light</item>
+        <item name="iconEmojiObjectsTab">@drawable/ic_emoji_objects_lxx_light</item>
+        <item name="iconEmojiPeopleTab">@drawable/ic_emoji_people_lxx_light</item>
+        <item name="iconEmojiPlacesTab">@drawable/ic_emoji_places_lxx_light</item>
+        <item name="iconEmojiRecentsTab">@drawable/ic_emoji_recents_lxx_light</item>
+        <item name="iconEmojiSymbolsTab">@drawable/ic_emoji_symbols_lxx_light</item>
+    </style>
+    <style name="FontColors" parent="">
+        <item name="themedFontColor">?android:attr/colorAccent</item>
+    </style>
+    <style name="FontColors.Bright" parent="@style/FontColors">
+        <item name="primaryFontColor">@color/font_bright_primary</item>
+        <item name="secondaryFontColor">@color/font_bright_secondary</item>
+        <item name="tertiaryFontColor">@color/font_bright_tertiary</item>
+    </style>
+    <style name="FontColors.Dark" parent="@style/FontColors">
+        <item name="primaryFontColor">@color/font_dark_primary</item>
+        <item name="secondaryFontColor">@color/font_dark_secondary</item>
+        <item name="tertiaryFontColor">@color/font_dark_tertiary</item>
+    </style>
+    <style name="Keyboard" parent="">
+        <item name="horizontalGap">@fraction/config_key_horizontal_gap_holo</item>
+        <item name="keyboardBottomPadding">@fraction/config_keyboard_bottom_padding_holo</item>
+        <item name="keyboardLeftPadding">@fraction/config_keyboard_left_padding</item>
+        <item name="keyboardRightPadding">@fraction/config_keyboard_right_padding</item>
+        <item name="keyboardTopPadding">@fraction/config_keyboard_top_padding_holo</item>
+        <item name="maxMoreKeysColumn">@integer/config_max_more_keys_column</item>
+        <item name="moreKeysTemplate">@xml/kbd_more_keys_keyboard_template</item>
+        <item name="rowHeight">25%p</item>
+        <item name="touchPositionCorrectionData">@array/touch_position_correction_data_holo</item>
+        <item name="verticalGap">@fraction/config_key_vertical_gap_holo</item>
+    </style>
+    <style name="Keyboard.ICS" parent="@style/Keyboard">
+        <item name="themeId">ICS</item>
+    </style>
+    <style name="Keyboard.KLP" parent="@style/Keyboard">
+        <item name="themeId">KLP</item>
+    </style>
+    <style name="Keyboard.LXX_Dark" parent="@style/Keyboard">
+        <item name="themeId">LXXDark</item>
+    </style>
+    <style name="Keyboard.LXX_Light" parent="@style/Keyboard">
+        <item name="themeId">LXXLight</item>
+    </style>
+    <style name="KeyboardIcons" parent="">
+        <item name="iconArrowDownKey">@drawable/ic_fcc_arrow_down_grey_24dp</item>
+        <item name="iconArrowLeftKey">@drawable/ic_fcc_arrow_left_grey_24dp</item>
+        <item name="iconArrowRightKey">@drawable/ic_fcc_arrow_right_grey_24dp</item>
+        <item name="iconArrowUpKey">@drawable/ic_fcc_arrow_up_grey_24dp</item>
+        <item name="iconDedicatedShowIbKey">@drawable/ic_keyboard_ib_show_icon_24dp</item>
+        <item name="iconHideKeyboardBigKey">@drawable/ic_hide_keyboard_icon_36dp</item>
+        <item name="iconPasswordKeeperActiveKey">@drawable/ic_pswkeep_uim_icon_activated_24dp</item>
+        <item name="iconPasswordKeeperInactiveKey">@drawable/ic_pswkeep_uim_icon_white_inactive_24dp</item>
+        <item name="iconPasswordKeeperToggleBigKey">@drawable/ic_pswkeep_uim_icon_white_36dp</item>
+        <item name="iconPasswordKeeperToggleKey">@drawable/ic_pswkeep_uim_icon_24dp</item>
+    </style>
+    <style name="KeyboardIcons.Holo" parent="@style/KeyboardIcons">
+        <item name="iconDeleteKey">@drawable/sym_keyboard_delete_holo_dark</item>
+        <item name="iconDeleteRTLKey">@drawable/sym_keyboard_delete_rtl_holo_dark</item>
+        <item name="iconDiacriticKeyDown">@drawable/sym_keyboard_down_holo_dark</item>
+        <item name="iconDiacriticKeyUp">@drawable/sym_keyboard_up_holo_dark</item>
+        <item name="iconDoneKey">@drawable/sym_keyboard_done_lxx_dark</item>
+        <item name="iconEmojiActionKey">@drawable/sym_keyboard_smiley_holo_dark</item>
+        <item name="iconEmojiActiveKey">@drawable/ic_inputboard_nav_bar_emoji_active_icon_24dp</item>
+        <item name="iconEmojiBigKey">@drawable/ic_uim_emoji_enabled_36dp</item>
+        <item name="iconEmojiBigKeyDisabled">@drawable/ic_uim_emoji_disabled_36dp</item>
+        <item name="iconEmojiKey">@drawable/ic_inputboard_nav_bar_emoji_inactive_icon_24dp</item>
+        <item name="iconEmojiKeyDisabled">@drawable/ic_uim_emoji_disabled_24dp</item>
+        <item name="iconEmojiNormalKey">@drawable/sym_keyboard_smiley_holo_dark</item>
+        <item name="iconEnterKey">@drawable/sym_keyboard_return_holo_dark</item>
+        <item name="iconFccActiveKey">@drawable/ic_inputboard_nav_bar_fcc_active_icon_24dp</item>
+        <item name="iconFccKey">@drawable/ic_inputboard_nav_bar_fcc_inactive_icon_24dp</item>
+        <item name="iconFccKeyDisabled">@drawable/ic_inputboard_nav_bar_fcc_disabled_icon_24dp</item>
+        <item name="iconGoKey">@drawable/sym_keyboard_go_lxx_dark</item>
+        <item name="iconHideInputMenuBigKey">@drawable/ic_uim_hide_enabled_36dp</item>
+        <item name="iconHideInputMenuKey">@drawable/ic_uim_hide_enabled_24dp</item>
+        <item name="iconInputSettingsBigKey">@drawable/ic_uim_settings_enabled_36dp</item>
+        <item name="iconInputSettingsBigKeyDisabled">@drawable/ic_uim_settings_disabled_36dp</item>
+        <item name="iconInputSettingsKey">@drawable/ic_uim_settings_enabled_24dp</item>
+        <item name="iconInputSettingsKeyDisabled">@drawable/ic_uim_settings_disabled_24dp</item>
+        <item name="iconLanguageQuickSwitchKey">@drawable/sym_keyboard_language_switch_lxx_dark</item>
+        <item name="iconLanguageSwitchKey">@drawable/sym_keyboard_language_switch_small_dark</item>
+        <item name="iconPasteActiveKey">@drawable/ic_inputboard_nav_bar_clipboard_icon_active_24dp</item>
+        <item name="iconPasteBigKey">@drawable/ic_uim_paste_enabled_36dp</item>
+        <item name="iconPasteBigKeyDisabled">@drawable/ic_uim_paste_disabled_36dp</item>
+        <item name="iconPasteKey">@drawable/ic_inputboard_nav_bar_clipboard_icon_inactive_24dp</item>
+        <item name="iconPasteKeyDisabled">@drawable/ic_inputboard_nav_bar_clipboard_icon_disabled_24dp</item>
+        <item name="iconPkbEnterKey">@drawable/sym_keyboard_return_holo_dark_pkb_24dp</item>
+        <item name="iconSearchKey">@drawable/sym_keyboard_search_holo_dark</item>
+        <item name="iconSettingsKey">@drawable/sym_keyboard_settings_holo_dark</item>
+        <item name="iconShiftKey">@drawable/sym_keyboard_shift_holo_dark</item>
+        <item name="iconShiftKeyShifted">@drawable/sym_keyboard_shift_locked_holo_dark</item>
+        <item name="iconShortcutKey">@drawable/sym_keyboard_voice_holo_dark</item>
+        <item name="iconShortcutKeyDisabled">@drawable/sym_keyboard_voice_off_holo_dark</item>
+        <item name="iconShowInputMenuKey">@drawable/ic_more_vert_grey_16dp</item>
+        <item name="iconShowKeyboardActiveKey">@drawable/ic_inputboard_nav_bar_keyboard_active_icon_24dp</item>
+        <item name="iconShowKeyboardKey">@drawable/ic_inputboard_nav_bar_keyboard_inactive_icon_24dp</item>
+        <item name="iconShowKeyboardSettingsKey">@drawable/ic_inputboard_nav_bar_keyboard_settings_icon_12dp</item>
+        <item name="iconSpaceKey">@drawable/sym_keyboard_space_holo_dark</item>
+        <item name="iconSpaceKeyForNumberLayout">@drawable/sym_keyboard_space_holo_dark</item>
+        <item name="iconTabKey">@drawable/sym_keyboard_tab_holo_dark</item>
+        <item name="iconVoiceInputActiveKey">@drawable/ic_inputboard_nav_bar_voice_active_icon_24dp</item>
+        <item name="iconVoiceInputBigKey">@drawable/ic_uim_voice_enabled_36dp</item>
+        <item name="iconVoiceInputBigKeyDisabled">@drawable/ic_uim_voice_disabled_36dp</item>
+        <item name="iconVoiceInputKey">@drawable/ic_inputboard_nav_bar_voice_inactive_icon_24dp</item>
+        <item name="iconVoiceInputKeyDisabled">@drawable/ic_uim_voice_disabled_24dp</item>
+        <item name="iconVoiceInputSmallKey">@drawable/ic_keyboard_voice_grey_16dp</item>
+        <item name="iconZwjKey">@drawable/sym_keyboard_zwj_holo_dark</item>
+        <item name="iconZwnjKey">@drawable/sym_keyboard_zwnj_holo_dark</item>
+    </style>
+    <style name="KeyboardIcons.LXX_Dark" parent="@style/KeyboardIcons">
+        <item name="iconDeleteKey">@drawable/sym_keyboard_delete_lxx_dark</item>
+        <item name="iconDeleteRTLKey">@drawable/sym_keyboard_delete_rtl_lxx_dark</item>
+        <item name="iconDoneKey">@drawable/sym_keyboard_done_lxx_dark</item>
+        <item name="iconEmojiActionKey">@drawable/sym_keyboard_smiley_lxx_dark</item>
+        <item name="iconEmojiBigKey">@drawable/ic_uim_emoji_enabled_36dp</item>
+        <item name="iconEmojiBigKeyDisabled">@drawable/ic_uim_emoji_disabled_36dp</item>
+        <item name="iconEmojiKey">@drawable/ic_uim_emoji_enabled_24dp</item>
+        <item name="iconEmojiKeyDisabled">@drawable/ic_uim_emoji_disabled_24dp</item>
+        <item name="iconEmojiNormalKey">@drawable/sym_keyboard_smiley_lxx_dark</item>
+        <item name="iconEnterKey">@drawable/sym_keyboard_return_lxx_dark</item>
+        <item name="iconFccKey">@drawable/ic_fcc_arrow_up_grey_24dp</item>
+        <item name="iconFccKeyDisabled">@drawable/ic_keyboard_arrow_down_white_24dp</item>
+        <item name="iconGoKey">@drawable/sym_keyboard_go_lxx_dark</item>
+        <item name="iconHideInputMenuBigKey">@drawable/ic_uim_hide_enabled_36dp</item>
+        <item name="iconHideInputMenuKey">@drawable/ic_uim_hide_enabled_24dp</item>
+        <item name="iconInputSettingsBigKey">@drawable/ic_uim_settings_enabled_36dp</item>
+        <item name="iconInputSettingsBigKeyDisabled">@drawable/ic_uim_settings_disabled_36dp</item>
+        <item name="iconInputSettingsKey">@drawable/ic_uim_settings_enabled_24dp</item>
+        <item name="iconInputSettingsKeyDisabled">@drawable/ic_uim_settings_disabled_24dp</item>
+        <item name="iconLanguageQuickSwitchKey">@drawable/sym_keyboard_language_switch_lxx_dark</item>
+        <item name="iconLanguageSwitchKey">@drawable/sym_keyboard_language_switch_small_dark</item>
+        <item name="iconNextKey">@drawable/sym_keyboard_next_lxx_dark</item>
+        <item name="iconPasteBigKey">@drawable/ic_uim_paste_enabled_36dp</item>
+        <item name="iconPasteBigKeyDisabled">@drawable/ic_uim_paste_disabled_36dp</item>
+        <item name="iconPasteKey">@drawable/ic_inputboard_nav_bar_clipboard_icon_inactive_24dp</item>
+        <item name="iconPasteKeyDisabled">@drawable/ic_inputboard_nav_bar_clipboard_icon_disabled_24dp</item>
+        <item name="iconPkbEnterKey">@drawable/sym_keyboard_return_lxx_dark</item>
+        <item name="iconPreviousKey">@drawable/sym_keyboard_previous_lxx_dark</item>
+        <item name="iconSearchKey">@drawable/sym_keyboard_search_lxx_dark</item>
+        <item name="iconSendKey">@drawable/sym_keyboard_send_lxx_dark</item>
+        <item name="iconSettingsKey">@drawable/sym_keyboard_settings_lxx_dark</item>
+        <item name="iconShiftKey">@drawable/sym_keyboard_shift_lxx_dark</item>
+        <item name="iconShiftKeyShifted">@drawable/sym_keyboard_shift_locked_lxx_dark</item>
+        <item name="iconShortcutKey">@drawable/sym_keyboard_voice_lxx_dark</item>
+        <item name="iconShortcutKeyDisabled">@drawable/sym_keyboard_voice_off_lxx_dark</item>
+        <item name="iconShowInputMenuKey">@drawable/ic_more_vert_grey_16dp</item>
+        <item name="iconSpaceKey">@null</item>
+        <item name="iconSpaceKeyForNumberLayout">@drawable/sym_keyboard_space_lxx_dark</item>
+        <item name="iconTabKey">@drawable/sym_keyboard_tab_lxx_dark</item>
+        <item name="iconVoiceInputBigKey">@drawable/ic_uim_voice_enabled_36dp</item>
+        <item name="iconVoiceInputBigKeyDisabled">@drawable/ic_uim_voice_disabled_36dp</item>
+        <item name="iconVoiceInputKey">@drawable/ic_uim_voice_enabled_24dp</item>
+        <item name="iconVoiceInputKeyDisabled">@drawable/ic_uim_voice_disabled_24dp</item>
+        <item name="iconVoiceInputSmallKey">@drawable/ic_keyboard_voice_grey_16dp</item>
+        <item name="iconZwjKey">@drawable/sym_keyboard_zwj_lxx_dark</item>
+        <item name="iconZwnjKey">@drawable/sym_keyboard_zwnj_lxx_dark</item>
+    </style>
+    <style name="KeyboardIcons.LXX_Light" parent="@style/KeyboardIcons">
+        <item name="iconDeleteKey">@drawable/sym_keyboard_delete_lxx_light</item>
+        <item name="iconDeleteRTLKey">@drawable/sym_keyboard_delete_rtl_lxx_light</item>
+        <item name="iconDoneKey">@drawable/sym_keyboard_done_lxx_light</item>
+        <item name="iconEmojiActionKey">@drawable/sym_keyboard_smiley_lxx_dark</item>
+        <item name="iconEmojiBigKey">@drawable/ic_uim_emoji_enabled_36dp</item>
+        <item name="iconEmojiBigKeyDisabled">@drawable/ic_uim_emoji_disabled_36dp</item>
+        <item name="iconEmojiKey">@drawable/ic_uim_emoji_enabled_24dp</item>
+        <item name="iconEmojiKeyDisabled">@drawable/ic_uim_emoji_disabled_24dp</item>
+        <item name="iconEmojiNormalKey">@drawable/sym_keyboard_smiley_lxx_light</item>
+        <item name="iconEnterKey">@drawable/sym_keyboard_return_lxx_light</item>
+        <item name="iconFccKey">@drawable/ic_fcc_arrow_up_grey_24dp</item>
+        <item name="iconFccKeyDisabled">@drawable/ic_keyboard_arrow_down_white_24dp</item>
+        <item name="iconGoKey">@drawable/sym_keyboard_go_lxx_light</item>
+        <item name="iconHideInputMenuBigKey">@drawable/ic_uim_hide_enabled_36dp</item>
+        <item name="iconHideInputMenuKey">@drawable/ic_uim_hide_enabled_24dp</item>
+        <item name="iconInputSettingsBigKey">@drawable/ic_uim_settings_enabled_36dp</item>
+        <item name="iconInputSettingsBigKeyDisabled">@drawable/ic_uim_settings_disabled_36dp</item>
+        <item name="iconInputSettingsKey">@drawable/ic_uim_settings_enabled_24dp</item>
+        <item name="iconInputSettingsKeyDisabled">@drawable/ic_uim_settings_disabled_24dp</item>
+        <item name="iconLanguageQuickSwitchKey">@drawable/sym_keyboard_language_switch_lxx_light</item>
+        <item name="iconLanguageSwitchKey">@drawable/sym_keyboard_language_switch_lxx_light</item>
+        <item name="iconNextKey">@drawable/sym_keyboard_next_lxx_light</item>
+        <item name="iconPasteBigKey">@drawable/ic_uim_paste_enabled_36dp</item>
+        <item name="iconPasteBigKeyDisabled">@drawable/ic_uim_paste_disabled_36dp</item>
+        <item name="iconPasteKey">@drawable/ic_inputboard_nav_bar_clipboard_icon_inactive_24dp</item>
+        <item name="iconPasteKeyDisabled">@drawable/ic_inputboard_nav_bar_clipboard_icon_disabled_24dp</item>
+        <item name="iconPkbEnterKey">@drawable/sym_keyboard_return_lxx_light</item>
+        <item name="iconPreviousKey">@drawable/sym_keyboard_previous_lxx_light</item>
+        <item name="iconSearchKey">@drawable/sym_keyboard_search_lxx_light</item>
+        <item name="iconSendKey">@drawable/sym_keyboard_send_lxx_light</item>
+        <item name="iconSettingsKey">@drawable/sym_keyboard_settings_lxx_light</item>
+        <item name="iconShiftKey">@drawable/sym_keyboard_shift_lxx_light</item>
+        <item name="iconShiftKeyShifted">@drawable/sym_keyboard_shift_locked_lxx_light</item>
+        <item name="iconShortcutKey">@drawable/sym_keyboard_voice_lxx_light</item>
+        <item name="iconShortcutKeyDisabled">@drawable/sym_keyboard_voice_off_lxx_light</item>
+        <item name="iconShowInputMenuKey">@drawable/ic_more_vert_grey_16dp</item>
+        <item name="iconSpaceKey">@null</item>
+        <item name="iconSpaceKeyForNumberLayout">@drawable/sym_keyboard_space_lxx_light</item>
+        <item name="iconTabKey">@drawable/sym_keyboard_tab_lxx_light</item>
+        <item name="iconVoiceInputBigKey">@drawable/ic_uim_voice_enabled_36dp</item>
+        <item name="iconVoiceInputBigKeyDisabled">@drawable/ic_uim_voice_disabled_36dp</item>
+        <item name="iconVoiceInputKey">@drawable/ic_uim_voice_enabled_24dp</item>
+        <item name="iconVoiceInputKeyDisabled">@drawable/ic_uim_voice_disabled_24dp</item>
+        <item name="iconVoiceInputSmallKey">@drawable/ic_keyboard_voice_grey_16dp</item>
+        <item name="iconZwjKey">@drawable/sym_keyboard_zwj_lxx_light</item>
+        <item name="iconZwnjKey">@drawable/sym_keyboard_zwnj_lxx_light</item>
+    </style>
+    <style name="KeyboardTheme.ICS" parent="@style/KeyboardIcons.Holo">
+        <item name="emojiPalettesViewStyle">@style/EmojiPalettesView.ICS</item>
+        <item name="keyboardStyle">@style/Keyboard.ICS</item>
+        <item name="keyboardViewStyle">@style/KeyboardView.ICS</item>
+        <item name="mainKeyboardViewStyle">@style/MainKeyboardView.ICS</item>
+        <item name="moreKeysKeyboardStyle">@style/MoreKeysKeyboard.ICS</item>
+        <item name="moreKeysKeyboardViewForActionStyle">@style/MoreKeysKeyboardView.ICS</item>
+        <item name="moreKeysKeyboardViewStyle">@style/MoreKeysKeyboardView.ICS</item>
+        <item name="notificationStyle">@style/NotificationStyle.ICS</item>
+        <item name="suggestionStripViewStyle">@style/SuggestionStripView.ICS</item>
+        <item name="suggestionWordStyle">@style/SuggestionWord.ICS</item>
+    </style>
+    <style name="KeyboardTheme.KLP" parent="@style/KeyboardIcons.Holo">
+        <item name="accentsBarStyle">@style/AccentsBar.KLP</item>
+        <item name="diacriticsBarStyle">@style/DiacriticsBar.KLP</item>
+        <item name="emojiPalettesViewStyle">@style/EmojiPalettesView.KLP</item>
+        <item name="keyboardStyle">@style/Keyboard.KLP</item>
+        <item name="keyboardViewStyle">@style/KeyboardView.KLP</item>
+        <item name="mainKeyboardViewStyle">@style/MainKeyboardView.KLP</item>
+        <item name="moreKeysKeyboardStyle">@style/MoreKeysKeyboard.KLP</item>
+        <item name="moreKeysKeyboardViewForActionStyle">@style/MoreKeysKeyboardView.KLP</item>
+        <item name="moreKeysKeyboardViewStyle">@style/MoreKeysKeyboardView.KLP</item>
+        <item name="notificationStyle">@style/NotificationStyle.KLP</item>
+        <item name="suggestionStripViewStyle">@style/SuggestionStripView.KLP</item>
+        <item name="suggestionWordStyle">@style/SuggestionWord.KLP</item>
+    </style>
+    <style name="KeyboardTheme.LXX_Dark" parent="@style/KeyboardIcons.LXX_Dark">
+        <item name="emojiPalettesViewStyle">@style/EmojiPalettesView.LXX_Dark</item>
+        <item name="keyboardStyle">@style/Keyboard.LXX_Dark</item>
+        <item name="keyboardViewStyle">@style/KeyboardView.LXX_Dark</item>
+        <item name="mainKeyboardViewStyle">@style/MainKeyboardView.LXX_Dark</item>
+        <item name="moreKeysKeyboardStyle">@style/MoreKeysKeyboard.LXX_Dark</item>
+        <item name="moreKeysKeyboardViewForActionStyle">@style/MoreKeysKeyboardView.LXX_Dark.Action</item>
+        <item name="moreKeysKeyboardViewStyle">@style/MoreKeysKeyboardView.LXX_Dark</item>
+        <item name="notificationStyle">@style/NotificationStyle.LXX_Dark</item>
+        <item name="suggestionStripViewStyle">@style/SuggestionStripView.LXX_Dark</item>
+        <item name="suggestionWordStyle">@style/SuggestionWord.LXX_Dark</item>
+    </style>
+    <style name="KeyboardTheme.LXX_Light" parent="@style/KeyboardIcons.LXX_Light">
+        <item name="emojiPalettesViewStyle">@style/EmojiPalettesView.LXX_Light</item>
+        <item name="keyboardStyle">@style/Keyboard.LXX_Light</item>
+        <item name="keyboardViewStyle">@style/KeyboardView.LXX_Light</item>
+        <item name="mainKeyboardViewStyle">@style/MainKeyboardView.LXX_Light</item>
+        <item name="moreKeysKeyboardStyle">@style/MoreKeysKeyboard.LXX_Light</item>
+        <item name="moreKeysKeyboardViewForActionStyle">@style/MoreKeysKeyboardView.LXX_Light.Action</item>
+        <item name="moreKeysKeyboardViewStyle">@style/MoreKeysKeyboardView.LXX_Light</item>
+        <item name="notificationStyle">@style/NotificationStyle.LXX_Light</item>
+        <item name="suggestionStripViewStyle">@style/SuggestionStripView.LXX_Light</item>
+        <item name="suggestionWordStyle">@style/SuggestionWord.LXX_Light</item>
+    </style>
+    <style name="KeyboardView" parent="">
+        <item name="autoCorrectionOnSpacebarTextRatio">@fraction/config_autocorrection_on_spacebar_text_ratio</item>
+        <item name="backgroundDimAlpha">128</item>
+        <item name="ckbTouchNoiseThresholdTime">@integer/config_ckb_touch_noise_threshold_time</item>
+        <item name="gestureDetectFastMoveSpeedThreshold">@fraction/config_gesture_detect_fast_move_speed_threshold</item>
+        <item name="gestureDynamicDistanceThresholdFrom">@fraction/config_gesture_dynamic_distance_threshold_from</item>
+        <item name="gestureDynamicDistanceThresholdTo">@fraction/config_gesture_dynamic_distance_threshold_to</item>
+        <item name="gestureDynamicThresholdDecayDuration">@integer/config_gesture_dynamic_threshold_decay_duration</item>
+        <item name="gestureDynamicTimeThresholdFrom">@integer/config_gesture_dynamic_time_threshold_from</item>
+        <item name="gestureDynamicTimeThresholdTo">@integer/config_gesture_dynamic_time_threshold_to</item>
+        <item name="gestureRecognitionMinimumTime">@integer/config_gesture_recognition_minimum_time</item>
+        <item name="gestureRecognitionSpeedThreshold">@fraction/config_gesture_recognition_speed_threshold</item>
+        <item name="gestureRecognitionUpdateTime">@integer/config_gesture_recognition_update_time</item>
+        <item name="gestureSamplingMinimumDistance">@fraction/config_gesture_sampling_minimum_distance</item>
+        <item name="gestureStaticTimeThresholdAfterFastTyping">@integer/config_gesture_static_time_threshold_after_fast_typing</item>
+        <item name="gestureTrailBodyRatio">@integer/config_gesture_trail_body_ratio</item>
+        <item name="gestureTrailEndWidth">@dimen/config_gesture_trail_end_width</item>
+        <item name="gestureTrailFadeoutDuration">@integer/config_gesture_trail_fadeout_duration</item>
+        <item name="gestureTrailFadeoutStartDelay">@integer/config_gesture_trail_fadeout_start_delay</item>
+        <item name="gestureTrailMaxInterpolationAngularThreshold">@integer/config_gesture_trail_max_interpolation_angular_threshold</item>
+        <item name="gestureTrailMaxInterpolationDistanceThreshold">@dimen/config_gesture_trail_max_interpolation_distance_threshold</item>
+        <item name="gestureTrailMaxInterpolationSegments">@integer/config_gesture_trail_max_interpolation_segments</item>
+        <item name="gestureTrailMinSamplingDistance">@dimen/config_gesture_trail_min_sampling_distance</item>
+        <item name="gestureTrailShadowRatio">@integer/config_gesture_trail_shadow_ratio</item>
+        <item name="gestureTrailStartWidth">@dimen/config_gesture_trail_start_width</item>
+        <item name="gestureTrailUpdateInterval">@integer/config_gesture_trail_update_interval</item>
+        <item name="ignoreAltCodeKeyTimeout">@integer/config_ignore_alt_code_key_timeout</item>
+        <item name="keyBackground">@drawable/btn_keyboard_key_klp</item>
+        <item name="keyFontFamily">sans-serif</item>
+        <item name="keyHintLetterPadding">@dimen/config_key_hint_letter_padding</item>
+        <item name="keyHysteresisDistance">@dimen/config_key_hysteresis_distance</item>
+        <item name="keyHysteresisDistanceForSlidingModifier">@dimen/config_key_hysteresis_distance_for_sliding_modifier</item>
+        <item name="keyMultilineHintLabelPadding">@dimen/config_key_multiline_hint_label_padding</item>
+        <item name="keyMultilineHintLabelRatio">@fraction/config_key_multiline_hint_label_ratio</item>
+        <item name="keyMultilineHintLabelVerticalAdjustmentRatio">@fraction/config_key_multiline_hint_label_vertical_adjustment</item>
+        <item name="keyPopupHintLetterPadding">@dimen/config_key_popup_hint_letter_padding</item>
+        <item name="keyPreviewLingerTimeout">@integer/config_key_preview_linger_timeout</item>
+        <item name="keyPreviewTextRatio">@fraction/config_key_preview_text_ratio</item>
+        <item name="keyRepeatInterval">@integer/config_key_repeat_interval</item>
+        <item name="keyRepeatStartTimeout">@integer/config_key_repeat_start_timeout</item>
+        <item name="keySelectionByDraggingFinger">@bool/config_key_selection_by_dragging_finger</item>
+        <item name="keyShiftedLetterHintPadding">@dimen/config_key_shifted_letter_hint_padding</item>
+        <item name="keyTextShadowRadius">-1</item>
+        <item name="keyTypeface">normal</item>
+        <item name="languageOnSpacebarFadeoutAnimator">@anim/language_on_spacebar_fadeout</item>
+        <item name="languageOnSpacebarFinalAlpha">@integer/config_language_on_spacebar_final_alpha</item>
+        <item name="languageOnSpacebarTextRatio">@fraction/config_language_on_spacebar_text_ratio</item>
+        <item name="lockFocusToFirstOnDownKeyDuration">@integer/config_on_key_down_focus_lock_duration</item>
+        <item name="longPressShiftLockTimeout">@integer/config_longpress_shift_lock_timeout</item>
+        <item name="minimumScaleOfSpacebarText">@fraction/config_minimum_scale_of_spacebar_text</item>
+        <item name="moreKeysKeyboardLayout">@layout/more_keys_keyboard</item>
+        <item name="showMoreKeysKeyboardAtTouchedPoint">@bool/config_show_more_keys_keyboard_at_touched_point</item>
+        <item name="slidingKeyInputPreviewBodyRatio">@integer/config_sliding_key_input_preview_body_ratio</item>
+        <item name="slidingKeyInputPreviewShadowRatio">@integer/config_sliding_key_input_preview_shadow_ratio</item>
+        <item name="slidingKeyInputPreviewWidth">@dimen/config_sliding_key_input_preview_width</item>
+        <item name="suppressKeyPreviewAfterBatchInputDuration">@integer/config_suppress_key_preview_after_batch_input_duration</item>
+        <item name="touchNoiseThresholdDistance">@dimen/config_touch_noise_threshold_distance</item>
+        <item name="touchNoiseThresholdTime">@integer/config_touch_noise_threshold_time</item>
+        <item name="verticalCorrection">@dimen/config_keyboard_vertical_correction</item>
+    </style>
+    <style name="KeyboardView.Holo" parent="@style/KeyboardView">
+        <item name="keyFontFamily">sans-serif-medium</item>
+        <item name="keyHintLabelOffCenterRatio">250%</item>
+        <item name="keyHintLabelRatio">@fraction/config_key_hint_label_ratio_holo</item>
+        <item name="keyHintLetterRatio">@fraction/config_key_hint_letter_ratio_holo</item>
+        <item name="keyLabelOffCenterRatio">-125%</item>
+        <item name="keyLabelSize">@fraction/config_key_label_ratio_holo</item>
+        <item name="keyLargeLetterRatio">@fraction/config_key_large_letter_ratio_holo</item>
+        <item name="keyLetterSize">@fraction/config_key_letter_ratio_holo</item>
+        <item name="keyPopupHintLetter">…</item>
+        <item name="keyShiftedLetterHintRatio">@fraction/config_key_shifted_letter_hint_ratio_holo</item>
+        <item name="keyTypeface">normal</item>
+        <item name="spacebarIconWidthRatio">0.4</item>
+    </style>
+    <style name="KeyboardView.ICS" parent="@style/KeyboardView.Holo">
+        <item name="android:background">@drawable/keyboard_background_holo</item>
+        <item name="alwaysHighlightKeyBackground">@drawable/btn_keyboard_key_always_highlight_ics</item>
+        <item name="emojiKeyBackground">@drawable/btn_keyboard_key_emoji_ics</item>
+        <item name="functionalKeyBackground">@drawable/btn_keyboard_key_functional_ics</item>
+        <item name="functionalTextColor">@color/key_text_color_holo</item>
+        <item name="keyBackground">@drawable/btn_keyboard_key_ics</item>
+        <item name="keyHintLabelColor">@color/key_hint_label_color_holo</item>
+        <item name="keyHintLetterColor">@color/key_hint_letter_color_holo</item>
+        <item name="keyPreviewTextColor">@color/key_text_color_holo</item>
+        <item name="keyShiftedLetterHintActivatedColor">@color/key_shifted_letter_hint_activated_color_holo</item>
+        <item name="keyShiftedLetterHintInactivatedColor">@color/key_shifted_letter_hint_inactivated_color_holo</item>
+        <item name="keyTextColor">@color/key_text_color_holo</item>
+        <item name="keyTextInactivatedColor">@color/key_text_inactivated_color_holo</item>
+        <item name="slideFunctionalKeyBackground">@drawable/btn_keyboard_key_slide_functional_klp</item>
+        <item name="slideKeyBackground">@drawable/btn_keyboard_key_slide_klp</item>
+        <item name="spacebarBackground">@drawable/btn_keyboard_spacebar_ics</item>
+    </style>
+    <style name="KeyboardView.KLP" parent="@style/KeyboardView.Holo">
+        <item name="android:background">@drawable/keyboard_background_holo</item>
+        <item name="alwaysHighlightKeyBackground">@drawable/btn_keyboard_key_always_highlight_klp</item>
+        <item name="emojiKeyBackground">@drawable/btn_keyboard_key_emoji_klp</item>
+        <item name="functionalKeyBackground">@drawable/btn_keyboard_key_functional_klp</item>
+        <item name="functionalTextColor">@color/key_text_color_holo</item>
+        <item name="keyBackground">@drawable/btn_keyboard_key_klp</item>
+        <item name="keyHintLabelColor">@color/key_hint_label_color_holo</item>
+        <item name="keyHintLetterColor">@color/key_hint_letter_color_holo</item>
+        <item name="keyPreviewTextColor">@color/key_text_color_holo</item>
+        <item name="keyShiftedLetterHintActivatedColor">@color/key_shifted_letter_hint_activated_color_holo</item>
+        <item name="keyShiftedLetterHintInactivatedColor">@color/key_shifted_letter_hint_inactivated_color_holo</item>
+        <item name="keyTextColor">@color/key_text_color_holo</item>
+        <item name="keyTextInactivatedColor">@color/key_text_inactivated_color_holo</item>
+        <item name="slideFunctionalKeyBackground">@drawable/btn_keyboard_key_slide_functional_klp</item>
+        <item name="slideKeyBackground">@drawable/btn_keyboard_key_slide_klp</item>
+        <item name="spacebarBackground">@drawable/btn_keyboard_spacebar_klp</item>
+    </style>
+    <style name="KeyboardView.LXX" parent="@style/KeyboardView">
+        <item name="keyHintLabelOffCenterRatio">300%</item>
+        <item name="keyHintLabelRatio">@fraction/config_key_hint_label_ratio_lxx</item>
+        <item name="keyHintLetterRatio">@fraction/config_key_hint_letter_ratio_lxx</item>
+        <item name="keyLabelFlags">alignHintLabelToBottom</item>
+        <item name="keyLabelOffCenterRatio">-80%</item>
+        <item name="keyLabelSize">@fraction/config_key_label_ratio_lxx</item>
+        <item name="keyLargeLetterRatio">@fraction/config_key_large_letter_ratio_lxx</item>
+        <item name="keyLetterSize">@fraction/config_key_letter_ratio_lxx</item>
+        <item name="keyPopupHintLetter">@null</item>
+        <item name="keyShiftedLetterHintRatio">@fraction/config_key_shifted_letter_hint_ratio_lxx</item>
+        <item name="keyTypeface">normal</item>
+        <item name="spacebarIconWidthRatio">0.9</item>
+    </style>
+    <style name="KeyboardView.LXX_Dark" parent="@style/KeyboardView.LXX">
+        <item name="android:background">@drawable/keyboard_background_lxx_dark</item>
+        <item name="alwaysHighlightKeyBackground">@drawable/btn_keyboard_key_always_highlight_lxx_dark</item>
+        <item name="functionalKeyBackground">@drawable/btn_keyboard_key_functional_lxx_dark</item>
+        <item name="functionalTextColor">@color/key_text_color_lxx_dark</item>
+        <item name="keyBackground">@drawable/btn_keyboard_key_lxx_dark</item>
+        <item name="keyHintLabelColor">@color/key_text_inactive_color_lxx_dark</item>
+        <item name="keyHintLetterColor">@color/key_hint_letter_color_lxx_dark</item>
+        <item name="keyPreviewTextColor">@color/key_text_color_lxx_dark</item>
+        <item name="keyShiftedLetterHintActivatedColor">@color/key_text_color_lxx_dark</item>
+        <item name="keyShiftedLetterHintInactivatedColor">@color/key_text_inactive_color_lxx_dark</item>
+        <item name="keyTextColor">@color/key_text_color_lxx_dark</item>
+        <item name="keyTextInactivatedColor">@color/key_functional_text_color_lxx_dark</item>
+        <item name="slideFunctionalKeyBackground">@drawable/btn_keyboard_key_slide_functional_klp</item>
+        <item name="slideKeyBackground">@drawable/btn_keyboard_key_slide_klp</item>
+        <item name="spacebarBackground">@drawable/btn_keyboard_spacebar_lxx_dark</item>
+    </style>
+    <style name="KeyboardView.LXX_Light" parent="@style/KeyboardView.LXX">
+        <item name="android:background">@drawable/keyboard_background_lxx_light</item>
+        <item name="alwaysHighlightKeyBackground">@drawable/btn_keyboard_key_always_highlight_lxx_light</item>
+        <item name="functionalKeyBackground">@drawable/btn_keyboard_key_functional_lxx_light</item>
+        <item name="functionalTextColor">@color/key_functional_text_color_lxx_light</item>
+        <item name="keyBackground">@drawable/btn_keyboard_key_lxx_light</item>
+        <item name="keyHintLabelColor">@color/key_text_inactive_color_lxx_light</item>
+        <item name="keyHintLetterColor">@color/key_hint_letter_color_lxx_light</item>
+        <item name="keyPreviewTextColor">@color/key_text_color_lxx_light</item>
+        <item name="keyShiftedLetterHintActivatedColor">@color/key_text_color_lxx_light</item>
+        <item name="keyShiftedLetterHintInactivatedColor">@color/key_text_inactive_color_lxx_light</item>
+        <item name="keyTextColor">@color/key_text_color_lxx_light</item>
+        <item name="keyTextInactivatedColor">@color/key_text_inactive_color_lxx_light</item>
+        <item name="slideFunctionalKeyBackground">@drawable/btn_keyboard_key_slide_functional_klp</item>
+        <item name="slideKeyBackground">@drawable/btn_keyboard_key_slide_klp</item>
+        <item name="spacebarBackground">@drawable/btn_keyboard_spacebar_lxx_light</item>
+    </style>
+    <style name="MainKeyboardView" parent="@style/KeyboardView">
+    </style>
+    <style name="MainKeyboardView.ICS" parent="@style/KeyboardView.ICS">
+        <item name="autoCorrectionOnSpacebarTextColor">@color/autocorrection_on_spacebar_text_color</item>
+        <item name="gestureTrailColor">@color/highlight_color_ics</item>
+        <item name="keyPreviewBackground">@drawable/keyboard_key_feedback_ics</item>
+        <item name="keyPreviewDismissAnimator">@anim/key_preview_dismiss_holo</item>
+        <item name="keyPreviewHeight">@dimen/config_key_preview_height_holo</item>
+        <item name="keyPreviewOffset">@dimen/config_key_preview_offset_holo</item>
+        <item name="keyPreviewShowUpAnimator">@anim/key_preview_show_up_holo</item>
+        <item name="languageOnSpacebarTextColor">@color/spacebar_text_color_holo</item>
+        <item name="languageOnSpacebarTextShadowColor">@color/spacebar_text_shadow_color_holo</item>
+        <item name="languageOnSpacebarTextShadowRadius">1</item>
+        <item name="slidingKeyInputPreviewColor">@color/highlight_translucent_color_ics</item>
+    </style>
+    <style name="MainKeyboardView.KLP" parent="@style/KeyboardView.KLP">
+        <item name="autoCorrectionOnSpacebarTextColor">@color/autocorrection_on_spacebar_text_color</item>
+        <item name="gestureTrailColor">@color/highlight_color_ics</item>
+        <item name="keyPreviewBackground">@drawable/keyboard_key_feedback_klp</item>
+        <item name="keyPreviewDismissAnimator">@anim/key_preview_dismiss_holo</item>
+        <item name="keyPreviewHeight">@dimen/config_key_preview_height_holo</item>
+        <item name="keyPreviewOffset">@dimen/config_key_preview_offset_holo</item>
+        <item name="keyPreviewShowUpAnimator">@anim/key_preview_show_up_holo</item>
+        <item name="languageOnSpacebarTextColor">@color/spacebar_text_color_holo</item>
+        <item name="languageOnSpacebarTextShadowColor">@color/spacebar_text_shadow_color_holo</item>
+        <item name="languageOnSpacebarTextShadowRadius">1</item>
+        <item name="slidingKeyInputPreviewColor">@color/highlight_translucent_color_klp</item>
+    </style>
+    <style name="MainKeyboardView.LXX_Dark" parent="@style/KeyboardView.LXX_Dark">
+        <item name="autoCorrectionOnSpacebarTextColor">@color/autocorrection_on_spacebar_text_color</item>
+        <item name="gestureTrailColor">@color/gesture_trail_color_lxx_dark</item>
+        <item name="keyPreviewBackground">@drawable/keyboard_key_feedback_lxx_dark</item>
+        <item name="keyPreviewDismissAnimator">@anim/key_preview_dismiss_lxx</item>
+        <item name="keyPreviewHeight">@dimen/config_key_preview_height_lxx</item>
+        <item name="keyPreviewOffset">@dimen/config_key_preview_offset_lxx</item>
+        <item name="keyPreviewShowUpAnimator">@anim/key_preview_show_up_lxx</item>
+        <item name="languageOnSpacebarTextColor">@color/key_text_inactive_color_lxx_dark</item>
+        <item name="languageOnSpacebarTextShadowRadius">-1</item>
+        <item name="moreKeysKeyboardForActionLayout">@layout/more_keys_keyboard_for_action_lxx</item>
+        <item name="slidingKeyInputPreviewColor">@color/sliding_key_input_preview_color_lxx_dark</item>
+    </style>
+    <style name="MainKeyboardView.LXX_Light" parent="@style/KeyboardView.LXX_Light">
+        <item name="autoCorrectionOnSpacebarTextColor">@color/autocorrection_on_spacebar_text_color</item>
+        <item name="gestureTrailColor">@color/gesture_trail_color_lxx_light</item>
+        <item name="keyPreviewBackground">@drawable/keyboard_key_feedback_lxx_light</item>
+        <item name="keyPreviewDismissAnimator">@anim/key_preview_dismiss_lxx</item>
+        <item name="keyPreviewHeight">@dimen/config_key_preview_height_lxx</item>
+        <item name="keyPreviewOffset">@dimen/config_key_preview_offset_lxx</item>
+        <item name="keyPreviewShowUpAnimator">@anim/key_preview_show_up_lxx</item>
+        <item name="languageOnSpacebarTextColor">@color/language_on_spacebar_text_color_lxx_light</item>
+        <item name="languageOnSpacebarTextShadowRadius">-1</item>
+        <item name="moreKeysKeyboardForActionLayout">@layout/more_keys_keyboard_for_action_lxx</item>
+        <item name="slidingKeyInputPreviewColor">@color/sliding_key_input_preview_color_lxx_light</item>
+    </style>
+    <style name="MoreKeysKeyboard" parent="">
+    </style>
+    <style name="MoreKeysKeyboard.ICS" parent="@style/Keyboard.ICS">
+        <item name="horizontalGap">0%p</item>
+        <item name="keyboardBottomPadding">0%p</item>
+        <item name="keyboardTopPadding">0%p</item>
+        <item name="touchPositionCorrectionData">@null</item>
+    </style>
+    <style name="MoreKeysKeyboard.KLP" parent="@style/Keyboard.KLP">
+        <item name="horizontalGap">0%p</item>
+        <item name="keyboardBottomPadding">0%p</item>
+        <item name="keyboardTopPadding">0%p</item>
+        <item name="touchPositionCorrectionData">@null</item>
+    </style>
+    <style name="MoreKeysKeyboard.LXX_Dark" parent="@style/Keyboard.LXX_Dark">
+        <item name="horizontalGap">0%p</item>
+        <item name="keyboardBottomPadding">0%p</item>
+        <item name="keyboardTopPadding">0%p</item>
+        <item name="touchPositionCorrectionData">@null</item>
+    </style>
+    <style name="MoreKeysKeyboard.LXX_Light" parent="@style/Keyboard.LXX_Light">
+        <item name="horizontalGap">0%p</item>
+        <item name="keyboardBottomPadding">0%p</item>
+        <item name="keyboardTopPadding">0%p</item>
+        <item name="touchPositionCorrectionData">@null</item>
+    </style>
+    <style name="MoreKeysKeyboardView" parent="">
+    </style>
+    <style name="MoreKeysKeyboardView.ICS" parent="@style/KeyboardView.ICS">
+        <item name="android:background">@drawable/keyboard_popup_panel_background_ics</item>
+        <item name="keyBackground">@drawable/btn_keyboard_key_popup_ics</item>
+        <item name="keyTypeface">normal</item>
+        <item name="moreKeysDivider">@drawable/more_keys_divider</item>
+        <item name="verticalCorrection">@dimen/config_more_keys_keyboard_vertical_correction_holo</item>
+    </style>
+    <style name="MoreKeysKeyboardView.KLP" parent="@style/KeyboardView.KLP">
+        <item name="android:background">@drawable/keyboard_popup_panel_background_klp</item>
+        <item name="keyBackground">@drawable/btn_keyboard_key_popup_klp</item>
+        <item name="keyTypeface">normal</item>
+        <item name="moreKeysDivider">@drawable/more_keys_divider</item>
+        <item name="verticalCorrection">@dimen/config_more_keys_keyboard_vertical_correction_holo</item>
+    </style>
+    <style name="MoreKeysKeyboardView.LXX_Dark" parent="@style/KeyboardView.LXX_Dark">
+        <item name="android:background">@drawable/keyboard_popup_panel_background_lxx_dark</item>
+        <item name="keyBackground">@drawable/btn_keyboard_key_popup_lxx_dark</item>
+        <item name="keyTypeface">normal</item>
+        <item name="moreKeysDivider">@drawable/more_keys_divider</item>
+        <item name="verticalCorrection">@dimen/config_more_keys_keyboard_vertical_correction_holo</item>
+    </style>
+    <style name="MoreKeysKeyboardView.LXX_Dark.Action" parent="@style/MoreKeysKeyboardView.LXX_Dark">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="keyBackground">@drawable/btn_keyboard_key_popup_action_lxx_dark</item>
+        <item name="keyLabelFlags">keepBackgroundAspectRatio</item>
+        <item name="moreKeysDivider">@null</item>
+    </style>
+    <style name="MoreKeysKeyboardView.LXX_Light" parent="@style/KeyboardView.LXX_Light">
+        <item name="android:background">@drawable/keyboard_popup_panel_background_lxx_light</item>
+        <item name="keyBackground">@drawable/btn_keyboard_key_popup_lxx_light</item>
+        <item name="keyTypeface">normal</item>
+        <item name="moreKeysDivider">@drawable/more_keys_divider</item>
+        <item name="verticalCorrection">@dimen/config_more_keys_keyboard_vertical_correction_holo</item>
+    </style>
+    <style name="MoreKeysKeyboardView.LXX_Light.Action" parent="@style/MoreKeysKeyboardView.LXX_Light">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="keyBackground">@drawable/btn_keyboard_key_popup_action_lxx_light</item>
+        <item name="keyLabelFlags">keepBackgroundAspectRatio</item>
+        <item name="moreKeysDivider">@null</item>
+    </style>
+    <style name="Notification" parent="">
+        <item name="android:textSize">@dimen/config_notification_text_size</item>
+        <item name="android:ellipsize">none</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:focusable">false</item>
+        <item name="android:clickable">false</item>
+        <item name="android:minWidth">@dimen/config_notification_min_width</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:soundEffectsEnabled">false</item>
+        <item name="android:hapticFeedbackEnabled">false</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+    </style>
+    <style name="NotificationStyle.ICS" parent="@style/Notification">
+        <item name="android:textColor">@color/highlight_color_ics</item>
+        <item name="android:background">@drawable/btn_suggestion_ics</item>
+    </style>
+    <style name="NotificationStyle.KLP" parent="@style/Notification">
+        <item name="android:textColor">@color/highlight_color_klp</item>
+        <item name="android:background">@drawable/btn_suggestion_klp</item>
+    </style>
+    <style name="NotificationStyle.LXX_Dark" parent="@style/Notification">
+        <item name="android:textColor">@color/highlight_color_lxx_dark</item>
+        <item name="android:background">@drawable/btn_suggestion_lxx_dark</item>
+    </style>
+    <style name="NotificationStyle.LXX_Light" parent="@style/Notification">
+        <item name="android:textColor">@color/highlight_color_lxx_light</item>
+        <item name="android:background">@drawable/btn_suggestion_lxx_light</item>
+    </style>
+    <style name="OnboardingTheme" parent="@style/Theme.AppCompat.Light.NoActionBar">
+        <item name="android:colorPrimaryDark">@color/onboarding_background_color_light</item>
+    </style>
+    <style name="SnackBar" parent="">
+    </style>
+    <style name="SnackBar.Default" parent="@style/SnackBar">
+        <item name="snackBarAppearance">@style/AlertView.AlertAppearance.SnackBar</item>
+    </style>
+    <style name="StatsCategory" parent="">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:paddingBottom">3dp</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:paddingStart">20dp</item>
+    </style>
+    <style name="SuggestionStripView" parent="">
+    </style>
+    <style name="SuggestionStripView.ICS" parent="@style/KeyboardView.ICS">
+        <item name="android:background">@drawable/keyboard_suggest_strip_holo</item>
+        <item name="android:src">@drawable/suggestions_strip_divider_holo</item>
+        <item name="alphaObsoleted">70%</item>
+        <item name="centerSuggestionPercentile">@fraction/config_center_suggestion_percentile</item>
+        <item name="colorAutoCorrect">@color/highlight_color_ics</item>
+        <item name="colorSuggested">@color/suggested_word_color_ics</item>
+        <item name="colorTypedWord">@color/typed_word_color_ics</item>
+        <item name="colorValidTypedWord">@color/typed_word_color_ics</item>
+        <item name="maxMoreSuggestionsRow">@integer/config_max_more_suggestions_row</item>
+        <item name="minMoreSuggestionsWidth">@fraction/config_min_more_suggestions_width</item>
+        <item name="suggestionStripOptions">validTypedWordBold|autoCorrectBold</item>
+        <item name="suggestionsCountInStrip">@integer/config_suggestions_count_in_strip</item>
+    </style>
+    <style name="SuggestionStripView.KLP" parent="@style/KeyboardView.KLP">
+        <item name="android:background">@drawable/keyboard_suggest_strip_holo</item>
+        <item name="android:src">@drawable/suggestions_strip_divider_holo</item>
+        <item name="alphaObsoleted">70%</item>
+        <item name="centerSuggestionPercentile">@fraction/config_center_suggestion_percentile</item>
+        <item name="colorAutoCorrect">@color/highlight_color_klp</item>
+        <item name="colorSuggested">@color/suggested_word_color_klp</item>
+        <item name="colorTypedWord">@color/typed_word_color_klp</item>
+        <item name="colorValidTypedWord">@color/typed_word_color_klp</item>
+        <item name="maxMoreSuggestionsRow">@integer/config_max_more_suggestions_row</item>
+        <item name="minMoreSuggestionsWidth">@fraction/config_min_more_suggestions_width</item>
+        <item name="suggestionStripOptions">validTypedWordBold|autoCorrectBold</item>
+        <item name="suggestionsCountInStrip">@integer/config_suggestions_count_in_strip</item>
+    </style>
+    <style name="SuggestionStripView.LXX_Dark" parent="@style/KeyboardView.LXX_Dark">
+        <item name="android:background">@drawable/keyboard_suggest_strip_lxx_dark</item>
+        <item name="android:src">@drawable/suggestions_strip_divider_lxx_dark</item>
+        <item name="alphaObsoleted">70%</item>
+        <item name="centerSuggestionPercentile">@fraction/config_center_suggestion_percentile</item>
+        <item name="colorAutoCorrect">@color/auto_correct_color_lxx_dark</item>
+        <item name="colorSuggested">@color/suggested_word_color_lxx_dark</item>
+        <item name="colorTypedWord">@color/typed_word_color_lxx_dark</item>
+        <item name="colorValidTypedWord">@color/typed_word_color_lxx_dark</item>
+        <item name="maxMoreSuggestionsRow">@integer/config_max_more_suggestions_row</item>
+        <item name="minMoreSuggestionsWidth">@fraction/config_min_more_suggestions_width</item>
+        <item name="suggestionStripOptions">validTypedWordBold|autoCorrectBold</item>
+        <item name="suggestionsCountInStrip">@integer/config_suggestions_count_in_strip</item>
+    </style>
+    <style name="SuggestionStripView.LXX_Light" parent="@style/KeyboardView.LXX_Light">
+        <item name="android:background">@drawable/keyboard_suggest_strip_lxx_light</item>
+        <item name="android:src">@drawable/suggestions_strip_divider_lxx_light</item>
+        <item name="alphaObsoleted">70%</item>
+        <item name="centerSuggestionPercentile">@fraction/config_center_suggestion_percentile</item>
+        <item name="colorAutoCorrect">@color/auto_correct_color_lxx_light</item>
+        <item name="colorSuggested">@color/suggested_word_color_lxx_light</item>
+        <item name="colorTypedWord">@color/typed_word_color_lxx_light</item>
+        <item name="colorValidTypedWord">@color/typed_word_color_lxx_light</item>
+        <item name="maxMoreSuggestionsRow">@integer/config_max_more_suggestions_row</item>
+        <item name="minMoreSuggestionsWidth">@fraction/config_min_more_suggestions_width</item>
+        <item name="suggestionStripOptions">validTypedWordBold|autoCorrectBold</item>
+        <item name="suggestionsCountInStrip">@integer/config_suggestions_count_in_strip</item>
+    </style>
+    <style name="SuggestionWord" parent="">
+        <item name="android:textSize">@dimen/config_suggestion_text_size</item>
+        <item name="android:ellipsize">none</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:focusable">false</item>
+        <item name="android:clickable">false</item>
+        <item name="android:minWidth">@dimen/config_suggestion_min_width</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:soundEffectsEnabled">false</item>
+        <item name="android:hapticFeedbackEnabled">false</item>
+        <item name="android:paddingStart">@dimen/config_suggestion_text_horizontal_padding</item>
+        <item name="android:paddingEnd">@dimen/config_suggestion_text_horizontal_padding</item>
+    </style>
+    <style name="SuggestionWord.ICS" parent="@style/SuggestionWord">
+        <item name="android:textColor">@color/highlight_color_ics</item>
+        <item name="android:background">@drawable/btn_suggestion_ics</item>
+    </style>
+    <style name="SuggestionWord.KLP" parent="@style/SuggestionWord">
+        <item name="android:textColor">@color/highlight_color_klp</item>
+        <item name="android:background">@drawable/btn_suggestion_klp</item>
+    </style>
+    <style name="SuggestionWord.LXX_Dark" parent="@style/SuggestionWord">
+        <item name="android:textColor">@color/highlight_color_lxx_dark</item>
+        <item name="android:background">@drawable/btn_suggestion_lxx_dark</item>
+    </style>
+    <style name="SuggestionWord.LXX_Light" parent="@style/SuggestionWord">
+        <item name="android:textColor">@color/highlight_color_lxx_light</item>
+        <item name="android:background">@drawable/btn_suggestion_lxx_light</item>
+    </style>
+    <style name="TextAppearance.BlackBerry.Button.Flat" parent="@android:style/TextAppearance.Material.Button">
+        <item name="android:textColor">?attr/ThemeBaseColorSelector</item>
+    </style>
+    <style name="TextAppearance.BlackBerry.Button.Raised" parent="@android:style/TextAppearance.Material.Button">
+        <item name="android:textColor">@color/bb_raised_button_text_color</item>
+    </style>
+    <style name="Theme.BlackBerry.Light" parent="@android:style/Theme.Material.Light">
+        <item name="android:colorBackground">@android:color/white</item>
+        <item name="android:buttonStyle">@style/Widget.BlackBerry.Light.Button</item>
+        <item name="android:imageButtonStyle">@style/Widget.BlackBerry.Light.ImageButton</item>
+        <item name="android:textColorLink">?attr/ThemeHighlightColor</item>
+        <item name="android:actionBarStyle">@style/Widget.BlackBerry.Light.ActionBar.Solid</item>
+        <item name="android:actionModeBackground">?attr/ThemeBaseColor</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:dialogTheme">@style/Theme.BlackBerry.Light.Dialog</item>
+        <item name="android:alertDialogTheme">@style/Theme.BlackBerry.Light.Dialog.Alert</item>
+        <item name="android:borderlessButtonStyle">@style/Widget.BlackBerry.Light.Button.Borderless</item>
+        <item name="android:colorControlHighlight">@color/Grey_400</item>
+        <item name="android:colorPrimary">?attr/ThemeBaseColor</item>
+        <item name="android:colorAccent">?attr/ThemeBaseColor</item>
+        <item name="android:statusBarColor">?attr/ThemeBaseColor</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:toolbarStyle">@style/Widget.BlackBerry.Toolbar</item>
+        <item name="android:colorEdgeEffect">@color/Grey_400</item>
+        <item name="ThemeBaseColor">@color/SkyBlue</item>
+        <item name="ThemeBaseColorSelector">@color/bb_default_basecolor_selector</item>
+        <item name="ThemeHighlightColor">@color/SkyBlue_700</item>
+    </style>
+    <style name="Theme.BlackBerry.Light.Dialog" parent="@android:style/Theme.Material.Light.Dialog">
+        <item name="android:colorAccent">?attr/ThemeBaseColor</item>
+    </style>
+    <style name="Theme.BlackBerry.Light.Dialog.Alert" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">?attr/ThemeBaseColor</item>
+    </style>
+    <style name="Widget.BlackBerry.Light.ActionBar.Solid" parent="@android:style/Widget.Material.Light.ActionBar.Solid">
+        <item name="android:background">@android:color/white</item>
+        <item name="android:elevation">4dp</item>
+    </style>
+    <style name="Widget.BlackBerry.Light.Button" parent="@android:style/Widget.Material.Light.Button">
+        <item name="android:textAppearance">@style/TextAppearance.BlackBerry.Button.Raised</item>
+        <item name="android:background">@drawable/bb_button_drawable</item>
+    </style>
+    <style name="Widget.BlackBerry.Light.Button.Borderless" parent="@android:style/Widget.Material.Light.Button.Borderless">
+        <item name="android:textAppearance">@style/TextAppearance.BlackBerry.Button.Flat</item>
+    </style>
+    <style name="Widget.BlackBerry.Light.ImageButton" parent="@android:style/Widget.Material.Light.ImageButton">
+        <item name="android:gravity">center</item>
+        <item name="android:background">?android:attr/selectableItemBackgroundBorderless</item>
+        <item name="android:minWidth">@dimen/action_button_min_width_material</item>
+        <item name="android:minHeight">@dimen/action_button_min_height_material</item>
+    </style>
+    <style name="Widget.BlackBerry.Toolbar" parent="@android:style/Widget.Material.Toolbar">
+        <item name="android:background">@android:color/white</item>
+        <item name="android:elevation">4dp</item>
+    </style>
+    <style name="platformActivityTheme" parent="@android:style/Theme.DeviceDefault.Light">
+    </style>
+    <style name="platformDialogTheme" parent="@android:style/Theme.DeviceDefault.Light.Dialog">
+    </style>
+    <style name="platformSettingsTheme" parent="@android:style/Theme.DeviceDefault.Light.DarkActionBar">
+    </style>
+</resources>

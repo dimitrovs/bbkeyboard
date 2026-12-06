@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path
+        name="dynamic"
+        path="dynamic/"/>
+    <files-path
+        name="work"
+        path="work/"/>
+    <files-path
+        name="nuance"
+        path="nuance/"/>
+</paths>

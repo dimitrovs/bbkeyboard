@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="user_dict_settings_learned_words_blocked">
+        <item quantity="one">Изученное слово заблокировано</item>
+        <item quantity="few">Изученные слова заблокированы</item>
+        <item quantity="many">Изученные слова заблокированы</item>
+        <item quantity="other">Изученные слова заблокированы</item>
+    </plurals>
+    <plurals name="user_dict_settings_learned_words_deleted">
+        <item quantity="one">Изученное слово удалено</item>
+        <item quantity="few">Изученные слова удалены</item>
+        <item quantity="many">Изученные слова удалены</item>
+        <item quantity="other">Изученные слова удалены</item>
+    </plurals>
+</resources>

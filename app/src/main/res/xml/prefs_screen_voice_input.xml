@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/voice_input_settings_title"
+    android:summary="@string/voice_input_settings_description">
+    <CheckBoxPreference
+        android:persistent="true"
+        android:title="@string/voice_input_use_input_language_title"
+        android:key="voice_input_use_input_language"
+        android:summary="@string/voice_input_use_input_language_summary"
+        android:defaultValue="true"/>
+    <ListPreference
+        android:persistent="true"
+        android:title="@string/language_selection_title"
+        android:key="voice_input_language_list"/>
+    <CheckBoxPreference
+        android:persistent="true"
+        android:title="@string/voice_input_prefer_offline_recognition_title"
+        android:key="voice_input_prefer_offline"
+        android:summary="@string/voice_input_prefer_offline_recognition_summary"
+        android:defaultValue="true"/>
+    <Preference
+        android:title="@string/voice_input_offline_speech_recognition_title"
+        android:key="voice_input_offline_management"
+        android:summary="@string/voice_input_offline_speech_recognition_summary"/>
+</PreferenceScreen>

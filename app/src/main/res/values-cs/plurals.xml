@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="user_dict_settings_learned_words_blocked">
+        <item quantity="one">Naučené slovo zablokováno</item>
+        <item quantity="few">Naučená slova zablokována</item>
+        <item quantity="many">Naučená slova zablokována</item>
+        <item quantity="other">Naučená slova zablokována</item>
+    </plurals>
+    <plurals name="user_dict_settings_learned_words_deleted">
+        <item quantity="one">Naučené slovo vymazáno</item>
+        <item quantity="few">Naučená slova vymazána</item>
+        <item quantity="many">Naučená slova vymazána</item>
+        <item quantity="other">Naučená slova vymazána</item>
+    </plurals>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="user_dict_settings_learned_words_blocked">
+        <item quantity="one">Naučena riječ blokirana</item>
+        <item quantity="few">Naučene riječi blokirane</item>
+        <item quantity="other">Naučenih riječi blokirano</item>
+    </plurals>
+    <plurals name="user_dict_settings_learned_words_deleted">
+        <item quantity="one">Naučena riječ izbrisana</item>
+        <item quantity="few">Naučene riječi izbrisane</item>
+        <item quantity="other">Naučenih riječi izbrisano</item>
+    </plurals>
+</resources>

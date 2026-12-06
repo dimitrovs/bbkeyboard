@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/settings_screen_CKB_gesture"
+    android:key="screen_CKB_gesture">
+    <CheckBoxPreference
+        android:persistent="true"
+        android:title="@string/swipe_down_title_ckb"
+        android:key="swipe_down_ckb"
+        android:summary="@string/swipe_down_description_ckb"/>
+    <CheckBoxPreference
+        android:persistent="true"
+        android:title="@string/double_tap_title_ckb"
+        android:key="double_tap_ckb"
+        android:summary="@string/double_tap_description_ckb"/>
+</PreferenceScreen>

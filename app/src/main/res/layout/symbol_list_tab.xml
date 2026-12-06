@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <GridView
+        android:gravity="center"
+        android:id="@+id/symbols_category_list"
+        android:paddingTop="@dimen/config_symbol_list_margin"
+        android:paddingBottom="@dimen/config_symbol_list_margin"
+        android:clipToPadding="false"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:stretchMode="columnWidth"
+        android:columnWidth="@dimen/config_symbol_list_column_width"
+        android:numColumns="auto_fit"/>
+</LinearLayout>

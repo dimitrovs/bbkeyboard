@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="user_dict_settings_learned_words_blocked">
+        <item quantity="one">Opittu sana estetty</item>
+        <item quantity="other">Opitut sanat estetty</item>
+    </plurals>
+    <plurals name="user_dict_settings_learned_words_deleted">
+        <item quantity="one">Opittu sana poistettu</item>
+        <item quantity="other">Opitut sanat poistettu</item>
+    </plurals>
+</resources>

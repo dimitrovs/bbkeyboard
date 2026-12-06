@@ -1,0 +1,95 @@
+package com.blackberry.nuanceshim;
+
+/* JADX INFO: renamed from: com.blackberry.nuanceshim.e */
+/* JADX INFO: loaded from: classes.dex */
+public final class C1138e {
+
+    /* JADX INFO: renamed from: com.blackberry.nuanceshim.e$a */
+    public static final class a {
+        public static final int Teal = 2131099838;
+        public static final int abc_background_cache_hint_selector_material_dark = 2131099849;
+        public static final int abc_background_cache_hint_selector_material_light = 2131099850;
+        public static final int abc_btn_colored_borderless_text_material = 2131099851;
+        public static final int abc_btn_colored_text_material = 2131099852;
+        public static final int abc_color_highlight_material = 2131099853;
+        public static final int abc_hint_foreground_material_dark = 2131099854;
+        public static final int abc_hint_foreground_material_light = 2131099855;
+        public static final int abc_input_method_navigation_guard = 2131099856;
+        public static final int abc_primary_text_disable_only_material_dark = 2131099857;
+        public static final int abc_primary_text_disable_only_material_light = 2131099858;
+        public static final int abc_primary_text_material_dark = 2131099859;
+        public static final int abc_primary_text_material_light = 2131099860;
+        public static final int abc_search_url_text = 2131099861;
+        public static final int abc_search_url_text_normal = 2131099862;
+        public static final int abc_search_url_text_pressed = 2131099863;
+        public static final int abc_search_url_text_selected = 2131099864;
+        public static final int abc_secondary_text_material_dark = 2131099865;
+        public static final int abc_secondary_text_material_light = 2131099866;
+        public static final int abc_tint_btn_checkable = 2131099867;
+        public static final int abc_tint_default = 2131099868;
+        public static final int abc_tint_edittext = 2131099869;
+        public static final int abc_tint_seek_thumb = 2131099870;
+        public static final int abc_tint_spinner = 2131099871;
+        public static final int abc_tint_switch_track = 2131099872;
+        public static final int accent_material_dark = 2131099873;
+        public static final int accent_material_light = 2131099874;
+        public static final int background_floating_material_dark = 2131099879;
+        public static final int background_floating_material_light = 2131099880;
+        public static final int background_material_dark = 2131099881;
+        public static final int background_material_light = 2131099882;
+        public static final int bright_foreground_disabled_material_dark = 2131099886;
+        public static final int bright_foreground_disabled_material_light = 2131099887;
+        public static final int bright_foreground_inverse_material_dark = 2131099888;
+        public static final int bright_foreground_inverse_material_light = 2131099889;
+        public static final int bright_foreground_material_dark = 2131099890;
+        public static final int bright_foreground_material_light = 2131099891;
+        public static final int button_material_dark = 2131099893;
+        public static final int button_material_light = 2131099894;
+        public static final int dim_foreground_disabled_material_dark = 2131099915;
+        public static final int dim_foreground_disabled_material_light = 2131099916;
+        public static final int dim_foreground_material_dark = 2131099917;
+        public static final int dim_foreground_material_light = 2131099918;
+        public static final int error_color_material_dark = 2131099923;
+        public static final int error_color_material_light = 2131099924;
+        public static final int foreground_material_dark = 2131099934;
+        public static final int foreground_material_light = 2131099935;
+        public static final int highlighted_text_material_dark = 2131099944;
+        public static final int highlighted_text_material_light = 2131099945;
+        public static final int material_blue_grey_800 = 2131099971;
+        public static final int material_blue_grey_900 = 2131099972;
+        public static final int material_blue_grey_950 = 2131099973;
+        public static final int material_deep_teal_200 = 2131099974;
+        public static final int material_deep_teal_500 = 2131099975;
+        public static final int material_grey_100 = 2131099976;
+        public static final int material_grey_300 = 2131099977;
+        public static final int material_grey_50 = 2131099978;
+        public static final int material_grey_600 = 2131099979;
+        public static final int material_grey_800 = 2131099980;
+        public static final int material_grey_850 = 2131099981;
+        public static final int material_grey_900 = 2131099982;
+        public static final int notification_action_color_filter = 2131100011;
+        public static final int notification_icon_bg_color = 2131100012;
+        public static final int primary_dark_material_dark = 2131100020;
+        public static final int primary_dark_material_light = 2131100021;
+        public static final int primary_material_dark = 2131100023;
+        public static final int primary_material_light = 2131100024;
+        public static final int primary_text_default_material_dark = 2131100025;
+        public static final int primary_text_default_material_light = 2131100026;
+        public static final int primary_text_disabled_material_dark = 2131100027;
+        public static final int primary_text_disabled_material_light = 2131100028;
+        public static final int ripple_material_dark = 2131100031;
+        public static final int ripple_material_light = 2131100032;
+        public static final int secondary_text_default_material_dark = 2131100033;
+        public static final int secondary_text_default_material_light = 2131100034;
+        public static final int secondary_text_disabled_material_dark = 2131100035;
+        public static final int secondary_text_disabled_material_light = 2131100036;
+        public static final int switch_thumb_disabled_material_dark = 2131100059;
+        public static final int switch_thumb_disabled_material_light = 2131100060;
+        public static final int switch_thumb_material_dark = 2131100061;
+        public static final int switch_thumb_material_light = 2131100062;
+        public static final int switch_thumb_normal_material_dark = 2131100063;
+        public static final int switch_thumb_normal_material_light = 2131100064;
+        public static final int tooltip_background_dark = 2131100074;
+        public static final int tooltip_background_light = 2131100075;
+    }
+}

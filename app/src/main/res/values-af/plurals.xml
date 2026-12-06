@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="user_dict_settings_learned_words_blocked">
+        <item quantity="one">Geleerde woord is geblokkeer</item>
+        <item quantity="other">Geleerde woorde is geblokkeer</item>
+    </plurals>
+    <plurals name="user_dict_settings_learned_words_deleted">
+        <item quantity="one">Geleerde woord is geskrap</item>
+        <item quantity="other">Geleerde woorde is geskrap</item>
+    </plurals>
+</resources>

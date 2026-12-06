@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:id="@+id/enter_unicode_strip"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <TextView
+        android:textSize="18sp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/customized_symbol_page_code_entry_label"
+        android:labelFor="@+id/unicode_text_field"/>
+    <EditText
+        android:id="@+id/unicode_text_field"
+        android:layout_width="@dimen/config_symbol_list_text_field_width"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:maxLength="20"
+        android:inputType="text"
+        android:imeOptions="actionDone"/>
+</LinearLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="user_dict_settings_learned_words_blocked">
+        <item quantity="one">Inlärt ord blockerat</item>
+        <item quantity="other">Inlärda ord blockerade</item>
+    </plurals>
+    <plurals name="user_dict_settings_learned_words_deleted">
+        <item quantity="one">Inlärt ord borttaget</item>
+        <item quantity="other">Inlärda ord borttagna</item>
+    </plurals>
+</resources>

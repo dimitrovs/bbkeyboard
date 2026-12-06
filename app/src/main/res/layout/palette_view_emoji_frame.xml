@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_gravity="bottom"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_alignParentBottom="true"
+    android:layoutDirection="ltr">
+    <include
+        android:id="@+id/emoji_palettes_view"
+        layout="@layout/emoji_palettes_view"/>
+    <com.blackberry.inputmethod.keyboard.SimplifiedKeyboardView
+        android:id="@+id/unified_input_menu_bar_view_emoji"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/emoji_palettes_view"
+        style="?attr/mainKeyboardViewStyle"/>
+</RelativeLayout>

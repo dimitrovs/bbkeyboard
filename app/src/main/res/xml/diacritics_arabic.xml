@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Keyboard xmlns:android="http://schemas.android.com/apk/res/android" android:keyHeight="48dp">
+    <Row android:keyWidth="10%p">
+        <Key
+            android:keyOutputText="ً"
+            android:keyLabel="ً"/>
+        <Key
+            android:keyOutputText="ٓ"
+            android:keyLabel="ٓ"/>
+        <Key
+            android:keyOutputText="ٔ"
+            android:keyLabel="ٔ"/>
+        <Key
+            android:keyOutputText="ٕ"
+            android:keyLabel="ٕ"/>
+        <Key
+            android:keyOutputText="َّ"
+            android:keyLabel="ﱠ"/>
+        <Key
+            android:keyOutputText="ُّ"
+            android:keyLabel="ﱡ"/>
+        <Key
+            android:keyOutputText="ِّ"
+            android:keyLabel="ﱢ"/>
+        <Key
+            android:keyOutputText="ٌّ"
+            android:keyLabel="ﱞ"/>
+        <Key
+            android:keyOutputText="ٍّ"
+            android:keyLabel="ﱟ"/>
+        <Key
+            android:keyOutputText="ّٰ"
+            android:keyLabel="ﱣ"/>
+    </Row>
+    <Row android:keyWidth="10%p">
+        <Key
+            android:horizontalGap="10%p"
+            android:keyOutputText="ٰ"
+            android:keyLabel="ٰ"/>
+        <Key
+            android:keyOutputText="ُ"
+            android:keyLabel="ُ"/>
+        <Key
+            android:keyOutputText="َ"
+            android:keyLabel="َ"/>
+        <Key
+            android:keyOutputText="ِ"
+            android:keyLabel="ِ"/>
+        <Key
+            android:keyOutputText="ـ"
+            android:keyLabel="ـ"/>
+        <Key
+            android:keyOutputText="ّ"
+            android:keyLabel="ّ"/>
+        <Key
+            android:keyOutputText="ٌ"
+            android:keyLabel="ٌ"/>
+        <Key
+            android:keyOutputText="ٍ"
+            android:keyLabel="ٍ"/>
+        <Key
+            android:keyOutputText="ْ"
+            android:keyLabel="ْ"/>
+    </Row>
+</Keyboard>

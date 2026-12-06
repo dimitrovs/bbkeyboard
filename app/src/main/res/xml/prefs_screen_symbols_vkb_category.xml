@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/customized_symbol_page_settings_title"
+    android:key="screen_symbols_customization">
+    <PreferenceCategory
+        android:title="@string/custom_symbol_layout_virtual_keyboard_preference_category"
+        android:key="virtual_keyboard_symbol_layout_customization">
+        <CheckBoxPreference
+            android:persistent="true"
+            android:title="@string/enable_customization"
+            android:key="enable_symbol_customization_vkb"
+            android:summary=""
+            android:defaultValue="false"/>
+        <CheckBoxPreference
+            android:persistent="true"
+            android:title="@string/customized_symbol_page_first_pref"
+            android:key="vkb_custom_page_first"
+            android:summary="@string/customized_symbol_page_first_summary"
+            android:dependency="enable_symbol_customization_vkb"/>
+        <PreferenceScreen
+            android:persistent="true"
+            android:title="@string/customize_symbol_page_title"
+            android:summary="@string/customize_symbol_page_summary"
+            android:dependency="enable_symbol_customization_vkb"
+            android:fragment="com.blackberry.inputmethod.core.settings.customsymbolpage.CustomSymbolPageVkbFragment"/>
+    </PreferenceCategory>
+</PreferenceScreen>

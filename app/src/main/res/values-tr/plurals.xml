@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="user_dict_settings_learned_words_blocked">
+        <item quantity="one">Öğrenilen kelime engellendi</item>
+        <item quantity="other">Öğrenilen kelimeler engellendi</item>
+    </plurals>
+    <plurals name="user_dict_settings_learned_words_deleted">
+        <item quantity="one">Öğrenilen kelime silindi</item>
+        <item quantity="other">Öğrenilen kelimeler silindi</item>
+    </plurals>
+</resources>

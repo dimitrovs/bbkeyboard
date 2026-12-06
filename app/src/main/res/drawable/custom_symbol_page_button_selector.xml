@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/symbol_list_button_pressed_color">
+    <item
+        android:id="@android:id/mask"
+        android:drawable="@drawable/custom_symbol_page_button"/>
+    <item android:drawable="@drawable/custom_symbol_page_button"/>
+</ripple>

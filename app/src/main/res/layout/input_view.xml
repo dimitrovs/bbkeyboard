@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.blackberry.inputmethod.core.InputView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_gravity="bottom"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="ltr">
+    <include
+        android:id="@+id/main_keyboard_frame"
+        layout="@layout/main_keyboard_frame"/>
+    <include
+        android:id="@+id/emoji_palettes_view_frame"
+        layout="@layout/palette_view_emoji_frame"/>
+    <include
+        android:id="@+id/unified_input_menu"
+        layout="@layout/unified_input_menu"/>
+</com.blackberry.inputmethod.core.InputView>

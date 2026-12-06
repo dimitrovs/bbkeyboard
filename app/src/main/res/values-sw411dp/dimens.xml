@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="config_more_suggestions_row_height">40dp</dimen>
+    <dimen name="config_suggestions_strip_height">40dp</dimen>
+</resources>

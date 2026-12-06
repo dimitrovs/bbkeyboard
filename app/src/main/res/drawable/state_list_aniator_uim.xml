@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <set>
+            <objectAnimator
+                android:interpolator="@android:anim/decelerate_interpolator"
+                android:duration="100"
+                android:valueFrom="20dp"
+                android:valueTo="60dp"
+                android:valueType="floatType"
+                android:propertyName="x"/>
+        </set>
+    </item>
+    <item>
+        <set>
+            <objectAnimator
+                android:interpolator="@android:anim/decelerate_interpolator"
+                android:duration="100"
+                android:valueFrom="60dp"
+                android:valueTo="20dp"
+                android:valueType="floatType"
+                android:propertyName="x"/>
+        </set>
+    </item>
+</selector>

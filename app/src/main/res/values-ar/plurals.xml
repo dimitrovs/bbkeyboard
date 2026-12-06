@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="user_dict_settings_learned_words_blocked">
+        <item quantity="zero">تم حظر الكلمات التي تم تعلّمها</item>
+        <item quantity="one">تم حظر الكلمة التي تم تعلّمها</item>
+        <item quantity="two">تم حظر الكلمات التي تم تعلّمها</item>
+        <item quantity="few">تم حظر الكلمات التي تم تعلّمها</item>
+        <item quantity="many">تم حظر الكلمات التي تم تعلّمها</item>
+        <item quantity="other">تم حظر الكلمات التي تم تعلّمها</item>
+    </plurals>
+    <plurals name="user_dict_settings_learned_words_deleted">
+        <item quantity="zero">تم حذف الكلمات التي تم تعلّمها</item>
+        <item quantity="one">تم حذف الكلمة التي تم تعلّمها</item>
+        <item quantity="two">تم حذف الكلمات التي تم تعلّمها</item>
+        <item quantity="few">تم حذف الكلمات التي تم تعلّمها</item>
+        <item quantity="many">تم حذف الكلمات التي تم تعلّمها</item>
+        <item quantity="other">تم حذف الكلمات التي تم تعلّمها</item>
+    </plurals>
+</resources>
