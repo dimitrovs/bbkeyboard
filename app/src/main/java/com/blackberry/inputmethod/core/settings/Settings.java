@@ -7,7 +7,6 @@ import android.content.res.Resources;
 import android.os.Build;
 import android.preference.PreferenceManager;
 import android.util.Log;
-import com.blackberry.ddt.uapi.DDT;
 import com.blackberry.inputmethod.compat.BuildCompatUtils;
 import com.blackberry.inputmethod.core.AudioAndHapticFeedbackManager;
 import com.blackberry.inputmethod.core.InputAttributes;
@@ -335,14 +334,8 @@ public final class Settings implements SharedPreferences.OnSharedPreferenceChang
         if (f3926l != null) {
             return f3926l.booleanValue();
         }
-        if (!DDT.isReady()) {
-            return false;
-        }
-        int iIsDiagnosticsEnabled = DDT.isDiagnosticsEnabled();
-        if (Log.isLoggable(f3924d, 3)) {
-            Log.d(f3924d, "isDiagnosticsEnabled() returned " + iIsDiagnosticsEnabled);
-        }
-        f3926l = Boolean.valueOf(iIsDiagnosticsEnabled == 0);
+        // BlackBerry's diagnostics service, which the original app asked here, was removed.
+        f3926l = Boolean.FALSE;
         return f3926l.booleanValue();
     }
 

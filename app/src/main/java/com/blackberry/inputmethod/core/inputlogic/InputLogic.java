@@ -2404,23 +2404,6 @@ public final class InputLogic implements NuanceSDK.InterfaceC1132a {
         c0940h.m6167b().m6109a(this.f3472h);
     }
 
-    /* JADX INFO: renamed from: m */
-    public String m4507m() {
-        if (this.f3472h.m5855s()) {
-            return this.f3472h.getSelectedText(0).toString();
-        }
-        if (this.f3472h.getExpectedSelStart() < 0) {
-            return null;
-        }
-        CharSequence charSequenceM5815a = this.f3472h.m5815a(NuanceSDK.MAX_CONTEXT_LENGTH, 0);
-        String string = charSequenceM5815a == null ? "" : charSequenceM5815a.toString();
-        CharSequence charSequenceM5830b = this.f3472h.m5830b(NuanceSDK.MAX_CONTEXT_LENGTH - string.length(), 0);
-        if (charSequenceM5830b == null) {
-            return string;
-        }
-        return string + charSequenceM5830b.toString();
-    }
-
     /* JADX INFO: renamed from: x */
     private boolean m4439x() {
         return C0860aa.m5508a();

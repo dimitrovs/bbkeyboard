@@ -1,6 +1,5 @@
 package com.blackberry.inputmethod.core.utils;
 
-import com.blackberry.inputmethod.core.enterprise.WorkLearnedWords;
 import com.blackberry.inputmethod.core.multilanguageinput.MultiLanguageInputSettings;
 import com.blackberry.inputmethod.core.multilanguageinput.SubtypeWizard;
 import com.blackberry.inputmethod.core.p053a.FragmentC0663a;
@@ -57,7 +56,6 @@ public class FragmentUtils {
         f4567a.add(CustomSymbolPageVkbFragment.class.getName());
         f4567a.add(CustomSymbolPagePkbFragment.class.getName());
         f4567a.add(StatsFragment.class.getName());
-        f4567a.add(WorkLearnedWords.class.getName());
         f4567a.add(WordListSettingsFragment.class.getName());
         f4567a.add(ShakeSettingsFragment.class.getName());
         f4567a.add(VoiceInputSettingsFragment.class.getName());

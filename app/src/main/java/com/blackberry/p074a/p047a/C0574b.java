@@ -1,7 +1,6 @@
 package com.blackberry.p074a.p047a;
 
 import android.util.Log;
-import com.blackberry.ddt.logs.LogTypeURI;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
@@ -53,7 +52,7 @@ public class C0574b {
             return String.format(Locale.US, str, objArr);
         } catch (Exception e) {
             Log.e(f2884a, "Exception occured when logging", e);
-            return str != null ? str : LogTypeURI.SYS_UNKNOWN;
+            return str != null ? str : "null";
         }
     }
 

@@ -21,7 +21,6 @@ import com.blackberry.inputmethod.keyboard.KeyboardLayoutSet;
 import com.blackberry.inputmethod.keyboard.KeyboardSwitcher;
 import com.blackberry.inputmethod.keyboard.KeyboardTheme;
 import com.blackberry.inputmethod.keyboard.SimplifiedKeyboardView;
-import com.blackberry.inputmethod.keyboard.autofillintegration.AutoFillIntegrator;
 import com.blackberry.inputmethod.keyboard.emoji.EmojiPalettesView;
 import com.blackberry.inputmethod.keyboard.internal.KeySpec;
 import com.blackberry.inputmethod.keyboard.internal.KeyboardIconsSet;
@@ -544,10 +543,6 @@ public class C1011i implements SimplifiedKeyboardView.InterfaceC0949a {
         VoiceInput voiceInputM4080aH = this.f5806f.m4080aH();
         if (voiceInputM4080aH != null) {
             m7041a(voiceInputM4080aH);
-        }
-        InterfaceC1012j interfaceC1012jM6445q = AutoFillIntegrator.m6423a(this.f5806f.getApplicationContext()).m6445q();
-        if (interfaceC1012jM6445q != null) {
-            m7041a(interfaceC1012jM6445q);
         }
         C1005c c1005cM4108aw = this.f5806f.m4108aw();
         if (c1005cM4108aw != null) {

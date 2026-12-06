@@ -16,8 +16,6 @@ public final class BaslConstants {
     static final String SPACE = " ";
     static final String WHITESPACE_REGEX = "\\s";
     static final String WORD_SUBSTITUTION_FILE = "substitutions";
-    public static final String ACTION_DEVICE_IDLE = DeviceIdleBroadcaster.class.getPackage().getName() + ".action.DEVICE_IDLE";
-    public static final String ACTION_DEVICE_ACTIVE = DeviceIdleBroadcaster.class.getPackage().getName() + ".action.DEVICE_ACTIVE";
 
     private BaslConstants() {
     }

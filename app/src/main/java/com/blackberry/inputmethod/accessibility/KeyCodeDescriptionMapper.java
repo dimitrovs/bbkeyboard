@@ -10,7 +10,6 @@ import com.blackberry.inputmethod.core.utils.StringUtils;
 import com.blackberry.inputmethod.keyboard.Key;
 import com.blackberry.inputmethod.keyboard.Keyboard;
 import com.blackberry.inputmethod.keyboard.KeyboardId;
-import com.blackberry.inputmethod.keyboard.autofillintegration.AutoFillIntegrator;
 import com.blackberry.keyboard.R;
 import java.util.Locale;
 
@@ -279,18 +278,18 @@ final class KeyCodeDescriptionMapper {
 
     /* JADX INFO: renamed from: a */
     private String m3759a(Context context) {
-        return context.getString(AutoFillIntegrator.m6423a(context).m6442n() ? R.string.spoken_description_password_keeper_uim_hide : R.string.spoken_description_password_keeper_uim_show);
+        return context.getString(R.string.spoken_description_password_keeper_uim_show);
     }
 
     /* JADX INFO: renamed from: b */
     private String m3762b(Context context) {
-        String strM6447s = AutoFillIntegrator.m6423a(context).m6447s();
+        String strM6447s = null;
         return (strM6447s == null || strM6447s.length() == 0) ? context.getString(R.string.spoken_description_password_keeper_fill_key_without_record) : String.format(context.getString(R.string.spoken_description_password_keeper_fill_key_with_record), strM6447s);
     }
 
     /* JADX INFO: renamed from: c */
     private String m3765c(Context context) {
-        return context.getString(AutoFillIntegrator.m6423a(context).m6443o() ? R.string.spoken_description_password_keeper_lock_key_locked : R.string.spoken_description_password_keeper_lock_key_unlocked);
+        return context.getString(R.string.spoken_description_password_keeper_lock_key_unlocked);
     }
 
     /* JADX INFO: renamed from: d */

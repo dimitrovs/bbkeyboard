@@ -19,9 +19,7 @@
     <uses-permission android:name="android.permission.WRITE_USER_DICTIONARY"/>
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
     <uses-permission android:name="android.permission.DOWNLOAD_WITHOUT_NOTIFICATION"/>
-    <uses-permission android:name="com.blackberry.ddt.permission.SEND_TELEMETRY_EVENTS"/>
     <uses-permission android:name="com.blackberry.keyboard.permissions.DOWNLOAD_OVER_METERED_CONNECTION"/>
-    <uses-permission android:name="com.blackberry.pim.permission.READ_MESSAGES"/>
     <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
     <uses-permission android:name="android.permission.READ_SYNC_SETTINGS"/>
     <uses-permission android:name="android.permission.READ_SYNC_STATS"/>
@@ -51,9 +49,6 @@
             <meta-data
                 android:name="android.view.im"
                 android:resource="@xml/method"/>
-            <meta-data
-                android:name="com.blackberry.inputmethod.hidesystemkb"
-                android:value="true"/>
         </service>
         <service
             android:label="@string/spell_checker_service_name"
@@ -119,15 +114,6 @@
                 android:name="android.hardware.input.metadata.KEYBOARD_LAYOUTS"
                 android:resource="@xml/keyboard_layouts"/>
         </receiver>
-        <receiver
-            android:label="@string/android_spell_checker_settings"
-            android:name="com.blackberry.inputmethod.core.settings.DeviceResetReceiver"
-            android:enabled="true"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="tcl.intent.action.LAUNCH_DEVICE_RESET"/>
-            </intent-filter>
-        </receiver>
         <activity
             android:theme="@style/platformActivityTheme"
             android:label="@string/dictionary_install_over_metered_network_prompt"
@@ -160,14 +146,6 @@
             android:theme="@android:style/Theme.Translucent.NoTitleBar"
             android:name="com.blackberry.inputmethod.voice.VoiceInputDialog"
             android:exported="false"/>
-        <activity
-            android:theme="@android:style/Theme.Translucent.NoTitleBar"
-            android:name="com.blackberry.inputmethod.contenttransfer.ContentReceiverActivity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="com.mediamushroom.easymigrate.WORD_SUBSTITUTION_FILE_SYNC_READY"/>
-            </intent-filter>
-        </activity>
         <provider
             android:name="android.support.v4.content.FileProvider"
             android:exported="false"
@@ -177,29 +155,11 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"/>
         </provider>
-        <service
-            android:name="com.blackberry.inputmethod.contenttransfer.ContentReceiverService"
-            android:exported="false"/>
-        <service
-            android:name="com.blackberry.inputmethod.core.enterprise.MainProfileFileProvider"
-            android:exported="false"/>
-        <service
-            android:name="com.blackberry.inputmethod.core.enterprise.WorkProfileFileProvider"
-            android:exported="true"/>
         <activity
             android:theme="@style/OnboardingTheme"
             android:name="com.blackberry.inputmethod.tutorial.onboarding.OnboardingActivity"
             android:excludeFromRecents="true"
             android:screenOrientation="portrait"/>
         <receiver android:name="com.blackberry.inputmethod.tutorial.onboarding.OnboardingSnoozeReceiver"/>
-        <service
-            android:name="com.blackberry.inputmethod.keyboard.inputboard.ClipboardWorkSender"
-            android:enabled="true"
-            android:exported="true"/>
-        <receiver android:name="com.blackberry.profile.ProfileUnifiedChangeReceiver">
-            <intent-filter>
-                <action android:name="com.blackberry.hybridagent.CROSS_PROFILE_STATE_CHANGED"/>
-            </intent-filter>
-        </receiver>
     </application>
 </manifest>

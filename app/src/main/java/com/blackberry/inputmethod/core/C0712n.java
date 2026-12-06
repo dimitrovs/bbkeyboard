@@ -14,7 +14,6 @@ import com.blackberry.inputmethod.core.utils.ImportantNoticeUtils;
 import com.blackberry.inputmethod.core.utils.ResourceUtils;
 import com.blackberry.inputmethod.core.utils.SubtypeLocaleUtils;
 import com.blackberry.inputmethod.keyboard.KeyboardSwitcher;
-import com.blackberry.inputmethod.keyboard.autofillintegration.AutoFillIntegrator;
 import com.blackberry.inputmethod.keyboard.auxbar.C0960a;
 import com.blackberry.inputmethod.keyboard.emoji.EmojiPalettesView;
 import com.blackberry.inputmethod.keyboard.inputboard.C1005c;
@@ -26,7 +25,7 @@ import com.blackberry.keyboard.R;
 
 /* JADX INFO: renamed from: com.blackberry.inputmethod.core.n */
 /* JADX INFO: loaded from: classes.dex */
-public class C0712n implements CJKSuggestionStripView.InterfaceC0824c, SuggestionStripView.InterfaceC0835c, AutoFillIntegrator.c, EmojiPalettesView.InterfaceC0969b, KeyboardSwitcher.a, C1005c.a, C1008f.a, VoiceInput.a {
+public class C0712n implements CJKSuggestionStripView.InterfaceC0824c, SuggestionStripView.InterfaceC0835c, EmojiPalettesView.InterfaceC0969b, KeyboardSwitcher.a, C1005c.a, C1008f.a, VoiceInput.a {
 
     /* JADX INFO: renamed from: a */
     private static final String f3692a = "n";
@@ -56,7 +55,6 @@ public class C0712n implements CJKSuggestionStripView.InterfaceC0824c, Suggestio
     private FlickSuggestionView f3700i;
 
     /* JADX INFO: renamed from: j */
-    private AutoFillIntegrator f3701j;
 
     /* JADX INFO: renamed from: k */
     private C0960a f3702k;
@@ -73,7 +71,6 @@ public class C0712n implements CJKSuggestionStripView.InterfaceC0824c, Suggestio
         this.f3694c = Settings.getInstance();
         this.f3695d = this.f3693b.m4088ac();
         this.f3696e = SubtypeSwitcher.getInstance();
-        this.f3701j = AutoFillIntegrator.m6423a(this.f3693b.getApplicationContext());
         this.f3697f = this.f3693b.m4098am();
         this.f3698g = this.f3693b.m4099an();
         this.f3699h = this.f3693b.m4100ao();
@@ -244,20 +241,6 @@ public class C0712n implements CJKSuggestionStripView.InterfaceC0824c, Suggestio
         this.f3695d.m6838p().m7063t();
     }
 
-    @Override // com.blackberry.inputmethod.keyboard.autofillintegration.AutoFillIntegrator.c
-    /* JADX INFO: renamed from: r */
-    public void mo4795r() {
-        this.f3695d.m6838p().m7064u();
-    }
-
-    @Override // com.blackberry.inputmethod.keyboard.autofillintegration.AutoFillIntegrator.c
-    /* JADX INFO: renamed from: s */
-    public void mo4796s() {
-        if (!(m4780c(Settings.getInstance().getCurrent(), this.f3693b.m4029H(), this.f3696e.m4261j()) && (this.f3698g.isShown() || m4768y().isShown())) && this.f3693b.m4082aJ()) {
-            this.f3695d.m6838p().m7065v();
-        }
-    }
-
     @Override // com.blackberry.inputmethod.keyboard.KeyboardSwitcher.a
     /* JADX INFO: renamed from: t */
     public void mo4797t() {
@@ -272,16 +255,8 @@ public class C0712n implements CJKSuggestionStripView.InterfaceC0824c, Suggestio
             if (m4768y().isShown()) {
                 return;
             }
-            AutoFillIntegrator autoFillIntegrator = this.f3701j;
-            if (autoFillIntegrator != null) {
-                autoFillIntegrator.m6433e();
-            }
             c1011iM6838p.m7051h();
             return;
-        }
-        AutoFillIntegrator autoFillIntegrator2 = this.f3701j;
-        if (autoFillIntegrator2 != null && autoFillIntegrator2.mo6439k()) {
-            this.f3701j.mo6436h();
         }
         if (this.f3693b.m4082aJ()) {
             c1011iM6838p.m7052i();
@@ -304,13 +279,13 @@ public class C0712n implements CJKSuggestionStripView.InterfaceC0824c, Suggestio
 
     /* JADX INFO: renamed from: v */
     public boolean m4799v() {
-        return this.f3694c.getCurrent().f4135br && !this.f3701j.mo6439k();
+        return this.f3694c.getCurrent().f4135br;
     }
 
     /* JADX INFO: renamed from: w */
     public boolean m4800w() {
         SettingsValues current = Settings.getInstance().getCurrent();
-        return (!current.f4135br || this.f3701j.mo6439k() || m4780c(current, this.f3693b.m4029H(), this.f3696e.m4261j())) ? false : true;
+        return (!current.f4135br || m4780c(current, this.f3693b.m4029H(), this.f3696e.m4261j())) ? false : true;
     }
 
     /* JADX INFO: renamed from: a */

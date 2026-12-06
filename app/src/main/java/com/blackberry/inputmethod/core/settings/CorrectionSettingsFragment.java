@@ -25,9 +25,6 @@ import java.util.TreeSet;
 /* JADX INFO: loaded from: classes.dex */
 public final class CorrectionSettingsFragment extends SubScreenFragment implements C0719a.b {
 
-    /* JADX INFO: renamed from: a */
-    private SwitchPreference f3838a;
-
     /* JADX INFO: renamed from: b */
     private SwitchPreference f3839b;
 
@@ -70,7 +67,6 @@ public final class CorrectionSettingsFragment extends SubScreenFragment implemen
         preferenceFindPreference2.setIntent(intent);
         preferenceFindPreference2.getExtras().putBoolean("isWordSubstitution", true);
         this.f3840c = new C0719a(getActivity(), this);
-        this.f3838a = (SwitchPreference) findPreference("pref_key_use_personalized_dicts");
         this.f3839b = (SwitchPreference) findPreference("pref_key_use_contacts_dict");
         m4895b();
         boolean zM5009d = Settings.m5009d(getSharedPreferences(), getResources());
@@ -83,11 +79,7 @@ public final class CorrectionSettingsFragment extends SubScreenFragment implemen
     @Override // com.blackberry.inputmethod.core.settings.SubScreenFragment, android.content.SharedPreferences.OnSharedPreferenceChangeListener
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String str) {
         m4896c();
-        if (TextUtils.equals(str, "pref_key_use_personalized_dicts")) {
-            if (sharedPreferences.getBoolean(str, false)) {
-                this.f3840c.m4819a("com.blackberry.pim.permission.READ_MESSAGES", getString(R.string.OOBL_read_messages_permission_rationale));
-            }
-        } else {
+        {
             if (TextUtils.equals(str, "pref_key_use_contacts_dict")) {
                 if (!sharedPreferences.getBoolean(str, false)) {
                     this.f3841d.setContactsCategoryState(false);
@@ -108,9 +100,7 @@ public final class CorrectionSettingsFragment extends SubScreenFragment implemen
     /* JADX INFO: renamed from: a */
     public void mo3865a(String str, C0719a.c cVar) {
         if (cVar == C0719a.c.PERMISSION_BLOCKED) {
-            if (TextUtils.equals(str, "com.blackberry.pim.permission.READ_MESSAGES")) {
-                m4894a(str, getResources().getString(R.string.additional_permission_setting_path));
-            } else if (TextUtils.equals(str, "android.permission.READ_CONTACTS")) {
+            if (TextUtils.equals(str, "android.permission.READ_CONTACTS")) {
                 m4894a(str, getResources().getString(R.string.permission_setting_path));
             }
         }
@@ -146,7 +136,6 @@ public final class CorrectionSettingsFragment extends SubScreenFragment implemen
     /* JADX INFO: renamed from: b */
     private void m4895b() {
         boolean z = false;
-        this.f3838a.setChecked(C0721c.m4832b(getActivity(), "com.blackberry.pim.permission.READ_MESSAGES") && getSharedPreferences().getBoolean("pref_key_use_personalized_dicts", true));
         SwitchPreference switchPreference = this.f3839b;
         if (C0721c.m4832b(getActivity(), "android.permission.READ_CONTACTS") && getSharedPreferences().getBoolean("pref_key_use_contacts_dict", true)) {
             z = true;

@@ -11,7 +11,6 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import com.blackberry.inputmethod.core.C0732s;
-import com.blackberry.inputmethod.core.enterprise.WorkLearnedWords;
 import com.blackberry.inputmethod.core.utils.C0877ar;
 import com.blackberry.inputmethod.core.utils.DialogUtils;
 import com.blackberry.inputmethod.p051b.C0624a;
@@ -149,7 +148,7 @@ public class UserDictionaryLearnedWords extends UserDictionaryMultiSelectListFra
         /* JADX INFO: renamed from: a, reason: merged with bridge method [inline-methods] */
         public Void doInBackground(Void... voidArr) {
             UserDictionaryLearnedWords userDictionaryLearnedWords = UserDictionaryLearnedWords.this;
-            boolean z = userDictionaryLearnedWords instanceof WorkLearnedWords;
+            boolean z = false; // the separate word list of a work profile was removed
             synchronized (userDictionaryLearnedWords.f4399f) {
                 try {
                     if (z) {
@@ -191,7 +190,7 @@ public class UserDictionaryLearnedWords extends UserDictionaryMultiSelectListFra
                 UserDictionaryLearnedWords.super.m5417a(list);
                 UserDictionaryLearnedWords.this.f4395a = list;
             }
-        }, this instanceof WorkLearnedWords);
+        }, false);
     }
 
     @Override // com.blackberry.inputmethod.core.userdictionary.UserDictionaryMultiSelectListFragment

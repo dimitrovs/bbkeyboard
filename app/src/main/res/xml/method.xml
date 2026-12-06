@@ -2,7 +2,8 @@
 <input-method xmlns:android="http://schemas.android.com/apk/res/android"
     android:isDefault="@bool/im_is_default"
     android:settingsActivity="com.blackberry.inputmethod.core.settings.SettingsActivity"
-    android:supportsSwitchingToNextInputMethod="true">
+    android:supportsSwitchingToNextInputMethod="true"
+    android:supportsInlineSuggestions="true">
     <subtype
         android:label="@string/subtype_en_US"
         android:icon="@drawable/ic_ime_switcher_dark"

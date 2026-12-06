@@ -3,16 +3,9 @@ package com.blackberry.inputmethod.p062h;
 import android.app.Fragment;
 import android.content.Context;
 import android.content.pm.PackageManager;
-import android.os.RemoteException;
-import android.preference.PreferenceFragment;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodSubtype;
-import com.blackberry.ddt.telemetry.ClientInfo;
-import com.blackberry.ddt.telemetry.StructuredEventBuilder;
-import com.blackberry.ddt.telemetry.exceptions.EventValidationException;
-import com.blackberry.ddt.uapi.DDT;
 import com.blackberry.inputmethod.annotations.UsedForTesting;
 import com.blackberry.inputmethod.core.EnumC0690f;
 import com.blackberry.inputmethod.core.settings.C0807g;
@@ -67,7 +60,6 @@ public class C0940h {
     private final SharedPrefsTelemetry f4901g;
 
     /* JADX INFO: renamed from: h */
-    private final ClientInfo f4902h;
 
     /* JADX INFO: renamed from: i */
     private final C0938f f4903i;
@@ -115,7 +107,6 @@ public class C0940h {
 
     public C0940h(Context context, C0938f c0938f) {
         this.f4900f = context;
-        this.f4902h = new ClientInfo("com.blackberry.keyboard", m6150b(context));
         this.f4901g = new SharedPrefsTelemetry(this, f4896c);
         this.f4901g.m6142a();
         this.f4903i = c0938f;
@@ -123,13 +114,9 @@ public class C0940h {
 
     /* JADX INFO: renamed from: a */
     public void m6166a(String str, String str2, Map<String, ?> map) {
-        StructuredEventBuilder structuredEventBuilder = new StructuredEventBuilder(this.f4902h, str, str2);
-        if (map != null) {
-            for (Map.Entry<String, ?> entry : map.entrySet()) {
-                structuredEventBuilder.setAttribute(entry.getKey(), entry.getValue());
-            }
-        }
-        m6161a(structuredEventBuilder);
+        // The original app built a telemetry event here and sent it to BlackBerry's on-device
+        // telemetry service (com.blackberry.infrastructure). That service does not exist on other
+        // devices and the client code was removed, so usage events are simply dropped.
         if (this.mListenerForTest != null) {
             if (map == null) {
                 map = new HashMap<>();
@@ -140,28 +127,12 @@ public class C0940h {
 
     /* JADX INFO: renamed from: a */
     public static void m6148a(Fragment fragment) {
-        if (C0896p.m5750b()) {
-            return;
-        }
-        C0940h c0940hM6146a = m6146a(fragment.getActivity().getApplicationContext());
-        StructuredEventBuilder structuredEventBuilder = new StructuredEventBuilder(c0940hM6146a.f4902h, "fragment", "paused");
-        structuredEventBuilder.setSource(fragment.getClass().getName());
-        structuredEventBuilder.setAttribute("id", c0940hM6146a.f4900f.getResources().getResourceName(fragment.getId()));
-        structuredEventBuilder.setAttribute("PreferenceFragment", Boolean.valueOf(fragment instanceof PreferenceFragment));
-        c0940hM6146a.m6161a(structuredEventBuilder);
+
     }
 
     /* JADX INFO: renamed from: b */
     public static void m6151b(Fragment fragment) {
-        if (C0896p.m5750b()) {
-            return;
-        }
-        C0940h c0940hM6146a = m6146a(fragment.getActivity().getApplicationContext());
-        StructuredEventBuilder structuredEventBuilder = new StructuredEventBuilder(c0940hM6146a.f4902h, "fragment", "resumed");
-        structuredEventBuilder.setSource(fragment.getClass().getName());
-        structuredEventBuilder.setAttribute("id", c0940hM6146a.f4900f.getResources().getResourceName(fragment.getId()));
-        structuredEventBuilder.setAttribute("PreferenceFragment", Boolean.valueOf(fragment instanceof PreferenceFragment));
-        c0940hM6146a.m6161a(structuredEventBuilder);
+
     }
 
     /* JADX INFO: renamed from: a */
@@ -175,7 +146,6 @@ public class C0940h {
             throw new IllegalArgumentException("Application context required.");
         }
         if (f4897d == null) {
-            DDT.init(context);
             f4897d = new C0940h(context);
             f4897d.f4901g.m6145c();
         }
@@ -268,18 +238,6 @@ public class C0940h {
             m6166a("session", "summary", (Map<String, ?>) mapM6115b);
         }
         this.f4903i.m6098a();
-    }
-
-    /* JADX INFO: renamed from: a */
-    protected void m6161a(StructuredEventBuilder structuredEventBuilder) {
-        try {
-            structuredEventBuilder.build();
-            structuredEventBuilder.sendEvent();
-        } catch (RemoteException e) {
-            Log.wtf(f4895a, "Could not send event using CustomEventBuilder " + e.getMessage());
-        } catch (EventValidationException e2) {
-            Log.wtf(f4895a, "Could not validate event, code: " + e2.getErrorCode());
-        }
     }
 
     /* JADX INFO: renamed from: b */

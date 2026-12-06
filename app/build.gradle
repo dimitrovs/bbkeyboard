@@ -9,7 +9,9 @@ def signingStoreFile = System.getenv('SIGNING_STORE_FILE')
 
 android {
     namespace 'com.blackberry.keyboard'
-    compileSdk 28
+    // Compiled against a newer SDK than it targets: the inline autofill suggestions API
+    // (Android 11) is needed at compile time, while targetSdk 28 keeps the runtime behaviour.
+    compileSdk 34
 
     defaultConfig {
         applicationId 'com.blackberry.keyboard'
@@ -93,6 +95,12 @@ dependencies {
     implementation 'commons-io:commons-io:2.6'
     implementation 'com.google.guava:guava:20.0'
 
-    // Compile-time stand-ins for hidden Android platform classes used by the diagnostics code
-    compileOnly project(':hiddenapi')
+    // Not in the original app: styles for inline autofill suggestions (password managers showing
+    // their entries in the keyboard, Android 11+). The only AndroidX library in the project.
+    // Its one dependency, androidx.core, cannot be packaged next to the old support library
+    // (duplicate classes). The library only calls two methods of androidx.core.util.Preconditions,
+    // which app/src/main/java/androidx/core/util/Preconditions.java provides instead.
+    implementation('androidx.autofill:autofill:1.1.0') {
+        transitive = false
+    }
 }

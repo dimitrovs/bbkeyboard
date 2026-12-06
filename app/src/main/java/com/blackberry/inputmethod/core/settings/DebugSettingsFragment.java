@@ -14,7 +14,6 @@ import android.preference.PreferenceManager;
 import android.preference.TwoStatePreference;
 import com.blackberry.inputmethod.core.utils.ApplicationUtils;
 import com.blackberry.inputmethod.core.utils.ResourceUtils;
-import com.blackberry.inputmethod.keyboard.autofillintegration.AutoFillIntegrator;
 import com.blackberry.inputmethod.tutorial.C1105m;
 import com.blackberry.keyboard.R;
 
@@ -362,7 +361,6 @@ public final class DebugSettingsFragment extends SubScreenFragment {
         if (c1105mM7822a != null) {
             c1105mM7822a.m7845s(context);
         }
-        AutoFillIntegrator.m6423a(context).m6435g();
     }
 
     @SuppressLint({"CommitPrefEdits"})

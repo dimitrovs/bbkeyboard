@@ -13,7 +13,6 @@ import com.blackberry.inputmethod.core.C0732s;
 import com.blackberry.inputmethod.p051b.C0624a;
 import com.blackberry.keyboard.R;
 import com.blackberry.nuanceshim.NuanceSDK;
-import com.blackberry.profile.C1142d;
 import java.util.Iterator;
 
 /* JADX INFO: renamed from: com.blackberry.inputmethod.core.settings.b */
@@ -52,7 +51,6 @@ public class DialogInterfaceOnClickListenerC0773b implements DialogInterface.OnC
             builder.setView(this.f3920e);
             builder.show();
         }
-        C0624a.m3831b().m3852a(this.f3919d);
         return true;
     }
 
@@ -68,9 +66,6 @@ public class DialogInterfaceOnClickListenerC0773b implements DialogInterface.OnC
             Iterator<String> it = nuanceSDKM4875a.getDLMWords().iterator();
             while (it.hasNext()) {
                 nuanceSDKM4875a.deleteDLMWord(it.next());
-            }
-            if (C1142d.m8021f(this.f3917b)) {
-                nuanceSDKM4875a.clearWorkDLMWordsExplicitly();
             }
         }
     }

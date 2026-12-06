@@ -9,7 +9,6 @@ import android.os.Parcelable;
 import com.blackberry.inputmethod.core.C0732s;
 import com.blackberry.inputmethod.core.SuggestedWords;
 import com.blackberry.inputmethod.core.enterprise.C0688a;
-import com.blackberry.inputmethod.core.enterprise.C0689b;
 import com.blackberry.inputmethod.core.p075d.p057a.C0682b;
 import com.blackberry.inputmethod.core.utils.C0861ab;
 import com.blackberry.inputmethod.core.utils.ExecutorUtils;
@@ -21,7 +20,7 @@ import java.util.Iterator;
 
 /* JADX INFO: renamed from: com.blackberry.inputmethod.g.b */
 /* JADX INFO: loaded from: classes.dex */
-public class C0929b implements C0689b.d, NuanceSDK.InterfaceC1133b {
+public class C0929b implements NuanceSDK.InterfaceC1133b {
 
     /* JADX INFO: renamed from: a */
     static HashSet<String> f4732a = new HashSet<>();
@@ -34,9 +33,6 @@ public class C0929b implements C0689b.d, NuanceSDK.InterfaceC1133b {
 
     /* JADX INFO: renamed from: e */
     private AbstractC0928a f4736e;
-
-    /* JADX INFO: renamed from: f */
-    private C0689b f4737f;
 
     /* JADX INFO: renamed from: g */
     private final Context f4738g;
@@ -62,15 +58,8 @@ public class C0929b implements C0689b.d, NuanceSDK.InterfaceC1133b {
         this.f4738g = context;
         C0732s.m4875a().setCallbackHandler(this);
         this.f4734c = new C0931d(context);
-        this.f4737f = new C0689b(context, this);
-        this.f4736e = new C0930c(context, this.f4737f);
+        this.f4736e = new C0930c(context);
         this.f4738g.registerReceiver(this.f4741j, new IntentFilter("com.blackberry.inputmethod.swiftkey.DynamicLearningManager.EMAIL_INTENT"));
-        ExecutorUtils.getExecutor("dynamic_learning_executor").execute(new Runnable() { // from class: com.blackberry.inputmethod.g.b.1
-            @Override // java.lang.Runnable
-            public void run() {
-                C0929b.this.m6044a(context);
-            }
-        });
     }
 
     /* JADX INFO: renamed from: a */
@@ -95,30 +84,6 @@ public class C0929b implements C0689b.d, NuanceSDK.InterfaceC1133b {
             return null;
         }
         return this.f4734c;
-    }
-
-    @Override // com.blackberry.inputmethod.core.enterprise.C0689b.d
-    /* JADX INFO: renamed from: a */
-    public void mo4635a(C0689b.a aVar) {
-        switch (aVar) {
-            case DISABLED:
-                ExecutorUtils.getExecutor("dynamic_learning_executor").execute(new Runnable() { // from class: com.blackberry.inputmethod.g.b.4
-                    @Override // java.lang.Runnable
-                    public void run() {
-                        C0929b.this.m6060i();
-                    }
-                });
-                break;
-            case ENABLED:
-                ExecutorUtils.getExecutor("dynamic_learning_executor").execute(new Runnable() { // from class: com.blackberry.inputmethod.g.b.5
-                    @Override // java.lang.Runnable
-                    public void run() {
-                        C0929b c0929b = C0929b.this;
-                        c0929b.m6044a(c0929b.f4738g);
-                    }
-                });
-                break;
-        }
     }
 
     /* JADX INFO: renamed from: f */
@@ -156,7 +121,6 @@ public class C0929b implements C0689b.d, NuanceSDK.InterfaceC1133b {
         C0732s.m4875a().setCallbackHandler(null);
         m6067b();
         m6058g();
-        this.f4737f.m4629a();
         BroadcastReceiver broadcastReceiver = this.f4740i;
         if (broadcastReceiver != null) {
             this.f4738g.unregisterReceiver(broadcastReceiver);
@@ -213,37 +177,6 @@ public class C0929b implements C0689b.d, NuanceSDK.InterfaceC1133b {
             C0732s.m4875a().addContactsWords(strArr);
         } else {
             C0732s.m4875a().addContactsWords(strArr, bVar == C0682b.b.WORK);
-        }
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: a */
-    public void m6044a(Context context) {
-        if (this.f4735d != 0) {
-            return;
-        }
-        try {
-            if (C0688a.m4625d(context)) {
-                this.f4735d = 1;
-                this.f4737f.m4631b(context, NuanceSDK.DYNAMIC_MODEL_ABSTRACT_DIR, f4732a.size() > 0 ? (String[]) f4732a.toArray(new String[0]) : new String[]{NuanceSDK.DYNAMIC_MODEL_FILE_NAME_WORK}, new C0689b.c() { // from class: com.blackberry.inputmethod.g.b.8
-                    @Override // com.blackberry.inputmethod.core.enterprise.C0689b.c
-                    /* JADX INFO: renamed from: a */
-                    public void mo4634a(C0689b.b bVar, String str) {
-                        if (bVar == C0689b.b.RESULT_OK || bVar == C0689b.b.RESULT_FILE_NOT_FOUND) {
-                            C0929b.this.f4735d = 2;
-                        } else {
-                            C0861ab.m5534e(C0929b.f4733b, "Failed to copy work model files.");
-                            C0929b.this.f4735d = 0;
-                        }
-                    }
-                });
-            } else {
-                C0861ab.m5534e(f4733b, "Hybrid Agent is not Available");
-                this.f4735d = 0;
-            }
-        } catch (Exception e) {
-            C0861ab.m5531b(f4733b, e, "Failed to copy work model files");
-            this.f4735d = 0;
         }
     }
 

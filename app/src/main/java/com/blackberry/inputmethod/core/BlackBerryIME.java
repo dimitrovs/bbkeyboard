@@ -90,7 +90,7 @@ import com.blackberry.inputmethod.keyboard.KeyboardSwitcher;
 import com.blackberry.inputmethod.keyboard.MainKeyboardView;
 import com.blackberry.inputmethod.keyboard.TextDecoratorUi;
 import com.blackberry.inputmethod.keyboard.UnifiedInputMenu;
-import com.blackberry.inputmethod.keyboard.autofillintegration.AutoFillIntegrator;
+import com.blackberry.inputmethod.keyboard.InlineAutofillBar;
 import com.blackberry.inputmethod.keyboard.auxbar.AuxBarView;
 import com.blackberry.inputmethod.keyboard.auxbar.C0960a;
 import com.blackberry.inputmethod.keyboard.auxbar.DiacriticsBar;
@@ -120,7 +120,6 @@ import com.blackberry.inputmethod.p060f.IMEGestureDetector;
 import com.blackberry.inputmethod.p061g.C0929b;
 import com.blackberry.inputmethod.p062h.C0935c;
 import com.blackberry.inputmethod.p062h.C0940h;
-import com.blackberry.inputmethod.p062h.PerfTimerCCLPublisher;
 import com.blackberry.inputmethod.tutorial.C1094b;
 import com.blackberry.inputmethod.tutorial.C1096d;
 import com.blackberry.inputmethod.tutorial.C1097e;
@@ -152,7 +151,7 @@ import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
 /* JADX INFO: loaded from: classes.dex */
-public class BlackBerryIME extends InputMethodService implements ControlModeNotificationStripView.InterfaceC0652a, DictionaryFacilitator.b, ImportantNoticeDialog.ImportantNoticeDialogListener, Settings.a, CJKSuggestionGridView.InterfaceC0817b, CJKSuggestionStripView.InterfaceC0822a, FlickSuggestionView.InterfaceC0825a, SuggestionStripView.InterfaceC0833a, InterfaceC0840e, InterfaceC0913b, AutoFillIntegrator.b, KeyboardActionListener {
+public class BlackBerryIME extends InputMethodService implements ControlModeNotificationStripView.InterfaceC0652a, DictionaryFacilitator.b, ImportantNoticeDialog.ImportantNoticeDialogListener, Settings.a, CJKSuggestionGridView.InterfaceC0817b, CJKSuggestionStripView.InterfaceC0822a, FlickSuggestionView.InterfaceC0825a, SuggestionStripView.InterfaceC0833a, InterfaceC0840e, InterfaceC0913b, KeyboardActionListener {
 
     /* JADX INFO: renamed from: e */
     static final /* synthetic */ boolean f3188e = !BlackBerryIME.class.desiredAssertionStatus();
@@ -287,7 +286,9 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
     private C0951a f3264y;
 
     /* JADX INFO: renamed from: z */
-    private AutoFillIntegrator f3265z;
+    // Not in the original app: chips from the device's autofill service (password managers), shown
+    // in a bar above the keys. Null before Android 11. Takes the place of the Password Keeper bar.
+    private InlineAutofillBar mInlineAutofillBar;
 
     /* JADX INFO: renamed from: j */
     private final DictionaryFacilitator f3249j = new DictionaryFacilitator();
@@ -323,15 +324,6 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
 
     /* JADX INFO: renamed from: ak */
     private boolean f3228ak = false;
-
-    /* JADX INFO: renamed from: am */
-    private final ContentObserver f3230am = new ContentObserver(new Handler()) { // from class: com.blackberry.inputmethod.core.BlackBerryIME.2
-        @Override // android.database.ContentObserver
-        public void onChange(boolean z) {
-            super.onChange(z);
-            AutoFillIntegrator.m6425a(true);
-        }
-    };
 
     /* JADX INFO: renamed from: an */
     private final ViewTreeObserver.OnPreDrawListener f3231an = new ViewTreeObserver.OnPreDrawListener() { // from class: com.blackberry.inputmethod.core.BlackBerryIME.3
@@ -978,7 +970,6 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
 
     @Override // android.inputmethodservice.InputMethodService, android.app.Service
     public void onCreate() {
-        C0935c.m6084a(new PerfTimerCCLPublisher("blackberrykeyboard", "4.1904.3.16701"));
         this.f3222ae = C0940h.m6146a(getApplicationContext());
         this.f3252m.m4462a(this.f3222ae);
         m3955aP();
@@ -1034,7 +1025,6 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
         this.f3193D = new C1079a(this, this.f3199J, this.f3247h);
         this.f3248i.m4770a();
         EmojiMasterTable.initTable(this);
-        getContentResolver().registerContentObserver(android.provider.Settings.Secure.getUriFor("enabled_accessibility_services"), false, this.f3230am);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -1086,11 +1076,6 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
         }
         if (currentInputEditorInfo != null) {
             C0624a c0624aM3831b = C0624a.m3831b();
-            if (current.mUsePersonalizedDicts) {
-                c0624aM3831b.m3847a(this, currentInputEditorInfo);
-            } else {
-                c0624aM3831b.m3864i();
-            }
             c0624aM3831b.m3851a(currentSubtypeLocale);
         }
         this.f3223af.m4571a(current.mUseContactsDict);
@@ -1239,7 +1224,6 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
         unregisterReceiver(this.f3241ax);
         unregisterReceiver(this.f3242ay);
         unregisterReceiver(this.f3243az);
-        getContentResolver().unregisterContentObserver(this.f3230am);
         BroadcastReceiver broadcastReceiver = this.f3217aA;
         if (broadcastReceiver != null) {
             unregisterReceiver(broadcastReceiver);
@@ -1279,8 +1263,7 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
             this.f3227aj = null;
         }
         this.f3223af.m4567a();
-        AutoFillIntegrator.m6424a();
-        this.f3265z = null;
+        this.mInlineAutofillBar = null;
         this.f3225ah.m6069c();
         this.f3198I.m6792V();
         C0871al.m5607a();
@@ -1431,7 +1414,7 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
         }
         this.f3252m.setTextDecoratorUi(new TextDecoratorUi(this, view));
         this.f3264y = new C0951a(getApplicationContext(), this, view);
-        m3968b(view);
+        this.mInlineAutofillBar = Build.VERSION.SDK_INT >= 30 ? new InlineAutofillBar(this, view) : null;
         this.f3248i.m4770a();
     }
 
@@ -1442,26 +1425,6 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
             this.mFlickSuggestionView = (FlickSuggestionView) view.findViewById(R.id.flick_suggestion_view);
             if (m4144s()) {
                 this.mFlickSuggestionView.m5296a(this, this.f3198I.getMainKeyboardView());
-            }
-        }
-    }
-
-    /* JADX INFO: renamed from: b */
-    private void m3968b(View view) {
-        EditorInfo currentInputEditorInfo;
-        Log.i(f3189g, "Initializing AutoFillIntegrator");
-        if (view == null) {
-            return;
-        }
-        this.f3265z = AutoFillIntegrator.m6423a(getApplicationContext());
-        this.f3265z.m6428a(this, view, this, this.f3248i, getWindow().getWindow().getAttributes().token);
-        if (m3959aT() && (currentInputEditorInfo = getCurrentInputEditorInfo()) != null) {
-            InputBinding currentInputBinding = getCurrentInputBinding();
-            this.f3265z.m6429a(currentInputEditorInfo, currentInputBinding != null && C0688a.m4621a(currentInputBinding));
-        }
-        if (this.f3198I.m6838p() != null) {
-            if (this.f3198I.m6838p().m7036a().get(-37) == null || AutoFillIntegrator.m6427u()) {
-                this.f3198I.m6838p().m7041a(this.f3265z.m6445q());
             }
         }
     }
@@ -1534,13 +1497,6 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
         onCurrentInputMethodSubtypeChanged(listM4860a.get(0));
     }
 
-    /* JADX INFO: renamed from: aV */
-    private void m3961aV() {
-        if (AutoFillIntegrator.m6427u()) {
-            m3968b(this.f3253n);
-        }
-    }
-
     @Override // android.inputmethodservice.InputMethodService, android.inputmethodservice.AbstractInputMethodService
     public AbstractInputMethodService.AbstractInputMethodImpl onCreateInputMethodInterface() {
         this.f3229al = super.onCreateInputMethodInterface();
@@ -1551,7 +1507,6 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
     public void onStartInput(EditorInfo editorInfo, boolean z) {
         C0861ab.m5532c(f3189g, "onStartInput(): restarting=" + z);
         m4127f();
-        m3961aV();
         this.f3244b.m4162a(editorInfo, z);
         this.f3211V = m3959aT();
         String str = editorInfo == null ? null : editorInfo.packageName;
@@ -1688,13 +1643,6 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
         C0861ab.m5530b(f3189g, "onStartInputInternal(): restarting=" + z);
         super.onStartInput(editorInfo, z);
         boolean zM3962aW = m3962aW();
-        AutoFillIntegrator autoFillIntegrator = this.f3265z;
-        if (autoFillIntegrator != null && autoFillIntegrator.m6444p() && m3959aT()) {
-            if (m4144s()) {
-                this.mFlickSuggestionView.m5293a();
-            }
-            this.f3265z.m6429a(editorInfo, zM3962aW);
-        }
         if (m4150y()) {
             this.f3261v.m6970a(zM3962aW);
         }
@@ -1791,7 +1739,6 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
         mainKeyboardView.setSlidingKeyInputPreviewEnabled(current2.mSlidingKeyInputPreview);
         mainKeyboardView.setVkbGestureHandlingEnabledByUser(current2.m5185g());
         mainKeyboardView.setCkbGestureHandlingEnabledByUser(current2.m5187h());
-        C0624a.m3831b().m3847a(this, editorInfo);
         m4057a(getApplicationContext());
         this.f3226ai.m6036a();
         this.f3248i.m4775b();
@@ -1844,9 +1791,8 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
         this.f3252m.m4504j();
         this.f3196G.m5901a();
         this.f3195F = null;
-        AutoFillIntegrator autoFillIntegrator = this.f3265z;
-        if (autoFillIntegrator != null) {
-            autoFillIntegrator.m6431c();
+        if (this.mInlineAutofillBar != null) {
+            this.mInlineAutofillBar.clear();
         }
         CJKSuggestionGridView cJKSuggestionGridView = this.mCjkSuggestionsGridView;
         if (cJKSuggestionGridView != null) {
@@ -1944,7 +1890,7 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
     private void m3965aZ() {
         C1011i c1011iM6838p = KeyboardSwitcher.getInstance().m6838p();
         if (c1011iM6838p != null) {
-            c1011iM6838p.m7037a(this.f3265z.mo6439k() ? -37 : -11);
+            c1011iM6838p.m7037a(-11);
             c1011iM6838p.m7053j();
         }
     }
@@ -2034,8 +1980,7 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
         int iM7045c = c1011iM6838p != null ? c1011iM6838p.m7045c() : 0;
         ControlModeNotificationStripView controlModeNotificationStripView = this.mControlModeNotificationStripView;
         int viewHeight = controlModeNotificationStripView != null ? controlModeNotificationStripView.getViewHeight() : 0;
-        AutoFillIntegrator autoFillIntegrator = this.f3265z;
-        int iM6446r = autoFillIntegrator != null ? autoFillIntegrator.m6446r() : 0;
+        int iM6446r = this.mInlineAutofillBar != null ? this.mInlineAutofillBar.getVisibleHeight() : 0;
         int height3 = (this.f3198I.m6786P() || this.mCjkSuggestionStripView.getVisibility() != 0) ? 0 : this.mCjkSuggestionStripView.getHeight();
         this.mCjkSuggestionsGridView.setVisibleHeight(visibleKeyboardView.getHeight());
         int viewHeight2 = visibleKeyboardView.getHeight() > 0 ? 0 : this.mCjkSuggestionsGridView.getViewHeight();
@@ -2240,12 +2185,6 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
         int iM6313c = mainKeyboardView.m6313c(i3);
         int code = i;
         switch (i) {
-            case -37:
-                AutoFillIntegrator autoFillIntegrator = this.f3265z;
-                if (autoFillIntegrator != null && autoFillIntegrator.m6444p()) {
-                    this.f3265z.m6432d();
-                }
-                break;
             case -29:
                 C0678e.m4539a().m4547b((InputMethodService) this);
                 break;
@@ -2570,7 +2509,7 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
         SettingsValues current = this.f3247h.getCurrent();
         this.f3252m.m4451a(suggestedWords, current, this.f3244b);
         if ((m4143r() || m4144s()) && onEvaluateInputViewShown()) {
-            if (!m4081aI() || this.f3265z.mo6439k()) {
+            if (!m4081aI()) {
                 boolean zM4774a = this.f3248i.m4774a(current, m4029H(), this.f3199J.m4261j());
                 if (m4143r()) {
                     this.mSuggestionStripView.m5317a(zM4774a, isFullscreenMode(), m4029H());
@@ -2612,7 +2551,7 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
                 if (!m4143r() || this.mSuggestionStripView.getVisibility() == 0 || current.m5185g() || !current.f4045H || C0860aa.m5508a() || C0860aa.m5514d() || !m4029H() || !m4144s()) {
                     return;
                 }
-                if (!m4081aI() || this.f3265z.mo6439k()) {
+                if (!m4081aI()) {
                     this.mFlickSuggestionView.m5295a(suggestedWords, SubtypeLocaleUtils.m5631f(this.f3199J.m4261j()));
                 }
             }
@@ -3161,7 +3100,7 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
         C1011i c1011iM6838p = KeyboardSwitcher.getInstance().m6838p();
         SettingsValues current = Settings.getInstance().getCurrent();
         if (c1011iM6838p != null && current != null && current.f4135br) {
-            c1011iM6838p.m7037a(this.f3265z.mo6439k() ? -37 : -42);
+            c1011iM6838p.m7037a(-42);
             c1011iM6838p.m7053j();
         }
         if (current == null || !m4088ac().m6786P() || current.f4135br) {
@@ -3478,10 +3417,6 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
         printWriterPrinter.println("  Keyboard mode = " + (keyboardM6834l != null ? keyboardM6834l.mId.mMode : -1));
         SettingsValues current = this.f3247h.getCurrent();
         printWriterPrinter.println(current.dump());
-        AutoFillIntegrator autoFillIntegrator = this.f3265z;
-        if (autoFillIntegrator != null && autoFillIntegrator.m6444p() && current.mSuggestionsEnabledPerUserSettings) {
-            printWriterPrinter.println(this.f3265z.m6438j());
-        }
     }
 
     @Override // android.inputmethodservice.InputMethodService, android.inputmethodservice.AbstractInputMethodService
@@ -4128,10 +4063,16 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
         this.f3237at = false;
     }
 
-    @Override // com.blackberry.inputmethod.keyboard.autofillintegration.AutoFillIntegrator.b
-    /* JADX INFO: renamed from: aD */
-    public String mo4076aD() {
-        return this.f3252m.m4507m();
+    // Not in the original app: inline autofill suggestions (Android 11+). The system asks for the
+    // look of the chips when a field can be autofilled and later hands over the chips to show.
+    @Override // android.inputmethodservice.InputMethodService
+    public android.view.inputmethod.InlineSuggestionsRequest onCreateInlineSuggestionsRequest(Bundle uiExtras) {
+        return InlineAutofillBar.createRequest(this);
+    }
+
+    @Override // android.inputmethodservice.InputMethodService
+    public boolean onInlineSuggestionsResponse(android.view.inputmethod.InlineSuggestionsResponse response) {
+        return this.mInlineAutofillBar != null && this.mInlineAutofillBar.show(response);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -4203,7 +4144,7 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
 
     /* JADX INFO: renamed from: br */
     private boolean m3995br() {
-        return (!m4081aI() || this.f3198I.getEmojiPalettesView().mo6439k() || this.f3265z.mo6439k()) ? false : true;
+        return (!m4081aI() || this.f3198I.getEmojiPalettesView().mo6439k()) ? false : true;
     }
 
     /* JADX INFO: renamed from: a */

@@ -14,10 +14,8 @@ public final class BASL {
     private static volatile BASL sInstance;
     private volatile AudSyncer mAudSyncer;
     private Context mContext;
-    private DeviceIdleBroadcaster mDeviceIdleBroadcaster;
     private File mInternalStorageDir;
     private NuanceSDK mNuanceSDK;
-    private OutOfBoxScheduler mOutOfBoxScheduler;
     private volatile PersonalDictionaryUtil mPdu;
 
     public String toString() {
@@ -58,31 +56,6 @@ public final class BASL {
         return LearnedWordsUtil.getInstance(this.mNuanceSDK, this.mContext, str);
     }
 
-    public synchronized void startOutOfTheBoxLearning(String str) {
-        Preconditions.checkNotNull(str);
-        LogUtil.m3602d(TAG, "Starting OOBL");
-        if (this.mOutOfBoxScheduler == null && this.mDeviceIdleBroadcaster == null) {
-            this.mDeviceIdleBroadcaster = DeviceIdleBroadcaster.getInstance(this.mContext);
-            this.mDeviceIdleBroadcaster.initialise();
-            this.mOutOfBoxScheduler = OutOfBoxScheduler.getInstance(this.mContext, this.mNuanceSDK, str);
-            this.mOutOfBoxScheduler.initialise();
-            return;
-        }
-        LogUtil.m3605w(TAG, "OOBL is already running");
-    }
-
-    public synchronized void stopOutOfTheBoxLearning() {
-        LogUtil.m3602d(TAG, "Stopping OOBL");
-        if (this.mOutOfBoxScheduler != null) {
-            this.mOutOfBoxScheduler.shutdown();
-            this.mOutOfBoxScheduler = null;
-        }
-        if (this.mDeviceIdleBroadcaster != null) {
-            this.mDeviceIdleBroadcaster.shutdown();
-            this.mDeviceIdleBroadcaster = null;
-        }
-    }
-
     void setInternalStorageDirectory(File file) throws IOException {
         if (file.exists()) {
             Preconditions.checkArgument(file.isDirectory(), "Provided directory must be a folder");
@@ -102,7 +75,6 @@ public final class BASL {
 
     public synchronized void shutDown(boolean z) {
         LogUtil.m3602d(TAG, "Shutting down BASL");
-        stopOutOfTheBoxLearning();
         if (this.mAudSyncer != null) {
             this.mAudSyncer.shutDown(z);
             this.mAudSyncer = null;

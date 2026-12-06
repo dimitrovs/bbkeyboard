@@ -67,12 +67,6 @@ public final class C0624a {
     /* JADX INFO: renamed from: i */
     private final ExecutorService f3100i = Executors.newSingleThreadExecutor();
 
-    /* JADX INFO: renamed from: j */
-    private boolean f3101j = false;
-
-    /* JADX INFO: renamed from: k */
-    private boolean f3102k = false;
-
     /* JADX INFO: renamed from: com.blackberry.inputmethod.b.a$a */
     public interface a {
         /* JADX INFO: renamed from: a */
@@ -159,7 +153,6 @@ public final class C0624a {
             C0861ab.m5530b(f3092a, "Initialising BASL and PDU");
             this.mBasl = BASL.getInstance(C0732s.m4875a(), context, context.getFilesDir());
             this.f3095d = this.mBasl.getPersonalDictionaryUtil("substitution_macros", "primary-model");
-            this.f3101j = C0721c.m4832b(context, "com.blackberry.pim.permission.READ_MESSAGES");
             this.f3095d.load(list, new CompletionListener() { // from class: com.blackberry.inputmethod.b.a.2
                 @Override // com.blackberry.basl.CompletionListener
                 public void complete(boolean z2) {
@@ -348,7 +341,6 @@ public final class C0624a {
             this.f3098g = true;
             if (this.f3099h) {
                 m3842n();
-                m3843o();
             }
         }
     }
@@ -397,40 +389,6 @@ public final class C0624a {
     }
 
     /* JADX INFO: renamed from: a */
-    public void m3852a(boolean z) {
-        if (!m3858c()) {
-            C0861ab.m5534e(f3092a, "BASL and PDU not loaded");
-            return;
-        }
-        synchronized (this.f3096e) {
-            if (this.mBasl != null) {
-                if (z && this.f3101j) {
-                    this.mBasl.startOutOfTheBoxLearning("primary-model");
-                } else {
-                    this.mBasl.stopOutOfTheBoxLearning();
-                }
-            }
-        }
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: o */
-    public void m3843o() {
-        SettingsValues current;
-        if (!m3858c()) {
-            C0861ab.m5534e(f3092a, "BASL and PDU not loaded");
-            return;
-        }
-        if (this.f3101j) {
-            synchronized (this.f3096e) {
-                if (this.mBasl != null && (current = Settings.getInstance().getCurrent()) != null && current.f4048K && current.mUsePersonalizedDicts) {
-                    this.mBasl.startOutOfTheBoxLearning("primary-model");
-                }
-            }
-        }
-    }
-
-    /* JADX INFO: renamed from: a */
     public String m3845a(String str, b bVar, Locale locale) {
         PersonalDictionaryUtil.CapsMode capsMode;
         if (!m3858c()) {
@@ -452,39 +410,6 @@ public final class C0624a {
                 break;
         }
         return this.f3095d.getWordSubstitutionForInput(str, capsMode, locale);
-    }
-
-    /* JADX INFO: renamed from: i */
-    public void m3864i() {
-        synchronized (this.f3096e) {
-            if (this.mBasl != null) {
-                this.mBasl.stopOutOfTheBoxLearning();
-            }
-        }
-    }
-
-    /* JADX INFO: renamed from: a */
-    public void m3847a(final Context context, EditorInfo editorInfo) {
-        if (C0721c.m4832b(context, "com.blackberry.pim.permission.READ_MESSAGES")) {
-            m3843o();
-            return;
-        }
-        if (this.f3101j || this.f3102k || !"com.blackberry.hub".equals(editorInfo.packageName) || !C0902v.m5777j(editorInfo.inputType)) {
-            return;
-        }
-        this.f3102k = true;
-        new C0719a(context, new C0719a.b() { // from class: com.blackberry.inputmethod.b.a.6
-            @Override // com.blackberry.inputmethod.core.permissions.C0719a.b
-            /* JADX INFO: renamed from: a */
-            public void mo3865a(String str, C0719a.c cVar) {
-                C0624a.this.f3101j = cVar == C0719a.c.PERMISSION_GRANTED;
-                if (C0624a.this.f3101j) {
-                    Settings.m5006d(PreferenceManager.getDefaultSharedPreferences(context));
-                    C0624a.this.m3843o();
-                }
-                C0624a.this.f3102k = cVar != C0719a.c.OTHER;
-            }
-        }).m4819a("com.blackberry.pim.permission.READ_MESSAGES", context.getString(R.string.OOBL_read_messages_permission_rationale));
     }
 
     /* JADX INFO: renamed from: a */

@@ -10,20 +10,16 @@ import android.os.Message;
 import android.os.Messenger;
 import android.view.View;
 import com.blackberry.inputmethod.core.BlackBerryIME;
-import com.blackberry.inputmethod.core.enterprise.C0688a;
 import com.blackberry.inputmethod.core.inputlogic.C0678e;
 import com.blackberry.inputmethod.core.utils.C0861ab;
 import com.blackberry.inputmethod.p052c.ClipboardManagerOnPrimaryClipChangedListenerC0626b;
 import com.blackberry.inputmethod.p062h.C0933a;
 import com.blackberry.inputmethod.p062h.C0940h;
 import com.blackberry.keyboard.R;
-import com.blackberry.profile.C1142d;
-import com.blackberry.profile.C1144f;
-import com.blackberry.profile.InterfaceC1140b;
 
 /* JADX INFO: renamed from: com.blackberry.inputmethod.keyboard.inputboard.c */
 /* JADX INFO: loaded from: classes.dex */
-public class C1005c implements ClipboardView.InterfaceC0980a, InterfaceC1012j, InterfaceC1140b {
+public class C1005c implements ClipboardView.InterfaceC0980a, InterfaceC1012j {
 
     /* JADX INFO: renamed from: a */
     private static final String f5746a = "c";
@@ -45,19 +41,6 @@ public class C1005c implements ClipboardView.InterfaceC0980a, InterfaceC1012j, I
 
     /* JADX INFO: renamed from: g */
     private ClipboardManagerOnPrimaryClipChangedListenerC0626b f5752g;
-
-    /* JADX INFO: renamed from: i */
-    private Handler f5754i = new Handler(Looper.getMainLooper()) { // from class: com.blackberry.inputmethod.keyboard.inputboard.c.1
-        @Override // android.os.Handler
-        public void handleMessage(Message message) {
-            Bundle data;
-            ClipData clipData;
-            if (C1005c.this.f5752g == null || (data = message.getData()) == null || (clipData = (ClipData) data.getParcelable("clipdata")) == null) {
-                return;
-            }
-            C1005c.this.f5752g.m3880a(clipData);
-        }
-    };
 
     /* JADX INFO: renamed from: h */
     private boolean f5753h = false;
@@ -81,7 +64,6 @@ public class C1005c implements ClipboardView.InterfaceC0980a, InterfaceC1012j, I
         this.f5749d = blackBerryIME;
         this.f5750e = this.f5749d.m4031J();
         this.f5752g = new ClipboardManagerOnPrimaryClipChangedListenerC0626b(blackBerryIME);
-        C1142d.m8006a(f5747b, this, (Object) null);
     }
 
     /* JADX INFO: renamed from: a */
@@ -126,7 +108,6 @@ public class C1005c implements ClipboardView.InterfaceC0980a, InterfaceC1012j, I
         }
         this.f5748c = null;
         this.f5749d = null;
-        C1142d.m8005a(f5747b);
     }
 
     /* JADX INFO: renamed from: n */
@@ -212,33 +193,6 @@ public class C1005c implements ClipboardView.InterfaceC0980a, InterfaceC1012j, I
     public void mo6434f() {
         if (m6973d()) {
             this.mInputboardClipboardView.requestLayout();
-        }
-    }
-
-    /* JADX INFO: renamed from: a */
-    private void m6966a(Context context) {
-        C1144f c1144fM4624c = C0688a.m4624c(context);
-        if (c1144fM4624c != null) {
-            Intent intentPutExtra = new Intent().setClass(context, ClipboardWorkSender.class).putExtra("messenger", new Messenger(this.f5754i));
-            C0861ab.m5532c(f5746a, "Kicking ClipboardWorkSender");
-            C1142d.m8014b(context, c1144fM4624c, intentPutExtra);
-        }
-    }
-
-    @Override // com.blackberry.profile.InterfaceC1140b
-    /* JADX INFO: renamed from: a */
-    public void mo4577a(int i, Object obj) {
-        switch (i) {
-            case 1:
-                C0861ab.m5532c(f5746a, "HA communication enabled");
-                if (C0688a.m4619a(this.f5749d) && C0688a.m4623b(this.f5749d) && !C0688a.m4626e(this.f5749d)) {
-                    m6966a(this.f5749d);
-                    break;
-                }
-                break;
-            case 2:
-                C0861ab.m5532c(f5746a, "HA communication disabled");
-                break;
         }
     }
 }

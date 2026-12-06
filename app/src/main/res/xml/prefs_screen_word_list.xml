@@ -2,18 +2,8 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     android:title="@string/user_dict_settings_learned_words_title"
     android:key="screen_word_list">
-    <CheckBoxPreference
-        android:persistent="true"
-        android:title="@string/unify_learned_words_title"
-        android:key="unify_learned_words"
-        android:summary="@string/unify_learned_words_summary"
-        android:defaultValue="true"/>
     <PreferenceScreen
         android:title="@string/word_list_settings_personal_learned_words_title"
         android:key="personal_edit_learned_words"
         android:fragment="com.blackberry.inputmethod.core.userdictionary.UserDictionaryLearnedWords"/>
-    <PreferenceScreen
-        android:title="@string/word_list_settings_work_learned_words_title"
-        android:key="work_edit_learned_words"
-        android:fragment="com.blackberry.inputmethod.core.enterprise.WorkLearnedWords"/>
 </PreferenceScreen>

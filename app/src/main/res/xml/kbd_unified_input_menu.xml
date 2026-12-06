@@ -1,33 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Keyboard xmlns:latin="http://schemas.android.com/apk/res-auto" latin:rowHeight="50%p">
     <include latin:keyboardLayout="@xml/key_styles_common"/>
-    <switch>
-        <case latin:isFormFillAllowed="true">
-            <Row
-                latin:keyActionFlags="noKeyPreview"
-                latin:keyWidth="33.3333%p">
-                <Key
-                    latin:keyIconDisabled="!icon/emoji_big_key_disabled"
-                    latin:keySpec="!icon/emoji_big_key|!code/key_emoji"/>
-                <Key latin:keySpec="!icon/password_keeper_toggle_big_key|!code/key_password_keeper_force_bar"/>
-                <Key
-                    latin:keyIconDisabled="!icon/paste_big_key_disabled"
-                    latin:keySpec="!icon/paste_big_key|!code/key_paste"/>
-            </Row>
-        </case>
-        <default>
-            <Row
-                latin:keyActionFlags="noKeyPreview"
-                latin:keyWidth="50%p">
-                <Key
-                    latin:keyIconDisabled="!icon/emoji_big_key_disabled"
-                    latin:keySpec="!icon/emoji_big_key|!code/key_emoji"/>
-                <Key
-                    latin:keyIconDisabled="!icon/paste_big_key_disabled"
-                    latin:keySpec="!icon/paste_big_key|!code/key_paste"/>
-            </Row>
-        </default>
-    </switch>
+    <Row
+        latin:keyActionFlags="noKeyPreview"
+        latin:keyWidth="50%p">
+        <Key
+            latin:keyIconDisabled="!icon/emoji_big_key_disabled"
+            latin:keySpec="!icon/emoji_big_key|!code/key_emoji"/>
+        <Key
+            latin:keyIconDisabled="!icon/paste_big_key_disabled"
+            latin:keySpec="!icon/paste_big_key|!code/key_paste"/>
+    </Row>
     <Row
         latin:keyActionFlags="noKeyPreview"
         latin:keyWidth="33.3333%p">

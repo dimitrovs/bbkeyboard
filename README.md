@@ -11,9 +11,20 @@ Gradle project for the BlackBerry Keyboard Android app (`com.blackberry.keyboard
 
 - **Incognito mode** (new). The keyboard stops learning new words and shows a faint hat-and-glasses
   mark behind the keys when the text field asks keyboards not to learn from it (as browsers' private
-  tabs do), or after a long press on the voice icon in the bar above the keys. Long-press the icon
+  tabs do), or after a long press on the voice icon in the bar above the keys (the small hat and
+  glasses in its corner is the reminder). Long-press the icon
   again to turn it off; the manual switch stays on until then, and works even when the voice icon is
   disabled. Words learned earlier are still suggested.
+- **Password manager suggestions** (new, Android 11 and later). Logins offered by the autofill
+  service chosen in the system settings (KeePassDX, Bitwarden, Google and others) appear as chips in a
+  bar above the keys; tap one to fill the form. The system draws the chips, so the keyboard never sees
+  what they contain.
+- **Removed: integrations that only work on BlackBerry devices.** BlackBerry Password Keeper (replaced
+  by the suggestions above), usage and diagnostics reporting, the personal/work profile bridge
+  (BlackBerry Hybrid Agent: shared clipboard, work contacts and work word list), learning from
+  BlackBerry Hub messages, the content transfer import and the device reset hook. With them went four
+  components that other apps could start, two permissions, and the "Personalized suggestions" and
+  "Combine word lists" settings, which did nothing without those apps.
 - **Fixed:** with "Type by swiping" on, every second swiped word was capitalized (an error introduced
   by the decompiler).
 
@@ -33,7 +44,7 @@ If you are a rights holder and want this repository changed or removed, please o
 
 ## Build
 
-Requires JDK 17 and the Android SDK (platform 28). Point `local.properties` at the SDK (`sdk.dir=...`), then:
+Requires JDK 17 and the Android SDK (platform 34). Point `local.properties` at the SDK (`sdk.dir=...`), then:
 
 ```
 ./gradlew :app:assembleDebug

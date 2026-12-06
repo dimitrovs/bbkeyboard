@@ -6,4 +6,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = 'bbkeyboard'
-include ':app', ':hiddenapi'
+include ':app'
