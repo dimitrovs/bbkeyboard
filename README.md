@@ -2,6 +2,21 @@
 
 Gradle project for the BlackBerry Keyboard Android app (`com.blackberry.keyboard`).
 
+| Predictions on the keys | Type by swiping | Incognito mode |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/on-key-predictions.png" width="240" alt="Predicted words shown above the keys"> | <img src="docs/screenshots/swipe-typing.png" width="240" alt="A word being typed by swiping across the keys"> | <img src="docs/screenshots/incognito.png" width="240" alt="Hat-and-glasses mark behind the keys in incognito mode"> |
+| Predicted words appear over the key of their next letter; flick up on that key to accept one. | Optional (Settings → Type by swiping). Predictions then move to the bar above the keys. | Nothing typed is learned while the mark is shown. |
+
+## Changes from the original app
+
+- **Incognito mode** (new). The keyboard stops learning new words and shows a faint hat-and-glasses
+  mark behind the keys when the text field asks keyboards not to learn from it (as browsers' private
+  tabs do), or after a long press on the voice icon in the bar above the keys. Long-press the icon
+  again to turn it off; the manual switch stays on until then, and works even when the voice icon is
+  disabled. Words learned earlier are still suggested.
+- **Fixed:** with "Type by swiping" on, every second swiped word was capitalized (an error introduced
+  by the decompiler).
+
 ## Disclaimer
 
 This is an unofficial reconstruction, recovered by decompiling the publicly distributed APK
