@@ -25,3 +25,17 @@ Requires JDK 17 and the Android SDK (platform 28). Point `local.properties` at t
 ```
 
 The APK is written to `app/build/outputs/apk/debug/app-debug.apk` (arm64-v8a only).
+
+## Releases
+
+Publishing a GitHub release runs `.github/workflows/release.yml`, which builds a signed APK and
+attaches it (plus a SHA-256 file) to that release. The version name is the release tag without a
+leading `v`; the version code increases with every run, so each release installs over the previous one.
+
+All releases are signed with the same key, held in the repository's Actions secrets
+(`SIGNING_KEYSTORE_BASE64`, `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`, `SIGNING_KEY_PASSWORD`).
+The key is not BlackBerry's: an installed original BlackBerry Keyboard has to be uninstalled before
+the first install of a build from this repository.
+
+To build a signed release locally, export `SIGNING_STORE_FILE` (path to the keystore) and the other
+three `SIGNING_*` variables, then run `./gradlew :app:assembleRelease`.

@@ -4,6 +4,17 @@ java {
     sourceCompatibility = JavaVersion.VERSION_1_8
     targetCompatibility = JavaVersion.VERSION_1_8
 }
+// SDK location: local.properties on a developer machine, ANDROID_HOME / ANDROID_SDK_ROOT in CI
+def sdkDir = {
+    def f = rootProject.file('local.properties')
+    def dir = null
+    if (f.exists()) {
+        def p = new Properties()
+        f.withInputStream { p.load(it) }
+        dir = p.getProperty('sdk.dir')
+    }
+    dir ?: System.getenv('ANDROID_HOME') ?: System.getenv('ANDROID_SDK_ROOT')
+}()
 dependencies {
-    compileOnly files("${rootProject.file('local.properties').withInputStream { s -> def p = new Properties(); p.load(s); p.getProperty('sdk.dir') }}/platforms/android-28/android.jar")
+    compileOnly files("${sdkDir}/platforms/android-28/android.jar")
 }

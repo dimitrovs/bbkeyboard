@@ -3,6 +3,10 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+// Release signing is configured from the environment so that no key material lives in the
+// repository. Locally: export the four SIGNING_* variables. In CI they come from GitHub secrets.
+def signingStoreFile = System.getenv('SIGNING_STORE_FILE')
+
 android {
     namespace 'com.blackberry.keyboard'
     compileSdk 28
@@ -12,8 +16,10 @@ android {
         minSdk 21
         //noinspection ExpiredTargetSdkVersion
         targetSdk 28
-        versionCode 1380
-        versionName '4.1904.3.16701'
+        // 1380 / 4.1904.3.16701 are the values of the original APK. Releases override them
+        // (-PappVersionCode, -PappVersionName); the code must never go down or updates fail.
+        versionCode((project.findProperty('appVersionCode') ?: '1380') as int)
+        versionName(project.findProperty('appVersionName') ?: '4.1904.3.16701')
         ndk { abiFilters 'arm64-v8a' }  // the Nuance XT9 engine only exists as an arm64 binary
     }
 
@@ -39,11 +45,28 @@ android {
         additionalParameters '--stable-ids', file('stable-ids.txt').absolutePath
     }
 
+    signingConfigs {
+        release {
+            if (signingStoreFile) {
+                storeFile file(signingStoreFile)
+                storePassword System.getenv('SIGNING_STORE_PASSWORD')
+                keyAlias System.getenv('SIGNING_KEY_ALIAS')
+                keyPassword System.getenv('SIGNING_KEY_PASSWORD')
+            }
+        }
+    }
+
     buildTypes {
         // PNGs (including 9-patches, stored here in their already-compiled form as plain .png)
         // come straight from the original APK and must be packaged untouched.
         debug { crunchPngs false }
-        release { crunchPngs false }
+        release {
+            crunchPngs false
+            // No code shrinking: the recovered sources rely on names looked up at runtime (JNI, XML).
+            minifyEnabled false
+            // Without the SIGNING_* variables the release APK is left unsigned.
+            signingConfig signingStoreFile ? signingConfigs.release : null
+        }
     }
 
     packaging {
