@@ -12,6 +12,7 @@ import com.blackberry.inputmethod.core.utils.C0860aa;
 import com.blackberry.inputmethod.core.utils.C0863ad;
 import com.blackberry.inputmethod.core.utils.C0896p;
 import com.blackberry.inputmethod.core.utils.C0900t;
+import com.blackberry.inputmethod.llama.LlamaSettings;
 import com.blackberry.keyboard.R;
 
 /* JADX INFO: loaded from: classes.dex */
@@ -63,6 +64,7 @@ public final class GestureSettingsFragment extends SubScreenFragment {
             m4946a("swipe_gesture_ckb");
         }
         m4922b();
+        LlamaSettings.disableSwipeSwitches(this, "type_by_swiping_vkb", "type_by_swiping_ckb");
     }
 
     /* JADX INFO: renamed from: a */

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Not in the original app: texts of the llama.cpp prediction engine settings. -->
+<resources>
+    <string name="llama_category">Prediction engine</string>
+    <string name="llama_engine_title">Engine</string>
+    <string name="llama_engine_nuance">Nuance XT9</string>
+    <string name="llama_engine_llama">llama.cpp language model (experimental, no typing by swiping)</string>
+    <string name="llama_unavailable">The llama.cpp engine is not available on this device.</string>
+    <string name="llama_model_title">Language model</string>
+    <string name="llama_model_none">Not downloaded. Nuance XT9 is used until a model is installed. Tap to download.</string>
+    <string name="llama_model_part">Download stopped at %1$s. Tap to continue.</string>
+    <string name="llama_model_downloading">Downloading… %1$d%% (%2$s of %3$s)</string>
+    <string name="llama_model_downloading_unknown">Downloading… %1$s</string>
+    <string name="llama_model_verifying">Checking the downloaded file…</string>
+    <string name="llama_model_failed">Download failed: %1$s. Tap to try again.</string>
+    <string name="llama_model_installed">%1$s (%2$s). %3$s</string>
+    <string name="llama_status_ready">In use.</string>
+    <string name="llama_status_loading">Loading…</string>
+    <string name="llama_status_off">Not in use.</string>
+    <string name="llama_status_failed">Could not be loaded: %1$s.</string>
+    <string name="llama_download_message">Download the language model from\n%1$s\n\n%2$s It is kept in the keyboard\'s private storage. Mobile data is used if there is no Wi-Fi.</string>
+    <string name="llama_download_size_default">The file is about 530 MB.</string>
+    <string name="llama_download_size_unknown">Models are usually several hundred megabytes.</string>
+    <string name="llama_download">Download</string>
+    <string name="llama_stop_message">Stop the download? What has been received is kept, and the download can be continued later.</string>
+    <string name="llama_stop">Stop</string>
+    <string name="llama_continue">Continue</string>
+    <string name="llama_installed_message">%1$s\n%2$s\n\nDownloaded from\n%3$s</string>
+    <string name="llama_delete">Delete</string>
+    <string name="llama_replace">Download new</string>
+    <string name="llama_close">Close</string>
+    <string name="llama_model_url_title">Model address</string>
+    <string name="llama_model_url_message">Address of a model in GGUF format, or of its Hugging Face page. It must start with https://. Leave empty for the default model.</string>
+    <string name="llama_model_url_invalid">The address must start with https://</string>
+    <string name="llama_correction_title">Correction strength</string>
+    <string name="llama_correction_cautious">%1$d – Cautious: only clear typing errors are corrected</string>
+    <string name="llama_correction_balanced">%1$d – Balanced: unusual words and names are kept, some misspellings too</string>
+    <string name="llama_correction_eager">%1$d – Eager: more misspellings are corrected, unusual words and names may be changed</string>
+    <string name="llama_swipe_unavailable">Not available with the llama.cpp prediction engine.</string>
+    <string-array name="llama_engine_entries">
+        <item>@string/llama_engine_nuance</item>
+        <item>@string/llama_engine_llama</item>
+    </string-array>
+    <string-array name="llama_engine_values" translatable="false">
+        <item>nuance</item>
+        <item>llama</item>
+    </string-array>
+</resources>

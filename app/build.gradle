@@ -23,6 +23,24 @@ android {
         versionCode((project.findProperty('appVersionCode') ?: '1380') as int)
         versionName(project.findProperty('appVersionName') ?: '4.1904.3.16701')
         ndk { abiFilters 'arm64-v8a' }  // the Nuance XT9 engine only exists as an arm64 binary
+
+        // Not in the original app: libbbllama.so, the llama.cpp word prediction engine
+        // (app/src/main/cpp, llama.cpp itself is the git submodule third_party/llama.cpp).
+        // Always optimized: an unoptimized build of the model code is too slow to type with.
+        externalNativeBuild {
+            cmake {
+                arguments '-DANDROID_STL=c++_static', '-DCMAKE_BUILD_TYPE=Release'
+                targets 'bbllama'
+            }
+        }
+    }
+
+    ndkVersion '28.2.13676358'
+    externalNativeBuild {
+        cmake {
+            path 'src/main/cpp/CMakeLists.txt'
+            version '3.22.1'
+        }
     }
 
     buildFeatures {

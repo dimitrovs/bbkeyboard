@@ -18,6 +18,7 @@ import com.blackberry.inputmethod.core.userdictionary.C0858h;
 import com.blackberry.inputmethod.core.userdictionary.ListFragmentC0856f;
 import com.blackberry.inputmethod.core.userdictionary.UserDictionaryList;
 import com.blackberry.inputmethod.core.utils.C0863ad;
+import com.blackberry.inputmethod.llama.LlamaSettings;
 import com.blackberry.keyboard.R;
 import com.blackberry.nuanceshim.NuanceSDK;
 import java.util.TreeSet;
@@ -33,6 +34,7 @@ public final class CorrectionSettingsFragment extends SubScreenFragment implemen
 
     /* JADX INFO: renamed from: d */
     private NuanceSDK f3841d;
+    private LlamaSettings mLlamaSettings;  // not in the original app
 
     @Override // com.blackberry.inputmethod.core.settings.SubScreenFragment, android.preference.PreferenceFragment
     public /* bridge */ /* synthetic */ void addPreferencesFromResource(int i) {
@@ -46,6 +48,7 @@ public final class CorrectionSettingsFragment extends SubScreenFragment implemen
 
     @Override // com.blackberry.inputmethod.core.settings.SubScreenFragment, android.app.Fragment
     public /* bridge */ /* synthetic */ void onPause() {
+        this.mLlamaSettings.onPause();
         super.onPause();
     }
 
@@ -53,6 +56,7 @@ public final class CorrectionSettingsFragment extends SubScreenFragment implemen
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         addPreferencesFromResource(R.xml.prefs_screen_correction);
+        this.mLlamaSettings = new LlamaSettings(this);
         PackageManager packageManager = getActivity().getPackageManager();
         this.f3841d = C0732s.m4875a();
         m4896c();
@@ -78,6 +82,7 @@ public final class CorrectionSettingsFragment extends SubScreenFragment implemen
 
     @Override // com.blackberry.inputmethod.core.settings.SubScreenFragment, android.content.SharedPreferences.OnSharedPreferenceChangeListener
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String str) {
+        this.mLlamaSettings.onSharedPreferenceChanged(str);
         m4896c();
         {
             if (TextUtils.equals(str, "pref_key_use_contacts_dict")) {
@@ -166,6 +171,7 @@ public final class CorrectionSettingsFragment extends SubScreenFragment implemen
     public void onResume() {
         super.onResume();
         getActivity().getActionBar().setTitle(R.string.settings_screen_correction);
+        this.mLlamaSettings.onResume();
     }
 
     /* JADX INFO: renamed from: a */

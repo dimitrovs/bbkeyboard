@@ -1,0 +1,39 @@
+// Word prediction with a language model run by llama.cpp. Not part of the original app.
+#pragma once
+
+#include <string>
+#include <vector>
+
+namespace bbllama {
+
+struct Candidate {
+    std::string word;  // as the model writes it (case and accents included)
+    float score;       // natural log of its probability, minus a penalty per edit
+    int edits;         // typing errors assumed in the typed letters: 0 or 1
+};
+
+struct Stats {
+    int context_tokens = 0;   // tokens in the prompt
+    int decoded_tokens = 0;   // of those, tokens the model had to evaluate for this call
+    int expansions = 0;       // partial words the model was asked to continue
+    double context_ms = 0;
+    double search_ms = 0;
+};
+
+// Loads a GGUF model. Replaces a model loaded earlier. Returns false and fills `error` on failure.
+bool load(const std::string &path, int threads, std::string &error);
+void unload();
+bool is_loaded();
+
+// Makes a search that is running return early with what it has found so far.
+void cancel();
+
+// The words most likely to follow `context` that begin with the letters in `prefix` (which may be
+// empty: the next word). `context` is the text before the word, `language` its language in English
+// ("English", "German"). With max_edits 1, words one typing error away from the prefix are
+// included. Best first, at most `limit`.
+std::vector<Candidate> complete(const std::string &context, const std::string &language,
+                                const std::string &prefix, int max_edits, int limit, int budget_ms,
+                                Stats *stats);
+
+}  // namespace bbllama

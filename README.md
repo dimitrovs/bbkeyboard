@@ -19,6 +19,9 @@ Gradle project for the BlackBerry Keyboard Android app (`com.blackberry.keyboard
   service chosen in the system settings (KeePassDX, Bitwarden, Google and others) appear as chips in a
   bar above the keys; tap one to fill the form. The system draws the chips, so the keyboard never sees
   what they contain.
+- **A second prediction engine** (new, experimental): a language model run on the phone by
+  [llama.cpp](https://github.com/ggml-org/llama.cpp), as an alternative to Nuance XT9. See
+  [Prediction engines](#prediction-engines).
 - **Removed: integrations that only work on BlackBerry devices.** BlackBerry Password Keeper (replaced
   by the suggestions above), usage and diagnostics reporting, the personal/work profile bridge
   (BlackBerry Hybrid Agent: shared clipboard, work contacts and work word list), learning from
@@ -28,6 +31,40 @@ Gradle project for the BlackBerry Keyboard Android app (`com.blackberry.keyboard
 - **Fixed:** with "Type by swiping" on, every second swiped word was capitalized (an error introduced
   by the decompiler).
 
+## Prediction engines
+
+Settings → Prediction and correction → Prediction engine chooses what predicts and corrects words:
+
+- **Nuance XT9** (default): the engine of the original app.
+- **llama.cpp language model**: predicts from the whole text before the cursor instead of the last
+  word or two. It needs a model in GGUF format, which the keyboard downloads when you tap *Language
+  model* on the same screen. The default is
+  [Qwen3.5 0.8B, Q4_K_M](https://huggingface.co/diodel/Qwen3.5-0.8B-Q4_K_M-GGUF) (530 MB, checked
+  against a known SHA-256 after download); *Model address* takes the HTTPS address of another GGUF
+  file or of a Hugging Face model page. Until a model is installed XT9 keeps working.
+
+What to expect from the language model engine:
+
+- Better next-word and word-completion suggestions, but at times fewer of them than XT9: only words
+  that fit the text are offered, and looking for each takes time. The keyboard shows at most five
+  words on the keys, one per key, so the likeliest word for each key is listed first.
+- Typing errors are corrected with the context in mind. The model cannot tell an unusual word or a
+  name ("stork", "Anja") from a common misspelling ("goign", "adress"), so *Correction strength* on
+  the same screen lets you choose: cautious (only clear typing errors), balanced (the default:
+  unusual words are kept, some misspellings too) or eager (more misspellings are corrected, unusual
+  words may be changed). The engine does not know where on a key the finger landed.
+- It runs on the CPU only (no GPU or NPU).
+- It answers the same calls as XT9 for typing by tapping. **Typing by swiping is not available** with
+  it (the setting is switched off while it is chosen), it does not learn new words, and Chinese,
+  Japanese and Korean stay with XT9.
+- Each key press runs the model for up to a quarter of a second on four CPU cores, and the keyboard
+  uses about 200 MB of memory more, plus the model file. Expect it to be slow on old phones.
+- Nothing typed leaves the phone. The only network access is the model download, when you start it.
+
+The engine is `app/src/main/cpp` (native) and `com.blackberry.inputmethod.llama` (Java);
+`NuanceSDK` hands the prediction calls over to it while it is active, and it asks nothing of XT9.
+The word search follows the approach of the [Lokey keyboard](https://github.com/Ninnix/lokey).
+
 ## Disclaimer
 
 This is an unofficial reconstruction, recovered by decompiling the publicly distributed APK
@@ -36,7 +73,8 @@ This is an unofficial reconstruction, recovered by decompiling the publicly dist
 - It is not affiliated with, endorsed by, or supported by BlackBerry Limited or any other rights holder.
 - The code is **unlicensed**: no license is granted, and all rights remain with the original owners.
   This includes the bundled text-prediction engine (`libnative-lib.so`, Nuance XT9) and its language
-  data under `app/src/main/assets`.
+  data under `app/src/main/assets`. The exceptions are the open-source parts named in
+  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), which keep their own licenses.
 - Much of the Java code is decompiler output with machine-generated names, and parts were rebuilt by
   hand from bytecode. It may behave differently from the original app.
 
@@ -44,7 +82,9 @@ If you are a rights holder and want this repository changed or removed, please o
 
 ## Build
 
-Requires JDK 17 and the Android SDK (platform 34). Point `local.properties` at the SDK (`sdk.dir=...`), then:
+Requires JDK 17 and the Android SDK (platform 34, NDK 28.2.13676358, CMake 3.22.1). llama.cpp is a git
+submodule, so clone with `--recurse-submodules` (or run `git submodule update --init` afterwards).
+Point `local.properties` at the SDK (`sdk.dir=...`), then:
 
 ```
 ./gradlew :app:assembleDebug

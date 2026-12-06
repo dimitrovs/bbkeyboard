@@ -6,6 +6,7 @@ import android.os.Build;
 import android.os.FileObserver;
 import android.text.TextUtils;
 import android.util.Log;
+import com.blackberry.inputmethod.llama.LlamaEngine;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -44,6 +45,10 @@ public class NuanceSDK {
     private boolean mIsLanguageInit;
     private boolean mIsManaged;
     private long mNativeHandle;
+    // Not in the original app: the second prediction engine. While it is active, the calls that
+    // feed letters and context to XT9 and read its candidate list go to it instead (outside
+    // sMutex: the model takes a while and must not block the calls made while typing).
+    private final LlamaEngine mLlama = LlamaEngine.getInstance();
     private FileObserver mNuanceFileObserver;
     public static final String DYNAMIC_MODEL_FILE_NAME = "alphadlm.bin";
     public static final String DYNAMIC_MODEL_FILE_NAME_ZH = "zhdlm.bin";
@@ -285,6 +290,9 @@ public class NuanceSDK {
     }
 
     public int buildSelectionList() {
+        if (this.mLlama.isActive()) {
+            return this.mLlama.buildSelectionList();
+        }
         int iBuildSelectionList;
         synchronized (sMutex) {
             iBuildSelectionList = buildSelectionList(this.mNativeHandle);
@@ -333,6 +341,9 @@ public class NuanceSDK {
     }
 
     public int getSelectionListSize() {
+        if (this.mLlama.isActive()) {
+            return this.mLlama.getSelectionListSize();
+        }
         int selectionListSize;
         synchronized (sMutex) {
             selectionListSize = getSelectionListSize(this.mNativeHandle);
@@ -341,6 +352,9 @@ public class NuanceSDK {
     }
 
     public WordInfo getSelectionListWord(int i) {
+        if (this.mLlama.isActive()) {
+            return this.mLlama.getSelectionListWord(i);
+        }
         WordInfo selectionListWord;
         synchronized (sMutex) {
             selectionListWord = getSelectionListWord(this.mNativeHandle, i);
@@ -349,6 +363,9 @@ public class NuanceSDK {
     }
 
     public String getInlineWord() {
+        if (this.mLlama.isActive()) {
+            return this.mLlama.getInlineWord();
+        }
         String inlineWord;
         synchronized (sMutex) {
             inlineWord = getInlineWord(this.mNativeHandle);
@@ -365,6 +382,9 @@ public class NuanceSDK {
     }
 
     public boolean processKeyBySymbol(char c) {
+        if (this.mLlama.isActive()) {
+            return this.mLlama.processKeyBySymbol(c);
+        }
         boolean zProcessKeyBySymbol;
         synchronized (sMutex) {
             zProcessKeyBySymbol = processKeyBySymbol(this.mNativeHandle, c);
@@ -373,6 +393,9 @@ public class NuanceSDK {
     }
 
     public boolean addExplicitSymb(char c) {
+        if (this.mLlama.isActive()) {
+            return this.mLlama.addExplicitSymb(c);
+        }
         boolean zAddExplicitSymb;
         synchronized (sMutex) {
             zAddExplicitSymb = addExplicitSymb(this.mNativeHandle, c);
@@ -381,6 +404,9 @@ public class NuanceSDK {
     }
 
     public boolean clearOneSymbol() {
+        if (this.mLlama.isActive()) {
+            return this.mLlama.clearOneSymbol();
+        }
         boolean zClearOneSymbol;
         synchronized (sMutex) {
             zClearOneSymbol = clearOneSymbol(this.mNativeHandle);
@@ -393,7 +419,19 @@ public class NuanceSDK {
         synchronized (sMutex) {
             zClear = clear(this.mNativeHandle);
         }
-        return zClear;
+        // Both engines start the new word empty. This is also where a change of engine takes
+        // effect, so that one word is never split between the two.
+        return this.mLlama.clear() || zClear;
+    }
+
+    /**
+     * Not in the original app. The word being composed, given before a candidate list is built.
+     * XT9 keeps track of it through the key calls alone; the language model engine is told again.
+     */
+    public void syncComposingWord(String str) {
+        if (this.mLlama.isActive()) {
+            this.mLlama.syncComposingWord(str);
+        }
     }
 
     public boolean setSymbols(String str) {
@@ -530,6 +568,9 @@ public class NuanceSDK {
     }
 
     public boolean selectionListSelectWord(int i, boolean z, String str) {
+        if (this.mLlama.isActive()) {
+            return this.mLlama.selectionListSelectWord(i, z, str);
+        }
         boolean zSelectionListSelectWord;
         synchronized (sMutex) {
             zSelectionListSelectWord = selectionListSelectWord(this.mNativeHandle, i, z, str);
@@ -646,6 +687,9 @@ public class NuanceSDK {
     }
 
     public boolean touchStart(long j, float f, float f2, long j2) {
+        if (this.mLlama.isActive()) {
+            return false;
+        }
         boolean z;
         synchronized (sMutex) {
             z = touchStart(this.mNativeHandle, j, f, f2, j2);
@@ -654,6 +698,9 @@ public class NuanceSDK {
     }
 
     public boolean touchMove(long j, float f, float f2, long j2) {
+        if (this.mLlama.isActive()) {
+            return false;
+        }
         boolean z;
         synchronized (sMutex) {
             z = touchMove(this.mNativeHandle, j, f, f2, j2);
@@ -662,6 +709,9 @@ public class NuanceSDK {
     }
 
     public boolean touchEnd(long j, float f, float f2, long j2) {
+        if (this.mLlama.isActive()) {
+            return false;
+        }
         boolean z;
         synchronized (sMutex) {
             z = touchEnd(this.mNativeHandle, j, f, f2, j2);
@@ -695,6 +745,9 @@ public class NuanceSDK {
     }
 
     public boolean setContextBuffer(String str) {
+        if (this.mLlama.isActive()) {
+            return this.mLlama.setContextBuffer(str);
+        }
         boolean contextBuffer;
         synchronized (sMutex) {
             contextBuffer = setContextBuffer(this.mNativeHandle, str);

@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: true   # third_party/llama.cpp, built into libbbllama.so
 
       - uses: actions/setup-java@v4
         with:
@@ -28,10 +30,11 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Install Android platform 34
+      - name: Install Android platform 34, NDK and CMake
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" \
+            "ndk;28.2.13676358" "cmake;3.22.1" > /dev/null
 
       - name: Restore signing key
         env:

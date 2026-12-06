@@ -72,4 +72,30 @@
         android:key="next_word_prediction"
         android:summary="@string/bigram_prediction_summary"
         android:defaultValue="true"/>
+    <PreferenceCategory
+        android:title="@string/llama_category"
+        android:key="llama_category">
+        <ListPreference
+            android:persistent="true"
+            android:title="@string/llama_engine_title"
+            android:key="pref_prediction_engine"
+            android:entries="@array/llama_engine_entries"
+            android:entryValues="@array/llama_engine_values"
+            android:defaultValue="nuance"/>
+        <Preference
+            android:persistent="false"
+            android:title="@string/llama_model_title"
+            android:key="pref_llama_model"/>
+        <EditTextPreference
+            android:persistent="true"
+            android:title="@string/llama_model_url_title"
+            android:key="pref_llama_model_url"
+            android:dialogMessage="@string/llama_model_url_message"
+            android:inputType="textUri"/>
+        <com.blackberry.inputmethod.core.settings.SeekBarDialogPreference
+            android:title="@string/llama_correction_title"
+            android:key="pref_llama_correction_level"
+            latin:maxValue="8"
+            latin:stepValue="4"/>
+    </PreferenceCategory>
 </PreferenceScreen>
