@@ -35,6 +35,7 @@ public final class AlphabetShiftState {
         int i = this.mState;
         if (!z) {
             this.mState = 0;
+            return;
         }
         if (i == 0) {
             this.mState = 1;
