@@ -369,12 +369,20 @@ public class KeyboardView extends View {
         if (key.m6251o()) {
             onDrawKeyBackground(key, canvas, key.m6207a(this.f4999k, this.f5000l, this.f5005q, this.f5004p, this.f5001m, this.f5002n));
         }
+        onDrawKeyUnderlay(key, canvas, iM6218ad, iMo6217ac);
         if (m6274c(key)) {
             m6269a(canvas, key);
         } else {
             mo6278a(key, canvas, paint, keyDrawParamsMayCloneAndUpdateParams, false);
         }
         canvas.translate(-iM6218ad, -iMo6217ac);
+    }
+
+    /**
+     * Not in the original app: hook for drawing between a key's background and its label. The canvas
+     * origin is the key's top-left corner, which is at (keyLeft, keyTop) in view coordinates.
+     */
+    protected void onDrawKeyUnderlay(Key key, Canvas canvas, int keyLeft, int keyTop) {
     }
 
     /* JADX INFO: renamed from: c */
@@ -666,6 +674,11 @@ public class KeyboardView extends View {
 
     /* JADX INFO: renamed from: a */
     protected void m6277a(Key key, Canvas canvas, Paint paint, KeyDrawParams keyDrawParams) {
+        if (key.m6182D() == EnumC0963c.HIDDEN) {
+            // Not in the original app: a long-press action with no on-key hint (the incognito toggle
+            // on the voice key) has neither label nor icon; nothing is drawn for a hidden hint anyway.
+            return;
+        }
         m6280a(key, key.m6241f(), key.m6208a(this.mKeyboard.mIconsSet), key.m6182D(), canvas, paint, keyDrawParams);
     }
 

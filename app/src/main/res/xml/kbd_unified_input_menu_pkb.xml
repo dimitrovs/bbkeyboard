@@ -9,7 +9,8 @@
                 <Key
                     latin:keyIconActive="!icon/voice_active_key"
                     latin:keyIconDisabled="!icon/voice_input_key_disabled"
-                    latin:keySpec="!icon/voice_input_key|!code/key_voice_dictation"/>
+                    latin:keySpec="!icon/voice_input_key|!code/key_voice_dictation"
+                    latin:secondaryKeySpec="!icon/undefined|!code/key_toggle_incognito"/>
                 <Key
                     latin:keyIconActive="!icon/emoji_active_key"
                     latin:keyIconDisabled="!icon/emoji_key_disabled"
@@ -41,7 +42,8 @@
                 <Key
                     latin:keyIconActive="!icon/voice_active_key"
                     latin:keyIconDisabled="!icon/voice_input_key_disabled"
-                    latin:keySpec="!icon/voice_input_key|!code/key_voice_dictation"/>
+                    latin:keySpec="!icon/voice_input_key|!code/key_voice_dictation"
+                    latin:secondaryKeySpec="!icon/undefined|!code/key_toggle_incognito"/>
                 <Key
                     latin:keyIconActive="!icon/emoji_active_key"
                     latin:keyIconDisabled="!icon/emoji_key_disabled"

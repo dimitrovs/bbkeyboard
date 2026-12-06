@@ -13,6 +13,7 @@ import android.view.inputmethod.EditorInfo;
 import com.blackberry.basl.BlackBerryTokenizer;
 import com.blackberry.inputmethod.compat.CursorAnchorInfoCompatWrapper;
 import com.blackberry.inputmethod.compat.SuggestionSpanUtils;
+import com.blackberry.inputmethod.core.IncognitoMode;
 import com.blackberry.inputmethod.core.BlackBerryIME;
 import com.blackberry.inputmethod.core.C0713o;
 import com.blackberry.inputmethod.core.C0722q;
@@ -180,6 +181,10 @@ public final class InputLogic implements NuanceSDK.InterfaceC1132a {
 
     /* JADX INFO: renamed from: j */
     int f3474j = -2;
+
+    // Not in the original app: whether incognito mode was on when learning was last set up
+    // (see IncognitoMode).
+    private boolean mNoPersonalizedLearning = false;
 
     /* JADX INFO: renamed from: K */
     private int mAutoCommitSequenceNumber = 0;
@@ -1915,7 +1920,8 @@ public final class InputLogic implements NuanceSDK.InterfaceC1132a {
         SettingsValues current = Settings.getInstance().getCurrent();
         boolean z = current.f4048K;
         EditorInfo currentInputEditorInfo = getCurrentInputEditorInfo();
-        if (this.f3473i == z && (currentInputEditorInfo == null || currentInputEditorInfo.inputType == this.f3474j)) {
+        boolean noPersonalizedLearning = IncognitoMode.isOn(currentInputEditorInfo);
+        if (this.f3473i == z && noPersonalizedLearning == this.mNoPersonalizedLearning && (currentInputEditorInfo == null || currentInputEditorInfo.inputType == this.f3474j)) {
             return;
         }
         if (!z) {
@@ -1923,16 +1929,17 @@ public final class InputLogic implements NuanceSDK.InterfaceC1132a {
             this.f3475l.m4079aG().m6064a(false);
         } else {
             this.f3489z.m4536a(SubtypeSwitcher.getInstance().getCurrentSubtypeLocale(), current.mSpacingAndPunctuations);
-            boolean zCanBeFollowedByDoubleSpacePeriod = currentInputEditorInfo != null ? canBeFollowedByDoubleSpacePeriod(currentInputEditorInfo.inputType) : false;
-            this.f3489z.m4537a(zCanBeFollowedByDoubleSpacePeriod);
-            this.f3475l.m4079aG().m6064a(zCanBeFollowedByDoubleSpacePeriod);
+            boolean learningAllowed = currentInputEditorInfo != null && !noPersonalizedLearning && isLearningAllowedForInputType(currentInputEditorInfo.inputType);
+            this.f3489z.m4537a(learningAllowed);
+            this.f3475l.m4079aG().m6064a(learningAllowed);
         }
         this.f3473i = z;
+        this.mNoPersonalizedLearning = noPersonalizedLearning;
         this.f3474j = currentInputEditorInfo != null ? currentInputEditorInfo.inputType : this.f3474j;
     }
 
     /* JADX INFO: renamed from: f */
-    public static boolean canBeFollowedByDoubleSpacePeriod(int i) {
+    public static boolean isLearningAllowedForInputType(int i) {
         int i2 = i & 4080;
         return (C0902v.m5772e(i) || C0902v.m5773f(i) || ((524288 & i) != 0 && i2 == 160) || !C0902v.m5775h(i) || C0902v.m5768b(i2) || C0902v.m5771d(i2) || C0902v.m5770c(i2)) ? false : true;
     }
@@ -2088,7 +2095,7 @@ public final class InputLogic implements NuanceSDK.InterfaceC1132a {
         }
         this.f3468d = this.f3470f.m4331a(aVar, charSequenceM3932a, str2, prevWordsInfoFromNthPreviousWord);
         SuggestedWords.SuggestedWordInfo suggestedWordInfoM4278a = SuggestedWords.m4278a(suggestedWords, str);
-        if (suggestedWordInfoM4278a != null && !TextUtils.isEmpty(str) && str.equalsIgnoreCase(suggestedWordInfoM4278a.mWord) && !str.equals(suggestedWordInfoM4278a.mWord)) {
+        if (!this.mNoPersonalizedLearning && suggestedWordInfoM4278a != null && !TextUtils.isEmpty(str) && str.equalsIgnoreCase(suggestedWordInfoM4278a.mWord) && !str.equals(suggestedWordInfoM4278a.mWord)) {
             C0732s.m4875a().addWord(str);
         } else {
             this.f3475l.m4079aG().m6062a(suggestedWordInfoM4278a);

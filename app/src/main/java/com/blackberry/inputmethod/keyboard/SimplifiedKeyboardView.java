@@ -143,10 +143,17 @@ public class SimplifiedKeyboardView extends KeyboardView {
     private Key m6369a(MotionEvent motionEvent) {
         int actionIndex = motionEvent.getActionIndex();
         Key keyDetectHitKey = this.f5090b.detectHitKey((int) motionEvent.getX(actionIndex), (int) motionEvent.getY(actionIndex));
-        if (keyDetectHitKey == null || keyDetectHitKey.m6222ah()) {
+        if (keyDetectHitKey == null || keyDetectHitKey.m6222ah() || isIncognitoToggleKey(keyDetectHitKey)) {
             return keyDetectHitKey;
         }
         return null;
+    }
+
+    // Not in the original app: the key whose long press toggles incognito mode keeps receiving
+    // touches while it is disabled, so the long press works even when its own action is unavailable.
+    // Listeners must ignore a plain tap on a disabled key.
+    private static boolean isIncognitoToggleKey(Key key) {
+        return key.m6181C() && key.m6235d() == com.blackberry.inputmethod.core.IncognitoMode.CODE_TOGGLE;
     }
 
     /* JADX INFO: renamed from: a */
@@ -186,6 +193,10 @@ public class SimplifiedKeyboardView extends KeyboardView {
     /* JADX INFO: renamed from: d */
     private void m6373d(Key key) {
         this.f5094g = key;
+        if (key != null && !key.m6222ah()) {
+            // Disabled key tracked only for its long press: no pressed look, sound or vibration.
+            return;
+        }
         if (key != null) {
             key.m6220af();
             invalidateKey(key);

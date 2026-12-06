@@ -258,7 +258,7 @@ public final class KeyboardId {
 
     /* JADX INFO: renamed from: a */
     private static int computeHashCode(KeyboardId keyboardId) {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(keyboardId.mElementId), Integer.valueOf(keyboardId.mMode), Integer.valueOf(keyboardId.mWidth), Integer.valueOf(keyboardId.mHeight), Boolean.valueOf(keyboardId.m6714f()), Boolean.valueOf(keyboardId.f5547h), Boolean.valueOf(keyboardId.f5548i), Boolean.valueOf(keyboardId.f5549j), Boolean.valueOf(keyboardId.f5550k), Boolean.valueOf(keyboardId.f5551l), Boolean.valueOf(keyboardId.m6718j()), Integer.valueOf(keyboardId.imeAction()), keyboardId.f5552m, Boolean.valueOf(keyboardId.m6712d()), Boolean.valueOf(keyboardId.m6713e()), keyboardId.mSubtype});
+        return Arrays.hashCode(new Object[]{Integer.valueOf(keyboardId.mElementId), Integer.valueOf(keyboardId.mMode), Integer.valueOf(keyboardId.mWidth), Integer.valueOf(keyboardId.mHeight), Boolean.valueOf(keyboardId.m6714f()), Boolean.valueOf(keyboardId.f5547h), Boolean.valueOf(keyboardId.f5548i), Boolean.valueOf(keyboardId.f5549j), Boolean.valueOf(keyboardId.f5550k), Boolean.valueOf(keyboardId.f5551l), Boolean.valueOf(keyboardId.m6718j()), Integer.valueOf(keyboardId.imeAction()), keyboardId.f5552m, Boolean.valueOf(keyboardId.m6712d()), Boolean.valueOf(keyboardId.m6713e()), Boolean.valueOf(keyboardId.isNoPersonalizedLearning()), keyboardId.mSubtype});
     }
 
     /* JADX INFO: renamed from: b */
@@ -266,7 +266,7 @@ public final class KeyboardId {
         if (keyboardId == this) {
             return true;
         }
-        return keyboardId.mElementId == this.mElementId && keyboardId.mMode == this.mMode && keyboardId.mWidth == this.mWidth && keyboardId.mHeight == this.mHeight && keyboardId.m6714f() == m6714f() && keyboardId.f5547h == this.f5547h && keyboardId.f5548i == this.f5548i && keyboardId.f5549j == this.f5549j && keyboardId.f5550k == this.f5550k && keyboardId.f5551l == this.f5551l && keyboardId.m6718j() == m6718j() && keyboardId.imeAction() == imeAction() && TextUtils.equals(keyboardId.f5552m, this.f5552m) && keyboardId.m6712d() == m6712d() && keyboardId.m6713e() == m6713e() && keyboardId.mSubtype.equals(this.mSubtype);
+        return keyboardId.mElementId == this.mElementId && keyboardId.mMode == this.mMode && keyboardId.mWidth == this.mWidth && keyboardId.mHeight == this.mHeight && keyboardId.m6714f() == m6714f() && keyboardId.f5547h == this.f5547h && keyboardId.f5548i == this.f5548i && keyboardId.f5549j == this.f5549j && keyboardId.f5550k == this.f5550k && keyboardId.f5551l == this.f5551l && keyboardId.m6718j() == m6718j() && keyboardId.imeAction() == imeAction() && TextUtils.equals(keyboardId.f5552m, this.f5552m) && keyboardId.m6712d() == m6712d() && keyboardId.m6713e() == m6713e() && keyboardId.isNoPersonalizedLearning() == isNoPersonalizedLearning() && keyboardId.mSubtype.equals(this.mSubtype);
     }
 
     /* JADX INFO: renamed from: a */
@@ -282,6 +282,15 @@ public final class KeyboardId {
     /* JADX INFO: renamed from: c */
     public boolean m6711c() {
         return m6708f(this.mElementId);
+    }
+
+    /**
+     * Not in the original app: true when the text field asked keyboards not to learn from it
+     * (EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING, set for example by browsers' private tabs).
+     * Part of equals/hashCode so that a cached keyboard is not reused across the two kinds of field.
+     */
+    public boolean isNoPersonalizedLearning() {
+        return com.blackberry.inputmethod.core.IncognitoMode.isRequestedBy(this.mEditorInfo);
     }
 
     /* JADX INFO: renamed from: d */

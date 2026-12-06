@@ -983,6 +983,7 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
         this.f3252m.m4462a(this.f3222ae);
         m3955aP();
         Settings.init(getApplicationContext());
+        IncognitoMode.init(getApplicationContext());
         this.f3247h.m5047a((Settings.a) this);
         DebugFlags.init(PreferenceManager.getDefaultSharedPreferences(this));
         RichInputMethodManager.init(this);
@@ -3381,6 +3382,21 @@ public class BlackBerryIME extends InputMethodService implements ControlModeNoti
     /* JADX INFO: renamed from: P */
     public void m4037P() {
         startActivity(m3985bh());
+    }
+
+    /**
+     * Not in the original app: flips the manual incognito switch (long press on the voice key). The
+     * mark behind the keys is the only feedback; a toast is not used because Android suppresses
+     * toasts from apps without the notification permission.
+     */
+    public void toggleIncognitoMode() {
+        IncognitoMode.toggleManual(this);
+        this.f3252m.m4503i();
+        MainKeyboardView mainKeyboardView = this.f3198I.getMainKeyboardView();
+        if (mainKeyboardView != null) {
+            mainKeyboardView.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
+            mainKeyboardView.m6285e();
+        }
     }
 
     /* JADX INFO: renamed from: Q */

@@ -267,6 +267,14 @@ public class C1011i implements SimplifiedKeyboardView.InterfaceC0949a {
         if (z && key.m6181C()) {
             iM6232c = key.m6235d();
         }
+        if (iM6232c == com.blackberry.inputmethod.core.IncognitoMode.CODE_TOGGLE) {
+            // Not in the original app: long press on the voice key.
+            this.f5806f.toggleIncognitoMode();
+            return;
+        }
+        if (!key.m6222ah()) {
+            return;
+        }
         m7037a(iM6232c);
         if (iM6232c == -3) {
             m7060q();
