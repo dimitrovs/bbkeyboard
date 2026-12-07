@@ -21,7 +21,11 @@ struct Stats {
 };
 
 // Loads a GGUF model. Replaces a model loaded earlier. Returns false and fills `error` on failure.
-bool load(const std::string &path, int threads, std::string &error);
+// With `accelerate` the model is run on a graphics or neural processor, which this build of the
+// library must have a llama.cpp back end for and the device must offer: loading fails otherwise.
+bool load(const std::string &path, int threads, bool accelerate, std::string &error);
+// What runs the loaded model besides the CPU: the processor's name, or empty for the CPU alone.
+std::string device();
 void unload();
 bool is_loaded();
 

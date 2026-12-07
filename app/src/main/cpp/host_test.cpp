@@ -1,5 +1,5 @@
 // Command-line harness for the prediction engine; not part of the app.
-//   bbllama_host_test model.gguf [threads [budget_ms]]   then lines of:  language|context|prefix|edits
+//   bbllama_host_test model.gguf [threads [budget_ms [gpu]]]   then lines of:  language|context|prefix|edits
 #include <cstdio>
 #include <cstdlib>
 #include <iostream>
@@ -9,14 +9,15 @@
 
 int main(int argc, char **argv) {
     if (argc < 2) {
-        fprintf(stderr, "usage: %s model.gguf [threads [budget_ms]]\n", argv[0]);
+        fprintf(stderr, "usage: %s model.gguf [threads [budget_ms [gpu]]]\n", argv[0]);
         return 2;
     }
     std::string error;
-    if (!bbllama::load(argv[1], argc > 2 ? atoi(argv[2]) : 4, error)) {
+    if (!bbllama::load(argv[1], argc > 2 ? atoi(argv[2]) : 4, argc > 4, error)) {
         fprintf(stderr, "load failed: %s\n", error.c_str());
         return 1;
     }
+    fprintf(stderr, "running on: %s\n", bbllama::device().empty() ? "CPU" : bbllama::device().c_str());
     std::string line;
     while (std::getline(std::cin, line)) {
         const size_t a = line.find('|');

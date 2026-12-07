@@ -1,5 +1,6 @@
 package com.blackberry.inputmethod.core;
 
+import android.preference.PreferenceManager;
 import android.util.Log;
 import android.view.inputmethod.EditorInfo;
 import com.blackberry.inputmethod.compat.EditorInfoCompatUtils;
@@ -57,6 +58,22 @@ public final class InputAttributes {
     /* JADX INFO: renamed from: o */
     private final String mPackageNameForPrivateImeOptions;
 
+    /**
+     * Not in the original app. Setting "Follow app hints for predictions". Off (the default):
+     * predictions are offered in every text field except password fields, also where the app
+     * asks for none (TYPE_TEXT_FLAG_NO_SUGGESTIONS, address, e-mail and filter fields). On: such
+     * fields get no predictions, as in the original app.
+     */
+    public static final String PREF_RESPECT_APP_HINTS = "pref_respect_app_prediction_hints";
+
+    private static boolean respectsAppHints() {
+        try {
+            return PreferenceManager.getDefaultSharedPreferences(ImeApplication.m4208a()).getBoolean(PREF_RESPECT_APP_HINTS, false);
+        } catch (RuntimeException e) {
+            return true;  // settings not readable (device still locked): behave as the original
+        }
+    }
+
     public InputAttributes(EditorInfo editorInfo, boolean z, String str, Locale locale) {
         this.mEditorInfo = editorInfo;
         this.mPackageNameForPrivateImeOptions = str;
@@ -91,14 +108,19 @@ public final class InputAttributes {
         boolean z5 = (32768 & i) != 0;
         boolean z6 = (65536 & i) != 0;
         boolean zHasFlagForceAscii = EditorInfoCompatUtils.hasFlagForceAscii(editorInfo.imeOptions);
-        this.f3635d = !(this.f3634c || C0902v.m5767a(i3) || 16 == i3 || 176 == i3 || z3 || zHasFlagForceAscii);
+        boolean respectHints = respectsAppHints();
+        // shouldShowSuggestions. Password fields never get predictions, whatever the setting.
+        this.f3635d = respectHints ? !(this.f3634c || C0902v.m5767a(i3) || 16 == i3 || 176 == i3 || z3 || zHasFlagForceAscii) : !this.f3634c;
         boolean z7 = this.f3634c;
         this.f3636e = !z7;
         this.f3637f = (z7 || zHasFlagForceAscii || !C0860aa.m5511b(locale)) ? false : true;
         this.f3638g = (this.f3634c || zHasFlagForceAscii || !C0860aa.m5522h(locale)) ? false : true;
         this.f3640i = C0902v.m5776i(i);
         this.f3641j = !(this.f3634c || C0902v.m5767a(i3) || 16 == i3 || m4688d());
-        this.f3633b = (i3 == 160 && !z5) || z3 || !(z5 || z4);
+        // noAutoCorrect. A field that only asks for no suggestions is corrected like any other
+        // when the hints are not followed; the other rules (the field must ask for
+        // auto-correction or be multi-line) stay, so that addresses and names are not changed.
+        this.f3633b = (i3 == 160 && !z5) || (respectHints && z3) || !(z5 || z4);
         this.f3639h = z6 && z;
         if (32 != i3 && 128 != i3 && 192 != i3 && 16 != i3 && 144 != i3 && 208 != i3 && 224 != i3) {
             z2 = true;

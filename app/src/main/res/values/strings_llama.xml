@@ -14,7 +14,9 @@
     <string name="llama_model_verifying">Checking the downloaded file…</string>
     <string name="llama_model_failed">Download failed: %1$s. Tap to try again.</string>
     <string name="llama_model_installed">%1$s (%2$s). %3$s</string>
-    <string name="llama_status_ready">In use.</string>
+    <string name="llama_status_ready">In use, on the CPU.</string>
+    <string name="llama_status_ready_gpu">In use, on %1$s.</string>
+    <string name="llama_status_speed">A list of predictions takes about %1$d ms.</string>
     <string name="llama_status_loading">Loading…</string>
     <string name="llama_status_off">Not in use.</string>
     <string name="llama_status_failed">Could not be loaded: %1$s.</string>
@@ -36,6 +38,14 @@
     <string name="llama_correction_cautious">%1$d – Cautious: only clear typing errors are corrected</string>
     <string name="llama_correction_balanced">%1$d – Balanced: unusual words and names are kept, some misspellings too</string>
     <string name="llama_correction_eager">%1$d – Eager: more misspellings are corrected, unusual words and names may be changed</string>
+    <string name="llama_processor_title">Run the model on</string>
+    <string name="llama_processor_cpu">CPU</string>
+    <string name="llama_processor_gpu">Graphics processor (Vulkan, experimental)</string>
+    <string name="llama_processor_npu">Snapdragon neural processor (Hexagon, experimental)</string>
+    <string name="llama_processor_summary">The other processors are not faster on every phone: compare the time shown under Language model.</string>
+    <string name="llama_processor_no_choice">This phone or its Android version offers the engine no other processor.</string>
+    <string name="llama_processor_none">The engine cannot use this processor on this phone. The CPU is used.</string>
+    <string name="llama_processor_failed">This processor failed, or the keyboard stopped while trying it. The CPU is used. Choose the processor again to retry.</string>
     <string name="llama_swipe_unavailable">Not available with the llama.cpp prediction engine.</string>
     <string-array name="llama_engine_entries">
         <item>@string/llama_engine_nuance</item>

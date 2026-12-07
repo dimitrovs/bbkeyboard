@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Not in the original app: predictions also where the app asks for none. -->
+<resources>
+    <string name="respect_app_hints">Follow app hints for predictions</string>
+    <string name="respect_app_hints_summary">Some apps ask the keyboard for no suggestions. Off: predictions are shown in every text field anyway, except password fields. On: those fields get none.</string>
+</resources>

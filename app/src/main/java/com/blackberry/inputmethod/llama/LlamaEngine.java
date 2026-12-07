@@ -53,6 +53,26 @@ public final class LlamaEngine {
     public static final int DEFAULT_CORRECTION_LEVEL = 4;
     public static final int MAX_CORRECTION_LEVEL = 8;
     public static final int CORRECTION_LEVEL_STEP = 4;
+    /**
+     * Setting "Run the model on": "cpu" (the default), "gpu" (the graphics processor, through
+     * llama.cpp's Vulkan back end) or "npu" (the neural processor of a Snapdragon chip, through
+     * its Hexagon back end). The CPU is the default because the other two are untested on most
+     * phones and, for a model this small, not necessarily faster.
+     */
+    public static final String PREF_PROCESSOR = "pref_llama_processor";
+    public static final String PROCESSOR_CPU = "cpu";
+    public static final String PROCESSOR_GPU = "gpu";
+    public static final String PROCESSOR_NPU = "npu";
+    /**
+     * Guards against a driver that takes the keyboard down with it: "busy" while the model is
+     * loaded onto the graphics or neural processor and tried there, "failed" once that did not
+     * end well. With "failed" the CPU is used until the user chooses a processor again.
+     */
+    static final String PREF_PROCESSOR_STATE = "pref_llama_processor_state";
+    private static final String STATE_BUSY = "busy";
+    private static final String STATE_FAILED = "failed";
+    /** Lists to time before {@link #getAverageListMs} says anything. */
+    private static final int MIN_TIMED_LISTS = 10;
 
     public enum Status { OFF, NO_MODEL, LOADING, READY, FAILED, UNAVAILABLE }
 
@@ -82,6 +102,10 @@ public final class LlamaEngine {
     private volatile String mLoadError;
     private String mLoadedFile;  // size and date of the model file that is loaded; loader thread only
     private volatile Runnable mStatusListener;
+    private volatile String mDevice = "";
+    private volatile boolean mBusyHere;  // this process wrote STATE_BUSY and is still at it
+    private volatile float mAverageListMs;
+    private volatile int mTimedLists;
 
     private LlamaEngine() {
     }
@@ -121,6 +145,34 @@ public final class LlamaEngine {
         return this.mLoadError;
     }
 
+    /** The graphics or neural processor the model runs on, as its driver names it; empty for the CPU. */
+    public String getDevice() {
+        return this.mDevice;
+    }
+
+    /** Whether the chosen processor was given up after it failed or the keyboard stopped while using it. */
+    public boolean hasProcessorFailed() {
+        SharedPreferences prefs = this.mPrefs;
+        return prefs != null && STATE_FAILED.equals(prefs.getString(PREF_PROCESSOR_STATE, ""));
+    }
+
+    /** The processor chosen in the settings, if this device and this build of the app can try it; the CPU otherwise. */
+    public static int chosenProcessor(Context context, SharedPreferences prefs) {
+        String value = prefs.getString(PREF_PROCESSOR, PROCESSOR_CPU);
+        int processor = PROCESSOR_GPU.equals(value) ? LlamaNative.GPU : PROCESSOR_NPU.equals(value) ? LlamaNative.NPU : LlamaNative.CPU;
+        return LlamaNative.isSupported(context, processor) ? processor : LlamaNative.CPU;
+    }
+
+    /** For the settings screen: whether this kind of processor can be offered. */
+    public static boolean isProcessorSupported(Context context, String value) {
+        return LlamaNative.isSupported(context, PROCESSOR_GPU.equals(value) ? LlamaNative.GPU : PROCESSOR_NPU.equals(value) ? LlamaNative.NPU : LlamaNative.CPU);
+    }
+
+    /** How long a list of predictions takes on average since the model was loaded, or -1 if not known yet. */
+    public int getAverageListMs() {
+        return this.mTimedLists >= MIN_TIMED_LISTS ? Math.round(this.mAverageListMs) : -1;
+    }
+
     /** One listener, run on an arbitrary thread when the status changes; for the settings screen. */
     public void setStatusListener(Runnable listener) {
         this.mStatusListener = listener;
@@ -148,7 +200,12 @@ public final class LlamaEngine {
             SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
             this.mAppContext = context;
             this.mPrefsListener = (sharedPreferences, key) -> {
-                if (LlamaModel.PREF_ENGINE.equals(key)) {
+                if (PREF_PROCESSOR.equals(key)) {
+                    // Chosen (again): whatever went wrong before, try afresh.
+                    sharedPreferences.edit().remove(PREF_PROCESSOR_STATE).apply();
+                    this.mBusyHere = false;
+                }
+                if (LlamaModel.PREF_ENGINE.equals(key) || PREF_PROCESSOR.equals(key)) {
                     onModelChanged();
                 }
             };
@@ -170,7 +227,8 @@ public final class LlamaEngine {
         this.mLoader.execute(() -> {
             boolean selected = LlamaModel.isLlamaSelected(this.mPrefs);
             File model = LlamaModel.file(this.mAppContext);
-            String wanted = selected && model.isFile() ? model.length() + ":" + model.lastModified() : null;
+            int processor = chosenProcessor(this.mAppContext, this.mPrefs);
+            String wanted = selected && model.isFile() ? model.length() + ":" + model.lastModified() + ":" + processor : null;
             if (wanted != null && this.mLoaded && wanted.equals(this.mLoadedFile)) {
                 // Already loaded.
                 this.mSelected = selected;
@@ -185,21 +243,84 @@ public final class LlamaEngine {
             if (wanted != null) {
                 long started = System.currentTimeMillis();
                 int threads = Math.max(1, Math.min(4, Runtime.getRuntime().availableProcessors()));
-                byte[] problem = LlamaNative.load(model.getPath().getBytes(StandardCharsets.UTF_8), threads);
+                boolean attempt = processor != LlamaNative.CPU && beginAttempt();
+                byte[] problem = LlamaNative.load(model.getPath().getBytes(StandardCharsets.UTF_8), threads, attempt ? processor : LlamaNative.CPU);
+                if (problem == null && LlamaNative.processor() != LlamaNative.CPU && !tryOut()) {
+                    Log.w(TAG, "The chosen processor failed; the CPU is used");
+                    this.mPrefs.edit().putString(PREF_PROCESSOR_STATE, STATE_FAILED).commit();
+                    this.mBusyHere = false;
+                    attempt = false;
+                    problem = LlamaNative.load(model.getPath().getBytes(StandardCharsets.UTF_8), threads, LlamaNative.CPU);
+                }
+                if (attempt) {
+                    endAttempt();
+                }
+                this.mAverageListMs = 0;
+                this.mTimedLists = 0;
                 if (problem == null) {
+                    this.mDevice = LlamaNative.device();
                     this.mLoaded = true;
                     this.mLoadedFile = wanted;
-                    Log.i(TAG, "Model loaded in " + (System.currentTimeMillis() - started) + " ms");
+                    Log.i(TAG, "Model loaded in " + (System.currentTimeMillis() - started) + " ms, runs on " + (this.mDevice.isEmpty() ? "the CPU" : this.mDevice));
                 } else {
                     error = new String(problem, StandardCharsets.UTF_8);
                     Log.w(TAG, "Model not loaded: " + error);
                 }
+            }
+            if (!this.mLoaded) {
+                this.mDevice = "";
             }
             this.mSelected = selected;
             this.mLoadError = error;
             this.mLoading = false;
             notifyStatus();
         });
+    }
+
+    /**
+     * Marks that a graphics or neural processor is about to be used. False if it must not be: the
+     * mark of an earlier attempt is still there, so that attempt ended with the keyboard's process.
+     */
+    private boolean beginAttempt() {
+        String state = this.mPrefs.getString(PREF_PROCESSOR_STATE, "");
+        if (STATE_FAILED.equals(state)) {
+            return false;
+        }
+        if (STATE_BUSY.equals(state) && !this.mBusyHere) {
+            Log.w(TAG, "The keyboard stopped while trying the chosen processor; the CPU is used from now on");
+            this.mPrefs.edit().putString(PREF_PROCESSOR_STATE, STATE_FAILED).commit();
+            return false;
+        }
+        // Written to storage before going on: it has to be there if the process dies.
+        this.mPrefs.edit().putString(PREF_PROCESSOR_STATE, STATE_BUSY).commit();
+        this.mBusyHere = true;
+        return true;
+    }
+
+    private void endAttempt() {
+        this.mPrefs.edit().remove(PREF_PROCESSOR_STATE).commit();
+        this.mBusyHere = false;
+    }
+
+    /** Runs the freshly loaded model once each way the keyboard does. False if it does not answer. */
+    private static boolean tryOut() {
+        byte[] language = "English".getBytes(StandardCharsets.UTF_8);
+        byte[] context = "Hello, how are you ".getBytes(StandardCharsets.UTF_8);
+        for (String prefix : new String[] {"", "to", "todya"}) {
+            if (LlamaNative.complete(context, language, prefix.getBytes(StandardCharsets.UTF_8), 1, LIST_LIMIT, SEARCH_BUDGET_MS * 4) == null) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** The graphics or neural processor stopped answering in the middle of typing: back to the CPU. */
+    private void onProcessorFailed() {
+        Log.w(TAG, "The chosen processor failed; loading the model on the CPU");
+        this.mPrefs.edit().putString(PREF_PROCESSOR_STATE, STATE_FAILED).apply();
+        this.mLoaded = false;
+        this.mLoadedFile = null;
+        onModelChanged();
     }
 
     private void notifyStatus() {
@@ -315,6 +436,9 @@ public final class LlamaEngine {
             }
             byte[] answer = LlamaNative.complete(context.getBytes(StandardCharsets.UTF_8), language.getBytes(StandardCharsets.UTF_8),
                     typed.getBytes(StandardCharsets.UTF_8), 1, LIST_LIMIT, SEARCH_BUDGET_MS);
+            if (answer == null && this.mLoaded && !this.mDevice.isEmpty()) {
+                onProcessorFailed();
+            }
             String[] lines = answer == null ? new String[0] : new String(answer, StandardCharsets.UTF_8).split("\n");
             int typedLetters = countLetters(typed);
             SharedPreferences prefs = this.mPrefs;
@@ -323,7 +447,7 @@ public final class LlamaEngine {
             float typedScore = Float.NaN;
             for (String line : lines) {
                 String[] fields = line.split("\t");
-                if (fields.length >= 3 && "0".equals(fields[2]) && countLetters(fields[0]) == typedLetters && Float.isNaN(typedScore)) {
+                if (fields.length >= 3 && "0".equals(fields[2]) && fields[0].indexOf(' ') < 0 && countLetters(fields[0]) == typedLetters && Float.isNaN(typedScore)) {
                     typedScore = parseScore(fields[1]);
                 }
             }
@@ -340,12 +464,18 @@ public final class LlamaEngine {
                 // A correction is judged when it is the best word other than the typed one (the
                 // typed word may be the more likely of the two, see correctionMargin); another
                 // way of writing the same letters only when it is the most likely word of all.
-                boolean best = corrected ? firstOther : firstLine;
-                firstLine = false;
+                // Two words ("of the") are a prediction only: never what the typed word is replaced by.
+                boolean phrase = word.indexOf(' ') >= 0;
+                boolean best = !phrase && (corrected ? firstOther : firstLine);
+                if (!phrase) {
+                    firstLine = false;
+                }
                 if (word.equals(typed) || contains(list, word)) {
                     continue;
                 }
-                firstOther = false;
+                if (!phrase) {
+                    firstOther = false;
+                }
                 // The best candidate replaces the typed word when the word is finished, but only
                 // where that is a repair and not a guess: the same letters written properly
                 // ("dont", "paris", "cafe") or one typing error in a word of similar length.
@@ -354,12 +484,19 @@ public final class LlamaEngine {
                                 && (Float.isNaN(typedScore) || score - typedScore > margin)
                         : countLetters(word) == typedLetters);
                 if (repair) {
-                    defaultIndex = list.size();
+                    // As with XT9 the word to correct to comes right after the typed word,
+                    // whatever was listed before it (a two-word prediction, for one).
+                    defaultIndex = 1;
+                    list.add(1, newWord(word, typed, 1, corrected));
+                } else {
+                    list.add(newWord(word, typed, list.size(), corrected));
                 }
-                list.add(newWord(word, typed, list.size(), corrected));
             }
             if (defaultIndex > 0) {
                 list.get(defaultIndex).shouldAutoAccept = true;
+            }
+            for (int i = 0; i < list.size(); i++) {
+                list.get(i).selectionListIndex = i;
             }
             if (showsWordsOnKeys()) {
                 spreadOverKeys(list, (typed.isEmpty() ? 0 : 1) + (defaultIndex > 0 ? 1 : 0), typed.codePointCount(0, typed.length()));
@@ -368,10 +505,14 @@ public final class LlamaEngine {
         synchronized (this.mLock) {
             this.mList = list;
         }
+        long elapsed = System.currentTimeMillis() - started;
+        // For the settings screen, where it lets the CPU and the graphics processor be compared.
+        this.mAverageListMs = this.mTimedLists == 0 ? elapsed : this.mAverageListMs * 0.95f + elapsed * 0.05f;
+        this.mTimedLists++;
         // Timing only, never the text. Enable with: adb shell setprop log.tag.LlamaEngine DEBUG
         if (Log.isLoggable(TAG, Log.DEBUG)) {
             Log.d(TAG, "list of " + list.size() + " for " + typed.length() + " letters after " + context.length() + " characters in "
-                    + (System.currentTimeMillis() - started) + " ms, default " + defaultIndex);
+                    + elapsed + " ms, default " + defaultIndex);
         }
         return defaultIndex;
     }

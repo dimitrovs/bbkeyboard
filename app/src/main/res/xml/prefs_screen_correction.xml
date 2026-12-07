@@ -48,6 +48,13 @@
         android:defaultValue="@bool/config_default_show_predictions"/>
     <CheckBoxPreference
         android:persistent="true"
+        android:title="@string/respect_app_hints"
+        android:key="pref_respect_app_prediction_hints"
+        android:summary="@string/respect_app_hints_summary"
+        android:dependency="show_predictions"
+        android:defaultValue="false"/>
+    <CheckBoxPreference
+        android:persistent="true"
         android:title="@string/on_key_predictions"
         android:key="on_key_predictions"
         android:summary="@string/on_key_predictions_summary"
@@ -92,6 +99,11 @@
             android:key="pref_llama_model_url"
             android:dialogMessage="@string/llama_model_url_message"
             android:inputType="textUri"/>
+        <ListPreference
+            android:persistent="true"
+            android:title="@string/llama_processor_title"
+            android:key="pref_llama_processor"
+            android:defaultValue="cpu"/>
         <com.blackberry.inputmethod.core.settings.SeekBarDialogPreference
             android:title="@string/llama_correction_title"
             android:key="pref_llama_correction_level"

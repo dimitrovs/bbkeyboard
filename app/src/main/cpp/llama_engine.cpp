@@ -46,6 +46,22 @@ constexpr int kCheckpoints = 2;      // prompts whose model state is kept (about
 constexpr float kEditPenalty = 6.0f;   // a typing error makes a word e^6 (about 400) times less likely
 constexpr float kMinEndProbability = 0.1f;
 constexpr float kScoreWindow = 6.0f;   // candidates this much below the best one are dropped
+// The keyboard shows words on the key of their next letter, one word per key. Once the likeliest
+// words are found, and only during the first kSpareShare of the time allowed, the search goes on
+// for words that continue with a letter none of the words found so far continues with. Up to
+// kExtraWords of them are offered, down to kWideWindow below the best word if the model is at
+// least kSureExtra sure they are whole words (that far down it also makes up words).
+constexpr double kSpareShare = 1.0 / 3;
+constexpr float kWideWindow = 10.0f;
+constexpr int kExtraWords = 4;
+constexpr double kSureExtra = 0.5;
+// A word is offered together with the word after it ("of the") when the model gives that next
+// word at least this probability. It comes from the run that confirmed the first word.
+constexpr double kPhraseProbability = 0.5;
+constexpr int kMaxPhrases = 2;
+// A word the model was this sure had ended (see g_word_end) is taken for ended the next time too.
+constexpr double kSureEnd = 0.97;
+constexpr size_t kMaxWordEnds = 20000;
 
 enum : uint8_t {
     kWord = 1,        // can start or continue a word
@@ -68,6 +84,8 @@ struct Token {
 struct Memo {
     float log_end = -INFINITY;                         // log probability that the word ends here
     std::vector<std::pair<llama_token, float>> next;   // tokens that can continue it, with log probability
+    llama_token follow = -1;                           // the likeliest first token of the next word
+    float follow_score = -INFINITY;                    // and its log probability
 };
 
 struct Checkpoint {
@@ -87,12 +105,25 @@ struct Path {
     std::string text;
     float score = 0;
     int edits = 0;  // typing errors already certain, whatever letters follow
+    // Set when the word was reported without asking the model (see g_word_end): the path then
+    // waits in case there is time for longer words, which have at most e^rest of its likelihood.
+    bool assumed = false;
+    float rest = 0;
 };
 
 struct Found {
     std::u32string key;
     Candidate candidate;
+    std::vector<llama_token> tokens;
+    float log_end = 0;  // log probability that the word ends here
 };
+
+// Words (as their tokens) that the model, when last asked, was almost sure ended there, with the
+// log of that probability. One run of the model gives the likely next tokens all at once, but not
+// whether each is a whole word or the start of a longer one; finding that out takes a run per
+// token. For whole words the answer hardly depends on the text before, so it is remembered here
+// and the next time such a word comes up it is reported without that run.
+std::map<std::vector<llama_token>, float> g_word_end;
 
 std::mutex g_mutex;
 std::atomic<bool> g_cancel{false};
@@ -442,16 +473,26 @@ int distance(const char32_t *word, int n, const char32_t *typed, int m, int max_
     return best;
 }
 
-void keep_found(std::vector<Found> &found, const Path &path, float score, int edits) {
+void keep_found(std::vector<Found> &found, const Path &path, float score, int edits, float log_end) {
     if (!std::isfinite(score) || path.key_len == 0) return;
     const std::u32string key(path.key, (size_t) path.key_len);
+    const std::vector<llama_token> tokens(path.tokens, path.tokens + path.count);
     for (Found &entry : found) {
         if (entry.key == key) {
-            if (entry.candidate.score < score) entry.candidate = Candidate{path.text, score, edits};
+            if (entry.candidate.score < score) {
+                entry.candidate = Candidate{path.text, score, edits};
+                entry.tokens = tokens;
+                entry.log_end = log_end;
+            }
             return;
         }
     }
-    found.push_back(Found{key, Candidate{path.text, score, edits}});
+    found.push_back(Found{key, Candidate{path.text, score, edits}, tokens, log_end});
+}
+
+// The letter a word goes on with after the typed ones: the key it is shown on. 0 if there is none.
+char32_t next_letter(const std::u32string &key, int typed_len) {
+    return (int) key.size() > typed_len ? key[(size_t) typed_len] : 0;
 }
 
 bool extend(Path &path, llama_token id, float score, int edits) {
@@ -502,7 +543,7 @@ void consider(const Path &path, llama_token id, float score, const char32_t *typ
 
 float priority(const Path &path, int typed_len) {
     // Reach the typed letters first; words are still ranked by their probability alone.
-    return path.score - kEditPenalty * (float) path.edits + 1.5f * (float) std::min(path.key_len, typed_len);
+    return path.score + path.rest - kEditPenalty * (float) path.edits + 1.5f * (float) std::min(path.key_len, typed_len);
 }
 
 void push(std::vector<Path> &queue, const Path &path, int typed_len) {
@@ -515,6 +556,8 @@ void push(std::vector<Path> &queue, const Path &path, int typed_len) {
     while (at != queue.end() && priority(*at, typed_len) >= value) ++at;
     queue.insert(at, path);
 }
+
+std::string g_device;  // the accelerator the loaded model runs on, empty for the CPU alone
 
 void close_model() {
     if (g_batch) llama_batch_ext_free(g_batch);
@@ -531,11 +574,17 @@ void close_model() {
     std::vector<char>().swap(g_text);
     std::vector<char32_t>().swap(g_keys);
     std::vector<llama_token>().swap(g_end_tokens);
+    g_word_end.clear();
 }
 
 }  // namespace
 
-bool load(const std::string &path, int threads, std::string &error) {
+std::string device() {
+    std::lock_guard<std::mutex> lock(g_mutex);
+    return g_model ? g_device : std::string();
+}
+
+bool load(const std::string &path, int threads, bool accelerate, std::string &error) {
     std::lock_guard<std::mutex> lock(g_mutex);
     close_model();
     if (!g_backend_ready) {
@@ -543,10 +592,28 @@ bool load(const std::string &path, int threads, std::string &error) {
         llama_backend_init();
         g_backend_ready = true;
     }
+    // One accelerator at most: the first graphics or neural processor a back end reports.
+    ggml_backend_dev_t devices[2] = {nullptr, nullptr};
+    g_device.clear();
+    for (size_t i = 0; accelerate && !devices[0] && i < ggml_backend_dev_count(); i++) {
+        ggml_backend_dev_t device = ggml_backend_dev_get(i);
+        const enum ggml_backend_dev_type type = ggml_backend_dev_type(device);
+        if (type != GGML_BACKEND_DEVICE_TYPE_GPU && type != GGML_BACKEND_DEVICE_TYPE_IGPU) continue;
+        devices[0] = device;
+        const char *name = ggml_backend_dev_description(device);
+        g_device = name && *name ? name : ggml_backend_dev_name(device);
+    }
+    if (accelerate && !devices[0]) {
+        // Not on the CPU instead: the caller has a library built for that.
+        error = "no graphics or neural processor that llama.cpp can use";
+        return false;
+    }
     llama_model_params model_params = llama_model_default_params();
-    model_params.n_gpu_layers = 0;
+    model_params.devices = devices[0] ? devices : nullptr;
+    model_params.n_gpu_layers = devices[0] ? -1 : 0;
     g_model = llama_model_load_from_file(path.c_str(), model_params);
     if (!g_model) {
+        g_device.clear();
         error = "the file could not be loaded as a GGUF model";
         return false;
     }
@@ -647,7 +714,7 @@ std::vector<Candidate> complete(const std::string &context, const std::string &l
     for (int i = 0; i < count; i++) {
         Path path;
         if (!extend(path, steps[i].id, steps[i].score, steps[i].edits)) continue;
-        if (g_tokens[(size_t) steps[i].id].flags & kTail) keep_found(found, path, path.score - kEditPenalty * (float) steps[i].edits, steps[i].edits);
+        if (g_tokens[(size_t) steps[i].id].flags & kTail) keep_found(found, path, path.score - kEditPenalty * (float) steps[i].edits, steps[i].edits, 0);
         else push(queue, path, typed_len);
     }
 
@@ -657,21 +724,45 @@ std::vector<Candidate> complete(const std::string &context, const std::string &l
     int decoded_count = 0;
     bool intact = true;  // the model memory is the prompt followed by `decoded`
     const double deadline = searching + budget_ms;
+    const double spare_until = searching + budget_ms * kSpareShare;
     int expansions = 0;
     std::vector<float> scores;
     for (int visits = 0; !queue.empty() && visits < kMaxVisits; visits++) {
         // Stop when nothing still waiting can change the answer: a partial word never becomes
         // more likely by growing.
         float waiting = -INFINITY;
-        for (const Path &path : queue) waiting = std::max(waiting, path.score - kEditPenalty * (float) path.edits);
+        for (const Path &path : queue) waiting = std::max(waiting, path.score + path.rest - kEditPenalty * (float) path.edits);
         scores.clear();
         for (const Found &entry : found) scores.push_back(entry.candidate.score);
         std::sort(scores.begin(), scores.end(), std::greater<float>());
-        if (!scores.empty() && waiting < scores.front() - kScoreWindow) break;
-        if ((int) scores.size() >= limit && waiting <= scores[(size_t) limit - 1]) break;
+        const bool core_done = (!scores.empty() && waiting < scores.front() - kScoreWindow)
+                || ((int) scores.size() >= limit && waiting <= scores[(size_t) limit - 1]);
+        size_t pick = 0;
+        if (core_done) {
+            // The likeliest words are found. With time to spare, look for a word for a key that
+            // has none yet, and then at what follows the best word (see kPhraseProbability).
+            if (now_ms() >= spare_until) break;
+            pick = queue.size();
+            const Found *best = nullptr;
+            for (const Found &entry : found) {
+                if (entry.candidate.edits == 0 && (!best || entry.candidate.score > best->candidate.score)) best = &entry;
+            }
+            for (size_t i = 0; i < queue.size() && pick == queue.size(); i++) {
+                const Path &waiter = queue[i];
+                if (waiter.key_len <= typed_len || waiter.score + waiter.rest - kEditPenalty * (float) waiter.edits < scores.front() - kWideWindow) continue;
+                bool taken = false;
+                for (const Found &entry : found) taken = taken || next_letter(entry.key, typed_len) == waiter.key[typed_len];
+                if (!taken) pick = i;
+            }
+            for (size_t i = 0; best && !memo.count(best->tokens) && i < queue.size() && pick == queue.size(); i++) {
+                const Path &waiter = queue[i];
+                if (waiter.assumed && waiter.count == (int) best->tokens.size() && std::equal(best->tokens.begin(), best->tokens.end(), waiter.tokens)) pick = i;
+            }
+            if (pick == queue.size()) break;
+        }
 
-        const Path path = queue.front();
-        queue.erase(queue.begin());
+        const Path path = queue[pick];
+        queue.erase(queue.begin() + (std::ptrdiff_t) pick);
         const std::vector<llama_token> path_tokens(path.tokens, path.tokens + path.count);
         Memo fresh;
         const Memo *known = nullptr;
@@ -679,6 +770,18 @@ std::vector<Candidate> complete(const std::string &context, const std::string &l
         if (remembered != memo.end()) {
             known = &remembered->second;
         } else {
+            if (!path.assumed && path.key_len >= typed_len) {
+                const auto sure = g_word_end.find(path_tokens);
+                if (sure != g_word_end.end()) {
+                    const int edits = distance(path.key, path.key_len, typed, typed_len, max_edits, true);
+                    if (edits <= max_edits) keep_found(found, path, path.score + sure->second - kEditPenalty * (float) edits, edits, sure->second);
+                    Path later = path;
+                    later.assumed = true;
+                    later.rest = std::max(-20.0f, (float) std::log1p(-std::exp((double) sure->second)));
+                    push(queue, later, typed_len);
+                    continue;
+                }
+            }
             if (expansions >= kMaxExpansions || g_cancel.load() || now_ms() >= deadline) break;
             expansions++;
             int reused = 0;
@@ -698,10 +801,19 @@ std::vector<Candidate> complete(const std::string &context, const std::string &l
             double ending = 0;
             for (llama_token id : g_end_tokens) ending += std::exp((double) (logits[id] - normalizer));
             fresh.log_end = ending > 0 ? (float) std::log(ending) : -INFINITY;
-            if (path.count < kMaxPathTokens) {
-                for (llama_token id = 0; id < g_vocab_size; id++) {
-                    const uint8_t flags = g_tokens[(size_t) id].flags;
-                    if ((flags & kWord) && !(flags & kSpace) && logits[id] - normalizer > kMemoFloor) fresh.next.emplace_back(id, logits[id] - normalizer);
+            if (ending < kSureEnd) g_word_end.erase(path_tokens);
+            else if (g_word_end.size() < kMaxWordEnds || g_word_end.count(path_tokens)) g_word_end[path_tokens] = fresh.log_end;
+            for (llama_token id = 0; id < g_vocab_size; id++) {
+                const uint8_t flags = g_tokens[(size_t) id].flags;
+                if (!(flags & kWord)) continue;
+                const float score = logits[id] - normalizer;
+                if (flags & kSpace) {
+                    if (!(flags & (kTail | kApostrophe)) && score > fresh.follow_score) {
+                        fresh.follow = id;
+                        fresh.follow_score = score;
+                    }
+                } else if (path.count < kMaxPathTokens && score > kMemoFloor) {
+                    fresh.next.emplace_back(id, score);
                 }
             }
             if ((int) memo.size() < kMemoPaths) known = &memo.emplace(path_tokens, std::move(fresh)).first->second;
@@ -711,7 +823,7 @@ std::vector<Candidate> complete(const std::string &context, const std::string &l
         // The word as it stands: how likely is it to end here?
         const int edits = distance(path.key, path.key_len, typed, typed_len, max_edits, true);
         if (edits <= max_edits && known->log_end >= std::log(kMinEndProbability)) {
-            keep_found(found, path, path.score + known->log_end - kEditPenalty * (float) edits, edits);
+            keep_found(found, path, path.score + known->log_end - kEditPenalty * (float) edits, edits, known->log_end);
         }
         count = 0;
         for (const auto &next : known->next) {
@@ -719,8 +831,10 @@ std::vector<Candidate> complete(const std::string &context, const std::string &l
         }
         for (int i = 0; i < count; i++) {
             Path child = path;
+            child.assumed = false;
+            child.rest = 0;
             if (!extend(child, steps[i].id, path.score + steps[i].score, steps[i].edits)) continue;
-            if (g_tokens[(size_t) steps[i].id].flags & kTail) keep_found(found, child, child.score - kEditPenalty * (float) steps[i].edits, steps[i].edits);
+            if (g_tokens[(size_t) steps[i].id].flags & kTail) keep_found(found, child, child.score - kEditPenalty * (float) steps[i].edits, steps[i].edits, 0);
             else push(queue, child, typed_len);
         }
     }
@@ -748,7 +862,7 @@ std::vector<Candidate> complete(const std::string &context, const std::string &l
                     && extend(path, word_tokens[i], 0, 0);
         }
         if (usable && known != typed_scores.end()) {
-            keep_found(found, path, known->second, 0);
+            keep_found(found, path, known->second, 0, 0);
         } else if (usable && (decoded_count == 0 || restore(base))) {
             decoded_count = 0;
             float score = base_scores[(size_t) word_tokens[0]];
@@ -774,7 +888,7 @@ std::vector<Candidate> complete(const std::string &context, const std::string &l
             }
             if (complete_word) {
                 typed_scores[text] = score;
-                keep_found(found, path, score, 0);
+                keep_found(found, path, score, 0, 0);
             }
         }
     }
@@ -786,11 +900,43 @@ std::vector<Candidate> complete(const std::string &context, const std::string &l
     std::sort(found.begin(), found.end(), [](const Found &a, const Found &b) { return a.candidate.score > b.candidate.score; });
     const std::u32string &typed_key = typed_word;
     bool typed_listed = typed_len == 0;
+    std::vector<char32_t> letters;
+    int likely = 0, extras = 0, phrases = 0;
     for (const Found &entry : found) {
-        if ((int) result.size() >= limit || entry.candidate.score < found.front().candidate.score - kScoreWindow) break;
+        const float below = found.front().candidate.score - entry.candidate.score;
+        const char32_t letter = next_letter(entry.key, typed_len);
+        const bool on_new_key = letter != 0 && std::find(letters.begin(), letters.end(), letter) == letters.end();
+        if (below <= kScoreWindow && likely < limit) {
+            likely++;
+        } else if (below <= kWideWindow && extras < kExtraWords && on_new_key && entry.log_end >= (float) std::log(kSureExtra)) {
+            extras++;
+        } else {
+            continue;
+        }
+        if (letter != 0) letters.push_back(letter);
+        // The word together with the next one, if the model is sure enough of it and that next
+        // token is known to be a whole word.
+        const auto seen = memo.find(entry.tokens);
+        if (phrases < kMaxPhrases && entry.candidate.edits == 0 && seen != memo.end() && seen->second.follow >= 0
+                && seen->second.follow_score >= (float) std::log(kPhraseProbability) && g_word_end.count({seen->second.follow})) {
+            Path second;
+            if (extend(second, seen->second.follow, 0, 0) && !second.text.empty()) {
+                result.push_back(Candidate{entry.candidate.word + " " + second.text, entry.candidate.score + seen->second.follow_score, 0});
+                phrases++;
+            }
+        }
         result.push_back(entry.candidate);
         if (entry.key == typed_key) typed_listed = true;
     }
+    // "Can you" makes "Canyou", the same two words run together, pointless.
+    std::vector<std::string> glued;
+    for (const Candidate &candidate : result) {
+        const size_t space = candidate.word.find(' ');
+        if (space != std::string::npos) glued.push_back(candidate.word.substr(0, space) + candidate.word.substr(space + 1));
+    }
+    result.erase(std::remove_if(result.begin(), result.end(), [&](const Candidate &candidate) {
+        return std::find(glued.begin(), glued.end(), candidate.word) != glued.end();
+    }), result.end());
     // The typed letters as a word of their own are always reported when the model knows such a
     // word, however unlikely here: the caller needs it to tell a rare word from a typing error.
     for (const Found &entry : found) {

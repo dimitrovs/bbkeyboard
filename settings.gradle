@@ -6,4 +6,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = 'bbkeyboard'
-include ':app'
+include ':app', ':llamagpu', ':llamanpu'

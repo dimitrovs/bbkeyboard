@@ -29,6 +29,7 @@ public final class LlamaSettings {
     private final Preference mModel;
     private final EditTextPreference mUrl;
     private final SeekBarDialogPreference mCorrection;
+    private final ListPreference mProcessor;
     private final Handler mHandler = new Handler(Looper.getMainLooper());
     private final Runnable mUpdate = this::update;
     private final Runnable mPostUpdate = () -> this.mHandler.post(this.mUpdate);
@@ -46,6 +47,26 @@ public final class LlamaSettings {
         }
         if (this.mUrl != null) {
             this.mUrl.setOnPreferenceChangeListener((preference, value) -> onUrlEntered(String.valueOf(value)));
+        }
+        this.mProcessor = (ListPreference) fragment.findPreference(LlamaEngine.PREF_PROCESSOR);
+        if (this.mProcessor != null) {
+            // Only what this device and this build of the app can try is offered.
+            Activity activity = fragment.getActivity();
+            String[] values = {LlamaEngine.PROCESSOR_CPU, LlamaEngine.PROCESSOR_GPU, LlamaEngine.PROCESSOR_NPU};
+            int[] names = {R.string.llama_processor_cpu, R.string.llama_processor_gpu, R.string.llama_processor_npu};
+            java.util.ArrayList<CharSequence> entries = new java.util.ArrayList<>();
+            java.util.ArrayList<CharSequence> entryValues = new java.util.ArrayList<>();
+            for (int i = 0; i < values.length; i++) {
+                if (LlamaEngine.isProcessorSupported(activity, values[i])) {
+                    entries.add(activity.getString(names[i]));
+                    entryValues.add(values[i]);
+                }
+            }
+            this.mProcessor.setEntries(entries.toArray(new CharSequence[0]));
+            this.mProcessor.setEntryValues(entryValues.toArray(new CharSequence[0]));
+            if (this.mProcessor.getEntry() == null) {
+                this.mProcessor.setValue(LlamaEngine.PROCESSOR_CPU);
+            }
         }
         this.mCorrection = (SeekBarDialogPreference) fragment.findPreference(LlamaEngine.PREF_CORRECTION_LEVEL);
         if (this.mCorrection != null) {
@@ -98,7 +119,7 @@ public final class LlamaSettings {
     }
 
     public void onSharedPreferenceChanged(String key) {
-        if (LlamaModel.PREF_ENGINE.equals(key) || LlamaModel.PREF_MODEL_URL.equals(key)) {
+        if (LlamaModel.PREF_ENGINE.equals(key) || LlamaModel.PREF_MODEL_URL.equals(key) || LlamaEngine.PREF_PROCESSOR.equals(key)) {
             update();
         }
     }
@@ -142,6 +163,17 @@ public final class LlamaSettings {
         if (this.mCorrection != null) {
             this.mCorrection.setEnabled(available && selected);
         }
+        if (this.mProcessor != null) {
+            boolean choice = this.mProcessor.getEntries().length > 1;
+            boolean cpu = LlamaEngine.PROCESSOR_CPU.equals(this.mProcessor.getValue());
+            String note = !choice ? activity.getString(R.string.llama_processor_no_choice)
+                    : cpu ? activity.getString(R.string.llama_processor_summary)
+                    : LlamaEngine.getInstance().hasProcessorFailed() ? activity.getString(R.string.llama_processor_failed)
+                    : status == LlamaEngine.Status.READY && LlamaEngine.getInstance().getDevice().isEmpty() ? activity.getString(R.string.llama_processor_none)
+                    : activity.getString(R.string.llama_processor_summary);
+            this.mProcessor.setEnabled(available && selected && choice);
+            this.mProcessor.setSummary(this.mProcessor.getEntry() + "\n" + note);
+        }
         // "Predictions on the keys" is only offered while typing by swiping is off, which it is
         // with the llama.cpp engine.
         Preference onKeyPredictions = this.mFragment.findPreference("on_key_predictions");
@@ -167,7 +199,10 @@ public final class LlamaSettings {
         } else if (model.isFile()) {
             String state;
             if (status == LlamaEngine.Status.READY) {
-                state = activity.getString(R.string.llama_status_ready);
+                String device = LlamaEngine.getInstance().getDevice();
+                int ms = LlamaEngine.getInstance().getAverageListMs();
+                state = (device.isEmpty() ? activity.getString(R.string.llama_status_ready) : activity.getString(R.string.llama_status_ready_gpu, device))
+                        + (ms < 0 ? "" : " " + activity.getString(R.string.llama_status_speed, ms));
             } else if (status == LlamaEngine.Status.FAILED) {
                 state = activity.getString(R.string.llama_status_failed, LlamaEngine.getInstance().getLoadError());
             } else if (status == LlamaEngine.Status.OFF) {
