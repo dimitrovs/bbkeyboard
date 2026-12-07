@@ -154,6 +154,22 @@ final class LlamaNative {
         }
     }
 
+    /**
+     * Up to {@code count} ways the text may go on after {@code context}, a few words each, one per
+     * line; each begins with a word that starts with {@code prefix}. Null if the graphics or
+     * neural processor failed.
+     */
+    static byte[] phrases(byte[] context, byte[] language, byte[] prefix, int count, int maxWords, int budgetMs) {
+        switch (sProcessor) {
+            case GPU:
+                return LlamaNativeGpu.nPhrases(context, language, prefix, count, maxWords, budgetMs);
+            case NPU:
+                return LlamaNativeNpu.nPhrases(context, language, prefix, count, maxWords, budgetMs);
+            default:
+                return nPhrases(context, language, prefix, count, maxWords, budgetMs);
+        }
+    }
+
     private static native byte[] nLoad(byte[] path, int threads, boolean accelerate);
 
     private static native byte[] nDevice();
@@ -163,4 +179,6 @@ final class LlamaNative {
     private static native void nCancel();
 
     private static native byte[] nComplete(byte[] context, byte[] language, byte[] prefix, int maxEdits, int limit, int budgetMs);
+
+    private static native byte[] nPhrases(byte[] context, byte[] language, byte[] prefix, int count, int maxWords, int budgetMs);
 }

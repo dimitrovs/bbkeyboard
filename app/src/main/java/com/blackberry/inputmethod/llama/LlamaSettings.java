@@ -67,6 +67,12 @@ public final class LlamaSettings {
             if (this.mProcessor.getEntry() == null) {
                 this.mProcessor.setValue(LlamaEngine.PROCESSOR_CPU);
             }
+            this.mProcessor.setOnPreferenceChangeListener((preference, value) -> {
+                if (String.valueOf(value).equals(this.mProcessor.getValue())) {
+                    LlamaEngine.getInstance().retryProcessor();
+                }
+                return true;
+            });
         }
         this.mCorrection = (SeekBarDialogPreference) fragment.findPreference(LlamaEngine.PREF_CORRECTION_LEVEL);
         if (this.mCorrection != null) {

@@ -45,7 +45,7 @@
     <string name="llama_processor_summary">The other processors are not faster on every phone: compare the time shown under Language model.</string>
     <string name="llama_processor_no_choice">This phone or its Android version offers the engine no other processor.</string>
     <string name="llama_processor_none">The engine cannot use this processor on this phone. The CPU is used.</string>
-    <string name="llama_processor_failed">This processor failed, or the keyboard stopped while trying it. The CPU is used. Choose the processor again to retry.</string>
+    <string name="llama_processor_failed">This processor failed, gave other words than the CPU, or the keyboard stopped while trying it. The CPU is used. Choose the processor again to retry.</string>
     <string name="llama_swipe_unavailable">Not available with the llama.cpp prediction engine.</string>
     <string-array name="llama_engine_entries">
         <item>@string/llama_engine_nuance</item>

@@ -54,6 +54,10 @@ What to expect from the language model engine:
   keys, one per key, so the likeliest word for each key is listed first, and time left over after
   the likeliest words are found goes into finding words for other keys. Where the model is all but
   sure what follows a word, the two are offered together ("results of", "want to").
+- Whole phrases: slide the keyboard aside (the quick phrases panel) and the model offers up to four
+  ways the text could go on, a few words each, above your own quick phrases. They continue the text
+  before the cursor, a half-typed word included. In an empty field only your own phrases are shown.
+  The default model is small, so expect plain phrases.
 - Typing errors are corrected with the context in mind. The model cannot tell an unusual word or a
   name ("stork", "Anja") from a common misspelling ("goign", "adress"), so *Correction strength* on
   the same screen lets you choose: cautious (only clear typing errors), balanced (the default:
@@ -63,12 +67,15 @@ What to expect from the language model engine:
   Vulkan back end, Android 9 and later; this is also the only way to anything but the CPU on Google
   Tensor chips, whose neural processor llama.cpp has no back end for). Experimental: it was tested
   on an emulator only, and for a model this small it is not necessarily faster, so the settings show
-  how long a list of predictions takes for comparison. If the driver fails, or the keyboard stops
-  while trying it, the engine goes back to the CPU by itself.
+  how long a list of predictions takes for comparison. Before the graphics processor is used, the
+  CPU and the graphics processor answer the same four questions; if the answers differ (a Pixel 10's
+  driver computed nonsense), the driver fails or the keyboard stops while trying it, the engine goes
+  back to the CPU by itself.
 - The **neural processor of Snapdragon chips** (llama.cpp's Hexagon back end, Snapdragon 8 Gen 2 and
-  later) is prepared but not in the release builds: it needs Qualcomm's Hexagon SDK to build
-  (`llamanpu/build.sh`, which uses Qualcomm's toolchain container) and has not been built or run
-  yet. If its libraries are in the APK, the same setting offers it on Qualcomm devices.
+  later) is not in the release builds: it needs Qualcomm's Hexagon SDK to build. Run
+  `llamanpu/build.sh` (Docker, Qualcomm's toolchain container, about 10 GB) before the Gradle build
+  and the APK includes it; the same setting then offers it on Qualcomm devices. It builds and the
+  library loads on Android, but it has never been run on a Snapdragon phone.
 - It answers the same calls as XT9 for typing by tapping. **Typing by swiping is not available** with
   it (the setting is switched off while it is chosen), it does not learn new words, and Chinese,
   Japanese and Korean stay with XT9.
@@ -80,6 +87,76 @@ The engine is `app/src/main/cpp` (native; built once more with Vulkan by the `ll
 and `com.blackberry.inputmethod.llama` (Java);
 `NuanceSDK` hands the prediction calls over to it while it is active, and it asks nothing of XT9.
 The word search follows the approach of the [Lokey keyboard](https://github.com/Ninnix/lokey).
+
+### Nuance XT9 and the language model compared
+
+Measured on 2026-12-06 on the Android 17 emulator (arm64, CPU), same build, same text field, the
+keys tapped at their centres; the default model (Qwen3.5 0.8B). Twenty short sentences, each with
+one or two typing errors or one unusual word, were typed with each engine:
+
+| Sentence typed | Nuance XT9 | llama.cpp, balanced (4) | llama.cpp, eager (8) |
+|---|---|---|---|
+| i dont know waht to do | ✓ | ✓ | ✓ |
+| teh meeting is tomorow afternoon | ✓ | ✓ | ✓ |
+| can you recieve the pacakge for me | ✓ | ✗ recieve | ✗ recieve |
+| we went to the beach becuase it was sunny | ✓ | ✓ | ✓ |
+| i am goign to the store | ✓ | ✓ | ✓ |
+| please send me the adress | ✓ | ✗ adress | ✓ |
+| that is realy wierd | ✓ | ✗ realy wierd | ✓ |
+| i beleive she is right | ✓ | ✓ | ✓ |
+| thank you for your hlep | ✓ | ✓ | ✓ |
+| the weather is nice todya | ✓ | ✓ | ✓ |
+| lets meet at the restaurnat at seven | ✓ | ✓ | ✓ |
+| i would like a cuo of tes | ✓ | ✗ copy of tes | ✗ copy of tes |
+| she plays the piani every day | ✗ pianist | ✗ piani | ✗ piani |
+| my phone battery is almost deas | ✓ | ✓ | ✓ |
+| he scored a goal in the lasr minute | ✓ | ✓ | ✓ |
+| can you pick up some milk on yoir way home | ✓ | ✓ | ✓ |
+| i left my keys in the cat | ✗ cat | ✗ cat | ✓ car |
+| the train was delayed by twenty minites | ✓ | ✓ | ✓ |
+| we will meet anja at the pub | ✗ Anna | ✓ anja | ✗ Anna |
+| i saw a stork near the lake | ✗ store | ✓ stork | ✗ story |
+| **Sentences right** | **16** | **14** | **15** |
+
+What this shows, plainly:
+
+- **Ordinary misspellings: XT9 is better.** Its dictionary fixes "recieve", "adress", "realy",
+  "wierd" and "cuo of tes" every time; the small model leaves some of them or, once, makes them worse
+  ("cuo" → "copy").
+- **Words and names XT9 does not know: the language model is better.** XT9 turns "stork" into
+  "store" and "Anja" into "Anna" because they are not in its dictionary. At the default strength the
+  model keeps them. Eager strength trades that back for more corrections ("cat" → "car", which only
+  the context can tell).
+- **Next words: the model reads the whole sentence, XT9 the last word or two.** Words on the keys
+  after typing a sentence start and a space:
+
+  | Text before the cursor | Nuance XT9 | llama.cpp |
+  |---|---|---|
+  | I will be there in | the, about, five, like, my | the, person, September, July, my |
+  | Thank you very | well, important, very, much, little | well, first, highly, very, much |
+  | Can you send me the | info, link, address, cat, most, little | exact, text, source, following, latest |
+  | Happy birthday to | you, do, be, my, put | you, John, Brother, me |
+  | The meeting has been moved to | the, another, do, be, make | the, Friday, June, one, be |
+
+  ![Words on the keys, Nuance XT9](docs/comparison/next-xt9.png)
+  ![Words on the keys, llama.cpp](docs/comparison/next-llama.png)
+
+  Where the sentence says what kind of word comes next, the model follows it (a day or a month after
+  "moved to", a person after "birthday to"); XT9 offers the same common words. Neither is clearly
+  ahead after "send me the".
+- **Whole phrases: only the model has them.** With XT9 the quick phrases panel shows your five
+  fixed phrases whatever you are writing. With the model the first rows continue your text. Most
+  are usable, some are not ("very very very very", "text of the following"):
+
+  ![Quick phrases panel, Nuance XT9](docs/comparison/panel-xt9.png)
+  ![Quick phrases panel, llama.cpp](docs/comparison/panel-llama.png)
+- **Cost: XT9 is far cheaper.** XT9 answers at once; the model needs a 530 MB
+  download, about 200 MB more memory and about 120 ms of four CPU cores per key press (emulator on an
+  Apple M3), and it offers no typing by swiping.
+
+In short: choose the language model for suggestions that follow the meaning of the text and for
+whole phrases; keep XT9 if fixing ordinary misspellings quickly matters more. Twenty sentences are a
+small sample, and a bigger model would likely correct better, but has not been measured.
 
 ## Disclaimer
 

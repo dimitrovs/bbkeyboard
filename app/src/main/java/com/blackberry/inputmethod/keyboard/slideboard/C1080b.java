@@ -34,12 +34,20 @@ public class C1080b extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         /* JADX INFO: renamed from: b */
         final String f6422b;
 
+        /** Not in the original app: what the row shows, if not the text it writes (see C1081c). */
+        final String mShown;
+
         c(String str) {
+            this(str, str);
+        }
+
+        c(String shown, String str) {
+            this.mShown = shown;
             this.f6422b = str;
         }
 
         public String toString() {
-            return this.f6422b;
+            return this.mShown;
         }
     }
 

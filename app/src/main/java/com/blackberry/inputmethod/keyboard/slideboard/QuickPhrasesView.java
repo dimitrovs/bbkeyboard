@@ -45,6 +45,9 @@ public class QuickPhrasesView extends RelativeLayout implements C1080b.b, Interf
     @Override // com.blackberry.inputmethod.keyboard.slideboard.C1080b.b
     /* JADX INFO: renamed from: a */
     public void mo7546a(C1080b.c cVar) {
+        if (cVar.f6422b == null) {
+            return;  // the row that only says that phrases are on their way
+        }
         this.mQuickPhrasesListener.mo7547a(cVar.f6422b, getContext());
         this.mListener.mo7569a();
     }

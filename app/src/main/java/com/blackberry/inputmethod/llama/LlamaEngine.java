@@ -71,6 +71,15 @@ public final class LlamaEngine {
     static final String PREF_PROCESSOR_STATE = "pref_llama_processor_state";
     private static final String STATE_BUSY = "busy";
     private static final String STATE_FAILED = "failed";
+    /**
+     * The model file and processor (as in mLoadedFile) for which the processor was last found to
+     * give the same words as the CPU. While it matches, the comparison is not repeated.
+     */
+    static final String PREF_PROCESSOR_VERIFIED = "pref_llama_processor_verified";
+    /** Whole phrases offered in the panel beside the keyboard, their length and the time to find them. */
+    private static final int PHRASE_COUNT = 4;
+    private static final int PHRASE_WORDS = 5;
+    private static final int PHRASE_BUDGET_MS = 1500;
     /** Lists to time before {@link #getAverageListMs} says anything. */
     private static final int MIN_TIMED_LISTS = 10;
 
@@ -102,6 +111,13 @@ public final class LlamaEngine {
     private volatile String mLoadError;
     private String mLoadedFile;  // size and date of the model file that is loaded; loader thread only
     private volatile Runnable mStatusListener;
+    private final ExecutorService mPhraseMaker = Executors.newSingleThreadExecutor(runnable -> {
+        Thread thread = new Thread(runnable, "llama-phrases");
+        thread.setPriority(Thread.NORM_PRIORITY - 1);
+        return thread;
+    });
+    private volatile int mPhraseRequest;
+    private volatile PhraseListener mPhraseListener;
     private volatile String mDevice = "";
     private volatile boolean mBusyHere;  // this process wrote STATE_BUSY and is still at it
     private volatile float mAverageListMs;
@@ -243,14 +259,30 @@ public final class LlamaEngine {
             if (wanted != null) {
                 long started = System.currentTimeMillis();
                 int threads = Math.max(1, Math.min(4, Runtime.getRuntime().availableProcessors()));
+                byte[] path = model.getPath().getBytes(StandardCharsets.UTF_8);
                 boolean attempt = processor != LlamaNative.CPU && beginAttempt();
-                byte[] problem = LlamaNative.load(model.getPath().getBytes(StandardCharsets.UTF_8), threads, attempt ? processor : LlamaNative.CPU);
-                if (problem == null && LlamaNative.processor() != LlamaNative.CPU && !tryOut()) {
-                    Log.w(TAG, "The chosen processor failed; the CPU is used");
-                    this.mPrefs.edit().putString(PREF_PROCESSOR_STATE, STATE_FAILED).commit();
-                    this.mBusyHere = false;
-                    attempt = false;
-                    problem = LlamaNative.load(model.getPath().getBytes(StandardCharsets.UTF_8), threads, LlamaNative.CPU);
+                // A graphics driver can run the model without complaint and still compute it
+                // wrongly (seen on a Pixel 10: words of another language). So the first time, the
+                // CPU answers some questions and the processor must give the same answers.
+                boolean verified = wanted.equals(this.mPrefs.getString(PREF_PROCESSOR_VERIFIED, ""));
+                String[] expected = null;
+                if (attempt && !verified && LlamaNative.load(path, threads, LlamaNative.CPU) == null) {
+                    expected = tryOut();
+                }
+                byte[] problem = LlamaNative.load(path, threads, attempt ? processor : LlamaNative.CPU);
+                if (problem == null && LlamaNative.processor() != LlamaNative.CPU) {
+                    String[] answers = tryOut();
+                    if (answers != null && !verified && expected != null && sameAnswers(expected, answers)) {
+                        this.mPrefs.edit().putString(PREF_PROCESSOR_VERIFIED, wanted).apply();
+                        verified = true;
+                    }
+                    if (answers == null || !verified) {
+                        Log.w(TAG, answers == null ? "The chosen processor failed; the CPU is used" : "The chosen processor gives other words than the CPU; the CPU is used");
+                        this.mPrefs.edit().putString(PREF_PROCESSOR_STATE, STATE_FAILED).commit();
+                        this.mBusyHere = false;
+                        attempt = false;
+                        problem = LlamaNative.load(path, threads, LlamaNative.CPU);
+                    }
                 }
                 if (attempt) {
                     endAttempt();
@@ -302,22 +334,63 @@ public final class LlamaEngine {
         this.mBusyHere = false;
     }
 
-    /** Runs the freshly loaded model once each way the keyboard does. False if it does not answer. */
-    private static boolean tryOut() {
+    /** Text and typed letters of the questions put to a freshly loaded model; each has one clearly best answer. */
+    private static final String[][] TRY_OUT = {
+        {"The capital of France is ", ""}, {"Thank you very ", ""}, {"I am going to the store to buy some ", "mi"}, {"Yesterday I saw the cat and I ", "dont"},
+    };
+
+    /**
+     * Runs the freshly loaded model each way the keyboard does. Returns the likeliest word for
+     * each question, or null if the model does not answer.
+     */
+    private static String[] tryOut() {
         byte[] language = "English".getBytes(StandardCharsets.UTF_8);
-        byte[] context = "Hello, how are you ".getBytes(StandardCharsets.UTF_8);
-        for (String prefix : new String[] {"", "to", "todya"}) {
-            if (LlamaNative.complete(context, language, prefix.getBytes(StandardCharsets.UTF_8), 1, LIST_LIMIT, SEARCH_BUDGET_MS * 4) == null) {
+        String[] answers = new String[TRY_OUT.length];
+        for (int i = 0; i < TRY_OUT.length; i++) {
+            byte[] answer = LlamaNative.complete(TRY_OUT[i][0].getBytes(StandardCharsets.UTF_8), language, TRY_OUT[i][1].getBytes(StandardCharsets.UTF_8), 1, LIST_LIMIT, SEARCH_BUDGET_MS * 4);
+            if (answer == null) {
+                return null;
+            }
+            String text = new String(answer, StandardCharsets.UTF_8);
+            int tab = text.indexOf('\t');
+            answers[i] = tab < 0 ? "" : text.substring(0, tab);
+        }
+        return answers;
+    }
+
+    /** Two processors differ a little in their arithmetic, so one answer of the four may differ. None may be empty. */
+    private static boolean sameAnswers(String[] expected, String[] answers) {
+        int same = 0;
+        for (int i = 0; i < expected.length; i++) {
+            if (answers[i].isEmpty()) {
                 return false;
             }
+            if (expected[i].equals(answers[i])) {
+                same++;
+            }
         }
-        return true;
+        return same >= expected.length - 1;
     }
 
     /** The graphics or neural processor stopped answering in the middle of typing: back to the CPU. */
     private void onProcessorFailed() {
         Log.w(TAG, "The chosen processor failed; loading the model on the CPU");
         this.mPrefs.edit().putString(PREF_PROCESSOR_STATE, STATE_FAILED).apply();
+        this.mLoaded = false;
+        this.mLoadedFile = null;
+        onModelChanged();
+    }
+
+    /**
+     * The processor that had failed was chosen again in the settings. (Choosing another one is
+     * seen by the listener on the settings; choosing the same one changes no setting.)
+     */
+    public void retryProcessor() {
+        if (!ensureStarted() || !hasProcessorFailed()) {
+            return;
+        }
+        this.mPrefs.edit().remove(PREF_PROCESSOR_STATE).apply();
+        this.mBusyHere = false;
         this.mLoaded = false;
         this.mLoadedFile = null;
         onModelChanged();
@@ -368,6 +441,7 @@ public final class LlamaEngine {
         }
         // A search for the shorter word may be running; its answer is no longer wanted.
         LlamaNative.cancel();
+        dropPhrases();
         return true;
     }
 
@@ -384,6 +458,7 @@ public final class LlamaEngine {
             this.mTyped.setLength(length - 1);
         }
         LlamaNative.cancel();
+        dropPhrases();
         return true;
     }
 
@@ -402,8 +477,14 @@ public final class LlamaEngine {
 
     /** The text before the word being typed. */
     public boolean setContextBuffer(String context) {
+        boolean changed;
         synchronized (this.mLock) {
+            String before = this.mContext;
             this.mContext = context == null ? "" : context;
+            changed = !this.mContext.equals(before);
+        }
+        if (changed) {
+            dropPhrases();
         }
         return true;
     }
@@ -515,6 +596,81 @@ public final class LlamaEngine {
                     + elapsed + " ms, default " + defaultIndex);
         }
         return defaultIndex;
+    }
+
+    /**
+     * The text has changed since phrases were asked for: they no longer continue it. Whoever shows
+     * them is told that there are none.
+     */
+    private void dropPhrases() {
+        PhraseListener listener = this.mPhraseListener;
+        if (listener != null) {
+            this.mPhraseListener = null;
+            this.mPhraseRequest++;
+            listener.onPhrases(new ArrayList<>());
+        }
+    }
+
+    /** Receives the phrases asked for with {@link #suggestPhrases}, on an arbitrary thread. */
+    public interface PhraseListener {
+        /**
+         * Each entry: the phrase as shown, and what to write when it is chosen. Called a second
+         * time, with an empty list, if the text changes while the phrases may still be on show.
+         */
+        void onPhrases(java.util.List<String[]> phrases);
+    }
+
+    /**
+     * Not one of XT9's calls: asks for whole phrases that could come next, for the panel beside
+     * the keyboard. They continue the text before the cursor, the word being typed included.
+     * Returns false, and does nothing, while this engine is not the one in use or there is no text yet.
+     */
+    public boolean suggestPhrases(final PhraseListener listener) {
+        if (!this.mActive || !this.mLoaded) {
+            return false;
+        }
+        final String typed;
+        final String context;
+        synchronized (this.mLock) {
+            typed = this.mTyped.toString();
+            context = anchorContext(this.mContext);
+        }
+        if (typed.isEmpty() && context.trim().isEmpty()) {
+            // Nothing to go on: what the model would write is no better than the user's own phrases.
+            return false;
+        }
+        final int request = ++this.mPhraseRequest;
+        this.mPhraseListener = listener;
+        this.mPhraseMaker.execute(() -> {
+            java.util.ArrayList<String[]> phrases = new java.util.ArrayList<>();
+            if (request == this.mPhraseRequest && this.mLoaded && typed.codePointCount(0, typed.length()) <= MAX_WORD_CHARS) {
+                Locale locale = currentLocale();
+                String language = locale == null ? "" : locale.getDisplayLanguage(Locale.ENGLISH);
+                byte[] answer = LlamaNative.phrases(context.getBytes(StandardCharsets.UTF_8), (language.isEmpty() ? "English" : language).getBytes(StandardCharsets.UTF_8),
+                        typed.getBytes(StandardCharsets.UTF_8), PHRASE_COUNT, PHRASE_WORDS, PHRASE_BUDGET_MS);
+                if (answer == null && !this.mDevice.isEmpty()) {
+                    onProcessorFailed();
+                }
+                String before = context.trim();
+                char last = before.isEmpty() ? '.' : before.charAt(before.length() - 1);
+                boolean sentenceStart = typed.isEmpty() && (last == '.' || last == '!' || last == '?');
+                for (String phrase : answer == null ? new String[0] : new String(answer, StandardCharsets.UTF_8).split("\n")) {
+                    // The letters typed so far stay as they are; the phrase must go on from them.
+                    if (phrase.length() <= typed.length() || !phrase.regionMatches(true, 0, typed, 0, typed.length())) {
+                        continue;
+                    }
+                    String rest = phrase.substring(typed.length());
+                    if (sentenceStart) {
+                        rest = rest.substring(0, 1).toUpperCase(locale == null ? Locale.ROOT : locale) + rest.substring(1);
+                    }
+                    phrases.add(new String[] {typed + rest, rest + " "});
+                }
+            }
+            if (request == this.mPhraseRequest) {
+                listener.onPhrases(phrases);
+            }
+        });
+        return true;
     }
 
     public int getSelectionListSize() {

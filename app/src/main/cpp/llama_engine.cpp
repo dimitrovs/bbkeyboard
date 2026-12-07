@@ -62,6 +62,14 @@ constexpr int kMaxPhrases = 2;
 // A word the model was this sure had ended (see g_word_end) is taken for ended the next time too.
 constexpr double kSureEnd = 0.97;
 constexpr size_t kMaxWordEnds = 20000;
+// Phrases: tokens the model may add to one, and the length in bytes from which no word is added.
+constexpr int kMaxPhraseTokens = 14;
+constexpr size_t kPhraseLength = 18;   // the panel shows about 24 letters
+// A phrase that does not reach the end of its sentence is cut after the last word that the model
+// thinks could well be followed by a punctuation mark: "can help me", not "can help me with the".
+// Failing that, after the word where a mark is likeliest, if it is likely enough.
+constexpr double kPhrasePause = 0.08;
+constexpr double kPhraseWeakPause = 0.02;
 
 enum : uint8_t {
     kWord = 1,        // can start or continue a word
@@ -127,6 +135,8 @@ std::map<std::vector<llama_token>, float> g_word_end;
 
 std::mutex g_mutex;
 std::atomic<bool> g_cancel{false};
+// The same for phrases(), which cannot use g_cancel: the word search it begins with clears that.
+std::atomic<bool> g_phrase_cancel{false};
 std::atomic<bool> g_searching{false};
 
 llama_model *g_model = nullptr;
@@ -557,6 +567,8 @@ void push(std::vector<Path> &queue, const Path &path, int typed_len) {
     queue.insert(at, path);
 }
 
+std::vector<llama_token> g_pause_tokens;  // tokens that begin with a punctuation mark; filled when first needed
+
 std::string g_device;  // the accelerator the loaded model runs on, empty for the CPU alone
 
 void close_model() {
@@ -575,6 +587,7 @@ void close_model() {
     std::vector<char32_t>().swap(g_keys);
     std::vector<llama_token>().swap(g_end_tokens);
     g_word_end.clear();
+    std::vector<llama_token>().swap(g_pause_tokens);
 }
 
 }  // namespace
@@ -662,6 +675,7 @@ bool is_loaded() {
 
 void cancel() {
     g_cancel.store(true);
+    g_phrase_cancel.store(true);
 }
 
 std::vector<Candidate> complete(const std::string &context, const std::string &language,
@@ -946,6 +960,100 @@ std::vector<Candidate> complete(const std::string &context, const std::string &l
         stats->expansions = expansions;
         stats->search_ms = now_ms() - searching;
     }
+    return result;
+}
+
+std::vector<std::string> phrases(const std::string &context, const std::string &language,
+                                 const std::string &prefix, int count, int max_words, int budget_ms) {
+    std::vector<std::string> result;
+    g_phrase_cancel.store(false);
+    const double deadline = now_ms() + budget_ms;
+    // The words to begin with. A quarter of the time at most: the rest is for continuing them.
+    const std::vector<Candidate> starts = complete(context, language, prefix, 0, count + 2, budget_ms / 4, nullptr);
+    std::lock_guard<std::mutex> lock(g_mutex);
+    if (!g_ctx || g_phrase_cancel.load()) return result;
+
+    if (g_pause_tokens.empty()) {
+        for (llama_token id = 0; id < g_vocab_size; id++) {
+            const std::string piece = token_piece(id);
+            if (!piece.empty() && std::strchr(".,?!;:", piece[0])) g_pause_tokens.push_back(id);
+        }
+    }
+    // "message", not "text" as in complete(): measured on a dozen beginnings, the model then
+    // writes less about texts ("the text of the following") and more what one would send. It
+    // costs reading the prompt a second time.
+    std::string prompt = language + " message:\n" + context;
+    size_t end = prompt.size();
+    while (end > 0 && (prompt[end - 1] == ' ' || prompt[end - 1] == '\t')) end--;
+    const bool root_space = end < prompt.size();
+    prompt.resize(end);
+    std::vector<llama_token> tokens((size_t) kMaxPromptTokens);
+    const int n = llama_tokenize(g_vocab, prompt.data(), (int32_t) prompt.size(), tokens.data(), kMaxPromptTokens, true, false);
+    if (n <= 0) return result;
+    tokens.resize((size_t) n);
+
+    g_searching.store(true);
+    for (const Candidate &start : starts) {
+        if ((int) result.size() >= count || g_phrase_cancel.load() || now_ms() >= deadline) break;
+        // Not the two-word predictions: the word they begin with is in the list as well.
+        if (start.edits != 0 || start.word.empty() || start.word.find(' ') != std::string::npos) continue;
+        const std::string lead = (root_space ? " " : "") + start.word;
+        llama_token first[kMaxPathTokens * 2];
+        const int k = llama_tokenize(g_vocab, lead.data(), (int32_t) lead.size(), first, kMaxPathTokens * 2, false, false);
+        if (k <= 0 || n + k + kMaxPhraseTokens >= kContextSize) continue;
+        if (!read_prompt(tokens, nullptr)) break;
+        g_current = -1;  // from here on the model has read more than the prompt
+        const float *logits = feed(first, k, n);
+        int position = n + k;
+        std::string text = start.word;
+        std::string word;  // the word being added; joins `text` once it is known to be whole
+        int words = 1;
+        size_t pause = 0;       // length of `text` at the last place it could well stop
+        size_t weak_pause = 0;  // and at the place it could stop best, if there is no such
+        double weak = kPhraseWeakPause;
+        bool finished = false;  // the sentence came to its end
+        for (int step = 0; logits && step < kMaxPhraseTokens; step++) {
+            llama_token best = 0;
+            for (llama_token id = 1; id < g_vocab_size; id++) if (logits[id] > logits[best]) best = id;
+            const std::string piece = token_piece(best);
+            const bool over = llama_vocab_is_eog(g_vocab, best) || llama_vocab_is_control(g_vocab, best)
+                    || piece.empty() || piece.find('\n') != std::string::npos;
+            if (over || piece[0] == ' ' || std::strchr(".,?!;:", piece[0])) {
+                // What came before is whole now.
+                text += word;
+                word.clear();
+                if (over) { finished = true; break; }
+                if (words > 1) {
+                    const float normalizer = log_sum_exp(logits);
+                    double stop = 0;
+                    for (llama_token id : g_pause_tokens) stop += std::exp((double) (logits[id] - normalizer));
+                    if (stop >= kPhrasePause) pause = text.size();
+                    if (stop >= weak) { weak = stop; weak_pause = text.size(); }
+                }
+                if (piece[0] == ' ') {
+                    if (words >= max_words || text.size() >= kPhraseLength) break;
+                    words++;
+                }
+            }
+            word += piece;
+            const char last = piece[piece.size() - 1];
+            if (last == '.' || last == '?' || last == '!') {
+                text += word;
+                word.clear();
+                finished = true;
+                break;
+            }
+            if (g_phrase_cancel.load() || now_ms() >= deadline) break;
+            logits = feed(&best, 1, position++);
+        }
+        if (!finished && (pause > 0 || weak_pause > 0)) text.resize(pause > 0 ? pause : weak_pause);
+        while (!text.empty() && (text.back() == ',' || text.back() == ';' || text.back() == ':' || text.back() == ' ')) text.pop_back();
+        // One word alone is what the keys offer already.
+        if (text.find(' ') != std::string::npos && std::find(result.begin(), result.end(), text) == result.end()) result.push_back(text);
+    }
+    g_searching.store(false);
+    // The model is left somewhere inside a phrase: the next call restores its snapshot of the prompt.
+    g_current = -1;
     return result;
 }
 

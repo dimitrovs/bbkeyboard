@@ -77,6 +77,13 @@ if(ANDROID)
     if(BBLLAMA_GPU OR BBLLAMA_NPU)
         target_link_options(${BBLLAMA_LIBRARY} PRIVATE -Wl,-Bsymbolic -Wl,--exclude-libs,ALL)
     endif()
+    if(BBLLAMA_NPU)
+        # The code that runs on the neural processor itself (libggml-htp-*.so, one per processor
+        # generation). llama.cpp builds each in a CMake run of its own that nothing depends on.
+        foreach(BBLLAMA_HTP v73 v75 v79 v81 v85)
+            add_dependencies(${BBLLAMA_LIBRARY} htp-${BBLLAMA_HTP})
+        endforeach()
+    endif()
 else()
     # Command-line harness for trying the engine on a development machine.
     add_executable(bbllama_host_test llama_engine.cpp host_test.cpp)

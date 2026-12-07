@@ -44,4 +44,6 @@ final class LlamaNativeGpu {
     static native void nCancel();
 
     static native byte[] nComplete(byte[] context, byte[] language, byte[] prefix, int maxEdits, int limit, int budgetMs);
+
+    static native byte[] nPhrases(byte[] context, byte[] language, byte[] prefix, int count, int maxWords, int budgetMs);
 }

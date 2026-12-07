@@ -40,4 +40,11 @@ std::vector<Candidate> complete(const std::string &context, const std::string &l
                                 const std::string &prefix, int max_edits, int limit, int budget_ms,
                                 Stats *stats);
 
+// Up to `count` ways the text may go on after `context`, each a few words long and each beginning
+// with a different word (one that starts with the letters in `prefix`, if there are any). The
+// likeliest first words are found as by complete(); each is then continued with what the model
+// finds most likely, up to `max_words` words or the end of the sentence.
+std::vector<std::string> phrases(const std::string &context, const std::string &language,
+                                 const std::string &prefix, int count, int max_words, int budget_ms);
+
 }  // namespace bbllama

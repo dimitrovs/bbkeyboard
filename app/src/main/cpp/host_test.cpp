@@ -24,6 +24,15 @@ int main(int argc, char **argv) {
         const size_t b = a == std::string::npos ? a : line.find('|', a + 1);
         const size_t c = b == std::string::npos ? b : line.find('|', b + 1);
         if (c == std::string::npos) continue;
+        if (line.compare(c + 1, std::string::npos, "phrases") == 0) {
+            // language|context|prefix|phrases  lists whole phrases instead of words
+            printf("[%s] + \"%s\"  phrases:\n   ", line.substr(a + 1, b - a - 1).c_str(), line.substr(b + 1, c - b - 1).c_str());
+            for (const auto &phrase : bbllama::phrases(line.substr(a + 1, b - a - 1), line.substr(0, a), line.substr(b + 1, c - b - 1), 4, 5, argc > 3 ? atoi(argv[3]) * 6 : 1500)) {
+                printf(" {%s}", phrase.c_str());
+            }
+            printf("\n");
+            continue;
+        }
         bbllama::Stats stats;
         const auto words = bbllama::complete(line.substr(a + 1, b - a - 1), line.substr(0, a), line.substr(b + 1, c - b - 1),
                                              atoi(line.c_str() + c + 1), 8, argc > 3 ? atoi(argv[3]) : 240, &stats);

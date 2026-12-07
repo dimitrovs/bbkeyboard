@@ -83,4 +83,19 @@ JNIEXPORT jbyteArray JNICALL BBLLAMA_JNI(nComplete)(JNIEnv *env, jclass, jbyteAr
     return to_bytes(env, lines);
 }
 
+// One phrase per line, see bbllama::phrases(). Null if the processor that runs the model failed.
+JNIEXPORT jbyteArray JNICALL BBLLAMA_JNI(nPhrases)(JNIEnv *env, jclass, jbyteArray context, jbyteArray language, jbyteArray prefix,
+                                                    jint count, jint max_words, jint budget_ms) {
+    std::string lines;
+    try {
+        for (const std::string &phrase : bbllama::phrases(to_string(env, context), to_string(env, language), to_string(env, prefix), count, max_words, budget_ms)) {
+            lines += phrase;
+            lines += '\n';
+        }
+    } catch (const std::exception &) {
+        return nullptr;
+    }
+    return to_bytes(env, lines);
+}
+
 }  // extern "C"
