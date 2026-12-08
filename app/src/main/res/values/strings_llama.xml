@@ -4,7 +4,7 @@
     <string name="llama_category">Prediction engine</string>
     <string name="llama_engine_title">Engine</string>
     <string name="llama_engine_nuance">Nuance XT9</string>
-    <string name="llama_engine_llama">llama.cpp language model (experimental, no auto-correction, no typing by swiping)</string>
+    <string name="llama_engine_llama">llama.cpp language model (experimental, no auto-correction)</string>
     <string name="llama_unavailable">The llama.cpp engine is not available on this device.</string>
     <string name="llama_model_title">Language model</string>
     <string name="llama_model_none">Not downloaded. Nuance XT9 is used until a model is installed. Tap to download.</string>
@@ -33,7 +33,6 @@
     <string name="llama_model_url_title">Model address</string>
     <string name="llama_model_url_message">Address of a model in GGUF format, or of its Hugging Face page. It must start with https://. Leave empty for the default model.</string>
     <string name="llama_model_url_invalid">The address must start with https://</string>
-    <string name="llama_swipe_unavailable">Not available with the llama.cpp prediction engine.</string>
     <string-array name="llama_engine_entries">
         <item>@string/llama_engine_nuance</item>
         <item>@string/llama_engine_llama</item>

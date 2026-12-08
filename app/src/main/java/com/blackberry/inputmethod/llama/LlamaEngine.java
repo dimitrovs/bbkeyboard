@@ -31,9 +31,9 @@ import java.util.concurrent.Executors;
  * languages, the personal word list, Chinese, Japanese and Korean input) stays with XT9. For
  * prediction this engine asks nothing of XT9.
  *
- * Not supported: typing by swiping (a language model predicts from words, not from a path over the
- * keys; the touch calls are ignored and the setting is switched off while this engine is chosen),
- * learning new words, and correcting typing errors: only words that begin with the typed letters
+ * Typing by swiping goes through the touch calls and {@link #setBatchMode}: see {@link #swipeList}.
+ *
+ * Not supported: learning new words, and correcting typing errors: only words that begin with the typed letters
  * are offered, and a finished word is never replaced. (Auto-correction with XT9 is unaffected.)
  */
 public final class LlamaEngine {
@@ -63,6 +63,11 @@ public final class LlamaEngine {
     // character with every word typed, which would make the model read all of it again each time.
     private String mAnchoredContext = "";
     private ArrayList<WordInfo> mList = new ArrayList<>();
+    // The swipe being made or just made: touch points as x0, y0, x1, y1, ... of one finger.
+    private float[] mStroke = new float[256];
+    private int mStrokeLength;
+    private long mStrokePointer = -1;
+    private boolean mBatch;  // the keyboard reads the current word as a swipe
 
     private Context mAppContext;
     private SharedPreferences mPrefs;
@@ -300,22 +305,23 @@ public final class LlamaEngine {
     public int buildSelectionList() {
         String typed;
         String context;
+        float[] stroke = null;
         synchronized (this.mLock) {
             typed = this.mTyped.toString();
             context = anchorContext(this.mContext);
+            if (this.mBatch && this.mStrokeLength >= 4) {
+                stroke = java.util.Arrays.copyOf(this.mStroke, this.mStrokeLength);
+            }
         }
         long started = System.currentTimeMillis();
         ArrayList<WordInfo> list = new ArrayList<>();
-        if (typed.length() > 0) {
-            list.add(newWord(typed, typed, 0));
-        }
-        if (typed.codePointCount(0, typed.length()) <= MAX_WORD_CHARS) {
-            Locale locale = currentLocale();
-            String language = locale == null ? "" : locale.getDisplayLanguage(Locale.ENGLISH);
-            if (language.isEmpty()) {
-                language = "English";
+        if (stroke != null) {
+            list = swipeList(context, stroke);
+        } else if (typed.codePointCount(0, typed.length()) <= MAX_WORD_CHARS) {
+            if (typed.length() > 0) {
+                list.add(newWord(typed, typed, 0));
             }
-            byte[] answer = LlamaNative.complete(context.getBytes(StandardCharsets.UTF_8), language.getBytes(StandardCharsets.UTF_8),
+            byte[] answer = LlamaNative.complete(context.getBytes(StandardCharsets.UTF_8), languageName().getBytes(StandardCharsets.UTF_8),
                     typed.getBytes(StandardCharsets.UTF_8), LIST_LIMIT);
             for (String line : answer == null ? new String[0] : new String(answer, StandardCharsets.UTF_8).split("\n")) {
                 int tab = line.indexOf('\t');
@@ -338,8 +344,8 @@ public final class LlamaEngine {
         this.mTimedLists++;
         // Timing only, never the text. Enable with: adb shell setprop log.tag.LlamaEngine DEBUG
         if (Log.isLoggable(TAG, Log.DEBUG)) {
-            Log.d(TAG, "list of " + list.size() + " for " + typed.length() + " letters after " + context.length() + " characters in "
-                    + elapsed + " ms");
+            Log.d(TAG, "list of " + list.size() + " for " + (stroke != null ? "a swipe of " + stroke.length / 2 + " points" : typed.length() + " letters")
+                    + " after " + context.length() + " characters in " + elapsed + " ms");
         }
         return 0;
     }
@@ -364,6 +370,145 @@ public final class LlamaEngine {
     /** XT9 keeps part of a Chinese word here; this engine has no such thing. */
     public String getInlineWord() {
         return "";
+    }
+
+    // ---- swiping ----
+
+    /**
+     * Not one of XT9's calls: where the letter keys of the keyboard on screen are, for reading
+     * swipes. The correction is what the keyboard adds to a touch point to get keyboard
+     * coordinates (KeyDetector).
+     */
+    public static void setKeyboard(com.blackberry.inputmethod.keyboard.Keyboard keyboard, float correctionX, float correctionY) {
+        if (keyboard == null || !LlamaNative.isAvailable()) {
+            return;
+        }
+        ArrayList<Integer> letters = new ArrayList<>();
+        ArrayList<Float> centres = new ArrayList<>();
+        ArrayList<Integer> widths = new ArrayList<>();
+        for (com.blackberry.inputmethod.keyboard.Key key : keyboard.getSortedKeys()) {
+            int code = key.m6232c();  // the character the key types
+            if (code <= 0 || !Character.isLetter(code)) {
+                continue;
+            }
+            letters.add(code);
+            centres.add(key.mo6216ab() + key.m6204Z() / 2f - correctionX);
+            centres.add(key.mo6217ac() + key.m6215aa() / 2f - correctionY);
+            widths.add(key.m6204Z());
+        }
+        int[] codes = new int[letters.size()];
+        float[] points = new float[centres.size()];
+        for (int i = 0; i < codes.length; i++) {
+            codes[i] = letters.get(i);
+        }
+        for (int i = 0; i < points.length; i++) {
+            points[i] = centres.get(i);
+        }
+        java.util.Collections.sort(widths);
+        synchronized (sLayoutLock) {
+            sLayoutLetters = codes;
+            sLayoutCentres = points;
+            sLayoutKeyWidth = widths.isEmpty() ? 0 : widths.get(widths.size() / 2);
+            sLayoutChanged = true;
+        }
+    }
+
+    // The layout waiting to reach the native side; handed over on the suggestion thread, since
+    // the native side can be busy with the model for a while and the UI thread must not wait.
+    private static final Object sLayoutLock = new Object();
+    private static int[] sLayoutLetters;
+    private static float[] sLayoutCentres;
+    private static float sLayoutKeyWidth;
+    private static boolean sLayoutChanged;
+
+    private static void pushLayout() {
+        int[] letters;
+        float[] centres;
+        float width;
+        synchronized (sLayoutLock) {
+            if (!sLayoutChanged) {
+                return;
+            }
+            sLayoutChanged = false;
+            letters = sLayoutLetters;
+            centres = sLayoutCentres;
+            width = sLayoutKeyWidth;
+        }
+        LlamaNative.setKeys(letters, centres, width);
+    }
+
+    /** A finger touched the keyboard: a tap or the start of a swipe. */
+    public boolean touchStart(long pointer, float x, float y) {
+        synchronized (this.mLock) {
+            this.mStrokePointer = pointer;
+            this.mStrokeLength = 0;
+            addPoint(x, y);
+        }
+        return true;
+    }
+
+    public boolean touchMove(long pointer, float x, float y) {
+        synchronized (this.mLock) {
+            if (pointer == this.mStrokePointer) {
+                addPoint(x, y);
+            }
+        }
+        return true;
+    }
+
+    public boolean touchEnd(long pointer, float x, float y) {
+        return touchMove(pointer, x, y);
+    }
+
+    public boolean touchCancel(long pointer) {
+        synchronized (this.mLock) {
+            if (pointer == this.mStrokePointer) {
+                this.mStrokeLength = 0;
+            }
+        }
+        return true;
+    }
+
+    private void addPoint(float x, float y) {
+        if (this.mStrokeLength + 2 > this.mStroke.length) {
+            if (this.mStroke.length >= 4096) {
+                return;  // a very long swipe: the rest is not needed to tell the word
+            }
+            this.mStroke = java.util.Arrays.copyOf(this.mStroke, this.mStroke.length * 2);
+        }
+        this.mStroke[this.mStrokeLength++] = x;
+        this.mStroke[this.mStrokeLength++] = y;
+    }
+
+    /** Not one of XT9's calls: whether the keyboard reads the current word as a swipe. */
+    public void setBatchMode(boolean batch) {
+        synchronized (this.mLock) {
+            this.mBatch = batch;
+        }
+    }
+
+    /**
+     * The words the swipe means, best first; the keyboard enters the first. From the same one run
+     * of the model as the next-word predictions for this text, so a swipe costs a few milliseconds.
+     */
+    private ArrayList<WordInfo> swipeList(String context, float[] points) {
+        ArrayList<WordInfo> list = new ArrayList<>();
+        pushLayout();
+        byte[] answer = LlamaNative.swipe(context.getBytes(StandardCharsets.UTF_8), languageName().getBytes(StandardCharsets.UTF_8), points, LIST_LIMIT);
+        for (String line : answer == null ? new String[0] : new String(answer, StandardCharsets.UTF_8).split("\n")) {
+            int tab = line.indexOf('\t');
+            String word = tab < 0 ? line : line.substring(0, tab);
+            if (!word.isEmpty() && !contains(list, word)) {
+                list.add(newWord(word, "", list.size()));
+            }
+        }
+        return list;
+    }
+
+    private static String languageName() {
+        Locale locale = currentLocale();
+        String language = locale == null ? "" : locale.getDisplayLanguage(Locale.ENGLISH);
+        return language.isEmpty() ? "English" : language;
     }
 
     // ---- helpers ----

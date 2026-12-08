@@ -33,4 +33,19 @@ bool is_loaded();
 std::vector<Candidate> complete(const std::string &context, const std::string &language,
                                 const std::string &prefix, int limit, Stats *stats);
 
+// Where the letter keys are, for swipe(): each key's letter and centre, in the coordinates the
+// touch points come in, and the width of a key. Keys without a letter are ignored.
+struct KeyPosition {
+    char32_t letter;
+    float x;
+    float y;
+};
+void set_keys(const std::vector<KeyPosition> &keys, float key_width);
+
+// The words a swipe over the keys most likely means, best first, at most `limit`: words whose keys
+// the swipe passes, weighed by how likely the model finds them after `context` (the same one run
+// of the model as complete() for that context). `xs`, `ys` are the touch points in order.
+std::vector<Candidate> swipe(const std::string &context, const std::string &language, const std::vector<float> &xs,
+                             const std::vector<float> &ys, int limit, Stats *stats);
+
 }  // namespace bbllama

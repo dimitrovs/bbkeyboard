@@ -65,20 +65,6 @@ public final class LlamaSettings {
         }
     }
 
-    /** For the swipe settings screen: its switches do nothing while the llama.cpp engine is chosen. */
-    public static void disableSwipeSwitches(PreferenceFragment fragment, String... keys) {
-        if (!LlamaModel.isLlamaSelected(fragment.getPreferenceManager().getSharedPreferences())) {
-            return;
-        }
-        for (String key : keys) {
-            Preference preference = fragment.findPreference(key);
-            if (preference != null) {
-                preference.setEnabled(false);
-                preference.setSummary(R.string.llama_swipe_unavailable);
-            }
-        }
-    }
-
     private SharedPreferences prefs() {
         return this.mFragment.getPreferenceManager().getSharedPreferences();
     }
@@ -101,8 +87,7 @@ public final class LlamaSettings {
         this.mEngine.setSummary(available ? this.mEngine.getEntry() : activity.getString(R.string.llama_unavailable));
         this.mModel.setEnabled(available && selected);
         this.mUrl.setEnabled(available && selected && !downloader.isRunning());
-        // "Predictions on the keys" is only offered while typing by swiping is off, which it is
-        // with the llama.cpp engine.
+        // "Predictions on the keys" is only offered while typing by swiping is off.
         Preference onKeyPredictions = this.mFragment.findPreference("on_key_predictions");
         if (onKeyPredictions != null) {
             onKeyPredictions.setEnabled(!Settings.m5009d(prefs(), activity.getResources()));

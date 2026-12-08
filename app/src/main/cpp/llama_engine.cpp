@@ -38,6 +38,14 @@ constexpr float kScoreWindow = 6.0f;   // candidates this much below the best on
 // if they go on with a letter that no word offered so far goes on with.
 constexpr float kWideWindow = 10.0f;
 constexpr int kExtraWords = 4;
+// Swiping. A word is considered only if the swipe starts and ends within kSwipeReach key widths of
+// its first and last key. Its score is the model's (natural log of its probability) minus
+// kSwipeShape times the mean square distance, in key widths, between the swipe and the line
+// through the word's keys. Both were tuned on simulated swipes of 30 sentences (2026-12-07): about
+// 96% of words right in everyday sentences, 73% in sentences with unexpected words, which a
+// larger kSwipeShape helps and everyday words suffer from.
+constexpr float kSwipeReach = 1.5f;
+constexpr float kSwipeShape = 5.0f;
 
 enum : uint8_t {
     kWord = 1,        // can start or continue a word
@@ -382,6 +390,74 @@ void close_model() {
     std::vector<char32_t>().swap(g_keys);
 }
 
+// The one run of the model for the text before the word: "English text:\n" followed by that
+// text. A word token carries its leading space, so trailing spaces are left out of the prompt and
+// asked of the first token instead (`root_space`). Returns what the model expects next, or null.
+// Nothing is run if the same text was read before (the same word, a letter more). Call with
+// g_mutex held.
+const std::vector<float> *read_text(const std::string &context, const std::string &language, bool &root_space, Stats *stats) {
+    if (!g_ctx) return nullptr;
+    const double started = now_ms();
+    std::string prompt = language + " text:\n" + context;
+    size_t end = prompt.size();
+    while (end > 0 && (prompt[end - 1] == ' ' || prompt[end - 1] == '\t')) end--;
+    root_space = end < prompt.size();
+    prompt.resize(end);
+    std::vector<llama_token> tokens((size_t) kMaxPromptTokens);
+    const int n = llama_tokenize(g_vocab, prompt.data(), (int32_t) prompt.size(), tokens.data(), kMaxPromptTokens, true, false);
+    if (n <= 0) return nullptr;  // empty, or longer than the model is given room for
+    tokens.resize((size_t) n);
+    if (stats) stats->context_tokens = n;
+    if (!read_prompt(tokens, stats)) return nullptr;
+    if (stats) stats->context_ms = now_ms() - started;
+    return &g_checkpoints[g_current].log_probs;
+}
+
+// Whether a token can be offered as a word at the start of the text to come.
+bool starts_word(const Token &token, bool root_space) {
+    return (token.flags & kWord) && !(token.flags & kApostrophe) && ((token.flags & kSpace) != 0) == root_space;
+}
+
+// ---- swiping ----
+
+struct KeyCenter {
+    char32_t letter;  // folded, as in g_keys
+    float x, y;
+};
+std::vector<KeyCenter> g_layout;
+float g_key_width = 0;
+
+constexpr int kSwipePoints = 32;  // both paths are compared at this many evenly spaced points
+
+// `count` points evenly spaced along the line through `xs`, `ys` (n points), into out_x, out_y.
+void resample(const float *xs, const float *ys, int n, float *out_x, float *out_y) {
+    float length = 0;
+    for (int i = 1; i < n; i++) length += std::hypot(xs[i] - xs[i - 1], ys[i] - ys[i - 1]);
+    if (n == 1 || length <= 0) {
+        for (int k = 0; k < kSwipePoints; k++) { out_x[k] = xs[0]; out_y[k] = ys[0]; }
+        return;
+    }
+    const float step = length / (kSwipePoints - 1);
+    int segment = 1;
+    float before = 0;  // length of the line up to the start of `segment`
+    for (int k = 0; k < kSwipePoints; k++) {
+        const float at = std::min(step * (float) k, length);
+        while (segment < n - 1 && before + std::hypot(xs[segment] - xs[segment - 1], ys[segment] - ys[segment - 1]) < at) {
+            before += std::hypot(xs[segment] - xs[segment - 1], ys[segment] - ys[segment - 1]);
+            segment++;
+        }
+        const float piece = std::hypot(xs[segment] - xs[segment - 1], ys[segment] - ys[segment - 1]);
+        const float t = piece > 0 ? std::min(1.0f, (at - before) / piece) : 0;
+        out_x[k] = xs[segment - 1] + t * (xs[segment] - xs[segment - 1]);
+        out_y[k] = ys[segment - 1] + t * (ys[segment] - ys[segment - 1]);
+    }
+}
+
+const KeyCenter *key_of(char32_t letter) {
+    for (const KeyCenter &key : g_layout) if (key.letter == letter) return &key;
+    return nullptr;
+}
+
 }  // namespace
 
 bool load(const std::string &path, int threads, std::string &error) {
@@ -444,27 +520,11 @@ std::vector<Candidate> complete(const std::string &context, const std::string &l
                                 const std::string &prefix, int limit, Stats *stats) {
     std::vector<Candidate> result;
     std::lock_guard<std::mutex> lock(g_mutex);
-    if (!g_ctx) return result;
-    const double started = now_ms();
-
-    // "English text:\n" followed by the text before the word. A word token carries its leading
-    // space, so trailing spaces are left out of the prompt and asked of the first token instead.
-    std::string prompt = language + " text:\n" + context;
-    size_t end = prompt.size();
-    while (end > 0 && (prompt[end - 1] == ' ' || prompt[end - 1] == '\t')) end--;
-    const bool root_space = end < prompt.size();
-    prompt.resize(end);
-
-    std::vector<llama_token> tokens((size_t) kMaxPromptTokens);
-    const int n = llama_tokenize(g_vocab, prompt.data(), (int32_t) prompt.size(), tokens.data(), kMaxPromptTokens, true, false);
-    if (n <= 0) return result;  // empty, or longer than the model is given room for
-    tokens.resize((size_t) n);
-    if (stats) stats->context_tokens = n;
-    // The one run of the model, unless this prompt was read before (the same word, a letter more).
-    if (!read_prompt(tokens, stats)) return result;
-    const std::vector<float> &scores = g_checkpoints[g_current].log_probs;
+    bool root_space = false;
+    const std::vector<float> *answer = read_text(context, language, root_space, stats);
+    if (!answer) return result;
+    const std::vector<float> &scores = *answer;
     const double filtering = now_ms();
-    if (stats) stats->context_ms = filtering - started;
 
     std::u32string typed_chars;
     if (!decode_utf8(prefix, typed_chars)) return result;
@@ -483,8 +543,7 @@ std::vector<Candidate> complete(const std::string &context, const std::string &l
     float best = -INFINITY;
     for (llama_token id = 0; id < g_vocab_size; id++) {
         const Token &token = g_tokens[(size_t) id];
-        if (!(token.flags & kWord) || (token.flags & kApostrophe) || ((token.flags & kSpace) != 0) != root_space) continue;
-        if (token.key_len <= typed.size()) continue;
+        if (!starts_word(token, root_space) || token.key_len <= typed.size()) continue;
         if (token.key_len == 1 && token.text_len == 1) {
             const char c = g_text[token.text];
             if (c >= 'A' && c <= 'Z' && c != 'I' && c != 'A') continue;
@@ -522,6 +581,83 @@ std::vector<Candidate> complete(const std::string &context, const std::string &l
         result.push_back(Candidate{std::string(g_text.data() + token.text, token.text_len), scores[(size_t) id]});
     }
     if (stats) stats->filter_ms = now_ms() - filtering;
+    return result;
+}
+
+void set_keys(const std::vector<KeyPosition> &keys, float key_width) {
+    std::lock_guard<std::mutex> lock(g_mutex);
+    g_layout.clear();
+    for (const KeyPosition &key : keys) {
+        const char32_t letter = fold(key.letter);
+        if (is_letter(letter) && !key_of(letter)) g_layout.push_back(KeyCenter{letter, key.x, key.y});
+    }
+    g_key_width = key_width;
+}
+
+std::vector<Candidate> swipe(const std::string &context, const std::string &language, const std::vector<float> &xs,
+                             const std::vector<float> &ys, int limit, Stats *stats) {
+    std::vector<Candidate> result;
+    std::lock_guard<std::mutex> lock(g_mutex);
+    const int n = (int) std::min(xs.size(), ys.size());
+    if (n < 2 || g_layout.empty() || g_key_width <= 0) return result;
+    bool root_space = false;
+    const std::vector<float> *answer = read_text(context, language, root_space, stats);
+    if (!answer) return result;
+    const std::vector<float> &scores = *answer;
+    const double matching = now_ms();
+
+    float swipe_x[kSwipePoints], swipe_y[kSwipePoints];
+    resample(xs.data(), ys.data(), n, swipe_x, swipe_y);
+    const float start_x = xs[0], start_y = ys[0], end_x = xs[(size_t) n - 1], end_y = ys[(size_t) n - 1];
+    const float reach = kSwipeReach * g_key_width;
+
+    struct Match {
+        llama_token id;
+        float score;
+    };
+    std::vector<Match> matches;
+    float path_x[kMaxKey], path_y[kMaxKey], word_x[kSwipePoints], word_y[kSwipePoints];
+    for (llama_token id = 0; id < g_vocab_size; id++) {
+        const Token &token = g_tokens[(size_t) id];
+        if (!starts_word(token, root_space) || token.key_len < 2) continue;
+        const char32_t *letters = g_keys.data() + token.key;
+        // Quick test first: the swipe starts near the word's first key and ends near its last.
+        const KeyCenter *first = key_of(letters[0]);
+        const KeyCenter *last = key_of(letters[token.key_len - 1]);
+        if (!first || !last || std::hypot(first->x - start_x, first->y - start_y) > reach || std::hypot(last->x - end_x, last->y - end_y) > reach) continue;
+        // The line the word draws: through the centres of its keys, a doubled letter once.
+        int points = 0;
+        bool on_keyboard = true;
+        for (int i = 0; i < token.key_len && on_keyboard; i++) {
+            const KeyCenter *key = key_of(letters[i]);
+            if (!key) { on_keyboard = false; break; }
+            if (points > 0 && path_x[points - 1] == key->x && path_y[points - 1] == key->y) continue;
+            path_x[points] = key->x;
+            path_y[points] = key->y;
+            points++;
+        }
+        if (!on_keyboard) continue;
+        resample(path_x, path_y, points, word_x, word_y);
+        // How far the swipe strays from that line, in key widths (mean square over the points).
+        float spread = 0;
+        for (int k = 0; k < kSwipePoints; k++) {
+            const float dx = (swipe_x[k] - word_x[k]) / g_key_width, dy = (swipe_y[k] - word_y[k]) / g_key_width;
+            spread += dx * dx + dy * dy;
+        }
+        spread /= kSwipePoints;
+        matches.push_back(Match{id, scores[(size_t) id] - kSwipeShape * spread});
+    }
+    std::sort(matches.begin(), matches.end(), [](const Match &a, const Match &b) { return a.score > b.score; });
+    std::vector<std::u32string> keys;
+    for (const Match &match : matches) {
+        if ((int) result.size() >= limit) break;
+        const Token &token = g_tokens[(size_t) match.id];
+        std::u32string key(g_keys.data() + token.key, token.key_len);
+        if (std::find(keys.begin(), keys.end(), key) != keys.end()) continue;  // "The" and "the"
+        keys.push_back(key);
+        result.push_back(Candidate{std::string(g_text.data() + token.text, token.text_len), match.score});
+    }
+    if (stats) stats->filter_ms = now_ms() - matching;
     return result;
 }
 

@@ -64,9 +64,13 @@ What to expect from the language model engine:
   fixed, and an unusual word or name ("stork", "Anja") is never changed. Auto-correction with Nuance
   XT9 is unaffected.
 - It runs on the CPU only.
-- It answers the same calls as XT9 for typing by tapping. **Typing by swiping is not available** with
-  it (the setting is switched off while it is chosen), it does not learn new words, and Chinese,
-  Japanese and Korean stay with XT9.
+- It answers the same calls as XT9. **Typing by swiping** works without XT9: the swipe is compared
+  with the line through the keys of each word the model's one run allows, and the best mix of shape
+  and likelihood is entered. It is limited to single-token words, like the suggestions above, and a
+  word the model finds unlikely needs a cleaner swipe. On simulated swipes about 96% of words in
+  everyday sentences came out right, 73% in sentences of unexpected words; a swipe costs a few
+  milliseconds more than the model run. It does not learn new words, and Chinese, Japanese and Korean
+  stay with XT9.
 - Each new word runs the model once on four CPU cores: 10–30 ms on an Apple M3, measured; expect
   several times that on a phone. Letters typed within a word cost about 1 ms. The keyboard uses about
   200 MB of memory more, plus the model file.
@@ -143,7 +147,7 @@ What this shows, plainly:
   ![Quick phrases panel, llama.cpp](docs/comparison/panel-llama.png)
 - **Cost: XT9 is far cheaper.** XT9 answers at once; the model needs a 530 MB
   download, about 200 MB more memory and about 120 ms of four CPU cores per key press (emulator on an
-  Apple M3), and it offers no typing by swiping.
+  Apple M3), and at the time it offered no typing by swiping.
 
 In short: choose the language model for suggestions that follow the meaning of the text; keep XT9
 if fixing misspellings matters (the language model engine no longer corrects at all). Twenty sentences are a

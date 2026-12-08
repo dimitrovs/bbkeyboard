@@ -1,6 +1,5 @@
 package com.blackberry.inputmethod.core.settings;
 
-import com.blackberry.inputmethod.llama.LlamaModel;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
@@ -201,18 +200,11 @@ public final class Settings implements SharedPreferences.OnSharedPreferenceChang
 
     /* JADX INFO: renamed from: d */
     public static boolean m5009d(SharedPreferences sharedPreferences, Resources resources) {
-        // Not in the original app: the language model engine cannot read swipes.
-        if (LlamaModel.isLlamaSelected(sharedPreferences)) {
-            return false;
-        }
         return sharedPreferences.getBoolean("type_by_swiping_vkb", resources.getBoolean(R.bool.config_vkb_type_by_swiping_enabled_by_build_config));
     }
 
     /* JADX INFO: renamed from: e */
     public static boolean m5014e(SharedPreferences sharedPreferences, Resources resources) {
-        if (LlamaModel.isLlamaSelected(sharedPreferences)) {
-            return false;
-        }
         return sharedPreferences.getBoolean("type_by_swiping_ckb", resources.getBoolean(R.bool.config_ckb_type_by_swiping_enabled_by_build_config));
     }
 

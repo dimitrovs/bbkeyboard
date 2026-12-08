@@ -353,6 +353,8 @@ public final class MainKeyboardView extends KeyboardView implements C0950a.a, Ti
         this.mKeyTimerHandler.m7112d();
         super.setKeyboard(keyboard);
         this.mKeyDetector.setKeyboard(keyboard, -getPaddingLeft(), (-getPaddingTop()) + getVerticalCorrection());
+        // Not in the original app: where the keys are, for reading swipes with the llama.cpp engine.
+        com.blackberry.inputmethod.llama.LlamaEngine.setKeyboard(keyboard, -getPaddingLeft(), (-getPaddingTop()) + getVerticalCorrection());
         PointerTracker.setKeyDetector(this.mKeyDetector);
         if (keyboard != null) {
             this.f5037V.m7365d(keyboard.mId.m6714f());

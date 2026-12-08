@@ -47,7 +47,21 @@ final class LlamaNative {
         return nComplete(context, language, prefix, limit);
     }
 
+    /** Where the letter keys are: letters[i] is centred at (centres[2i], centres[2i+1]). */
+    static void setKeys(int[] letters, float[] centres, float keyWidth) {
+        nSetKeys(letters, centres, keyWidth);
+    }
+
+    /** The words a swipe through {@code points} (x0, y0, x1, y1, ...) means, as {@link #complete}. */
+    static byte[] swipe(byte[] context, byte[] language, float[] points, int limit) {
+        return nSwipe(context, language, points, limit);
+    }
+
     private static native byte[] nLoad(byte[] path, int threads);
+
+    private static native void nSetKeys(int[] letters, float[] centres, float keyWidth);
+
+    private static native byte[] nSwipe(byte[] context, byte[] language, float[] points, int limit);
 
     private static native void nUnload();
 

@@ -434,6 +434,13 @@ public class NuanceSDK {
         }
     }
 
+    /** Not in the original app: whether the word is being swiped. XT9 tells from the touch calls. */
+    public void setBatchMode(boolean z) {
+        if (this.mLlama.isActive()) {
+            this.mLlama.setBatchMode(z);
+        }
+    }
+
     public boolean setSymbols(String str) {
         boolean symbols;
         synchronized (sMutex) {
@@ -688,7 +695,7 @@ public class NuanceSDK {
 
     public boolean touchStart(long j, float f, float f2, long j2) {
         if (this.mLlama.isActive()) {
-            return false;
+            return this.mLlama.touchStart(j, f, f2);
         }
         boolean z;
         synchronized (sMutex) {
@@ -699,7 +706,7 @@ public class NuanceSDK {
 
     public boolean touchMove(long j, float f, float f2, long j2) {
         if (this.mLlama.isActive()) {
-            return false;
+            return this.mLlama.touchMove(j, f, f2);
         }
         boolean z;
         synchronized (sMutex) {
@@ -710,7 +717,7 @@ public class NuanceSDK {
 
     public boolean touchEnd(long j, float f, float f2, long j2) {
         if (this.mLlama.isActive()) {
-            return false;
+            return this.mLlama.touchEnd(j, f, f2);
         }
         boolean z;
         synchronized (sMutex) {
@@ -720,6 +727,9 @@ public class NuanceSDK {
     }
 
     public boolean touchCancel(long j) {
+        if (this.mLlama.isActive()) {
+            return this.mLlama.touchCancel(j);
+        }
         boolean z;
         synchronized (sMutex) {
             z = touchCancel(this.mNativeHandle, j);

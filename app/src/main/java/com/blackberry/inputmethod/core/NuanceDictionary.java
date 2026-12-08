@@ -78,6 +78,7 @@ public class NuanceDictionary extends Dictionary {
         m4864a(prevWordsInfo, strM4360m);
         ArrayList<SuggestedWords.SuggestedWordInfo> arrayList = new ArrayList<>();
         this.f3806h.syncComposingWord(strM4360m);
+        this.f3806h.setBatchMode(wordComposer.getIsBatchMode());
         int iBuildSelectionList = this.f3806h.buildSelectionList();
         int selectionListSize = this.f3806h.getSelectionListSize();
         PunctuationSuggestions punctuationSuggestionsM4870d = m4870d();
