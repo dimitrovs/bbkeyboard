@@ -5,7 +5,6 @@ import com.blackberry.inputmethod.core.BlackBerryIME;
 import com.blackberry.inputmethod.core.settings.Settings;
 import com.blackberry.inputmethod.core.settings.SettingsValues;
 import com.blackberry.inputmethod.core.utils.StringUtils;
-import com.blackberry.inputmethod.llama.LlamaEngine;
 import com.blackberry.keyboard.R;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,43 +21,6 @@ public class C1081c implements QuickPhrasesView.InterfaceC1078a {
 
     /* JADX INFO: renamed from: c */
     private QuickPhrasesView f6425c;
-
-    // Not in the original app: with the llama.cpp engine the panel also offers phrases that
-    // continue the text before the cursor. See onSlideStarted.
-    private int mModelRequest;
-
-    /**
-     * Not in the original app. Called when the keyboard starts to slide aside. With the llama.cpp
-     * prediction engine in use, asks it for phrases that could come next and puts them above the
-     * user's own quick phrases as soon as they are there; until then a row of dots holds the place.
-     */
-    public void onSlideStarted() {
-        final QuickPhrasesView view = this.f6425c;
-        if (view == null) {
-            return;
-        }
-        final int request = ++this.mModelRequest;
-        final List<C1080b.c> own = m7561b(this.f6424b.getCurrent());
-        boolean asked = LlamaEngine.getInstance().suggestPhrases(phrases -> view.post(() -> {
-            if (request != this.mModelRequest || view != this.f6425c) {
-                return;
-            }
-            List<C1080b.c> list = new ArrayList<>();
-            for (String[] phrase : phrases) {
-                list.add(new C1080b.c(phrase[0], phrase[1]));
-            }
-            list.addAll(own);
-            view.setQuickPhrases(list);
-        }));
-        if (asked) {
-            List<C1080b.c> list = new ArrayList<>();
-            list.add(new C1080b.c("\u2026", null));
-            list.addAll(own);
-            view.setQuickPhrases(list);
-        } else {
-            view.setQuickPhrases(own);
-        }
-    }
 
     public C1081c(BlackBerryIME blackBerryIME, Settings settings) {
         this.f6423a = blackBerryIME;
@@ -103,9 +65,6 @@ public class C1081c implements QuickPhrasesView.InterfaceC1078a {
     public void m7567b(CharSequence charSequence, Context context) {
         List<C1080b.c> listM7561b = m7561b(this.f6424b.getCurrent());
         for (C1080b.c cVar : listM7561b) {
-            if (cVar.f6422b == null) {
-                continue;
-            }
             String strTrim = cVar.f6422b.trim();
             if (strTrim.equals(charSequence.toString().trim())) {
                 boolean z = true;

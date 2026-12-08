@@ -99,15 +99,5 @@
             android:key="pref_llama_model_url"
             android:dialogMessage="@string/llama_model_url_message"
             android:inputType="textUri"/>
-        <ListPreference
-            android:persistent="true"
-            android:title="@string/llama_processor_title"
-            android:key="pref_llama_processor"
-            android:defaultValue="cpu"/>
-        <com.blackberry.inputmethod.core.settings.SeekBarDialogPreference
-            android:title="@string/llama_correction_title"
-            android:key="pref_llama_correction_level"
-            latin:maxValue="8"
-            latin:stepValue="4"/>
     </PreferenceCategory>
 </PreferenceScreen>

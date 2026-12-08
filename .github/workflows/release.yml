@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: true   # third_party: llama.cpp and the Khronos headers its Vulkan back end needs
+          submodules: true   # third_party/llama.cpp
 
       - uses: actions/setup-java@v4
         with:

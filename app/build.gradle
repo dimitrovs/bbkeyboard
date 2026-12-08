@@ -90,11 +90,7 @@ android {
     }
 
     packaging {
-        jniLibs {
-            useLegacyPackaging true
-            // Code for the Snapdragon neural processor, not for the phone's CPU: packed as it is.
-            keepDebugSymbols += '**/libggml-htp-*.so'
-        }
+        jniLibs { useLegacyPackaging true }
     }
 
     lint {
@@ -104,12 +100,6 @@ android {
 }
 
 dependencies {
-    // Not in the original app: libbbllama_gpu.so and libbbllama_npu.so, the builds of the
-    // llama.cpp engine for graphics processors and for the Snapdragon neural processor. See
-    // llamagpu/build.gradle and llamanpu/build.gradle.
-    implementation project(':llamagpu')
-    implementation project(':llamanpu')
-
     // Same libraries and versions the original APK was built with
     implementation 'com.android.support:appcompat-v7:28.0.0'
     implementation 'com.android.support:design:28.0.0'

@@ -4,7 +4,7 @@
     <string name="llama_category">Prediction engine</string>
     <string name="llama_engine_title">Engine</string>
     <string name="llama_engine_nuance">Nuance XT9</string>
-    <string name="llama_engine_llama">llama.cpp language model (experimental, no typing by swiping)</string>
+    <string name="llama_engine_llama">llama.cpp language model (experimental, no auto-correction, no typing by swiping)</string>
     <string name="llama_unavailable">The llama.cpp engine is not available on this device.</string>
     <string name="llama_model_title">Language model</string>
     <string name="llama_model_none">Not downloaded. Nuance XT9 is used until a model is installed. Tap to download.</string>
@@ -15,7 +15,6 @@
     <string name="llama_model_failed">Download failed: %1$s. Tap to try again.</string>
     <string name="llama_model_installed">%1$s (%2$s). %3$s</string>
     <string name="llama_status_ready">In use, on the CPU.</string>
-    <string name="llama_status_ready_gpu">In use, on %1$s.</string>
     <string name="llama_status_speed">A list of predictions takes about %1$d ms.</string>
     <string name="llama_status_loading">Loading…</string>
     <string name="llama_status_off">Not in use.</string>
@@ -34,18 +33,6 @@
     <string name="llama_model_url_title">Model address</string>
     <string name="llama_model_url_message">Address of a model in GGUF format, or of its Hugging Face page. It must start with https://. Leave empty for the default model.</string>
     <string name="llama_model_url_invalid">The address must start with https://</string>
-    <string name="llama_correction_title">Correction strength</string>
-    <string name="llama_correction_cautious">%1$d – Cautious: only clear typing errors are corrected</string>
-    <string name="llama_correction_balanced">%1$d – Balanced: unusual words and names are kept, some misspellings too</string>
-    <string name="llama_correction_eager">%1$d – Eager: more misspellings are corrected, unusual words and names may be changed</string>
-    <string name="llama_processor_title">Run the model on</string>
-    <string name="llama_processor_cpu">CPU</string>
-    <string name="llama_processor_gpu">Graphics processor (Vulkan, experimental)</string>
-    <string name="llama_processor_npu">Snapdragon neural processor (Hexagon, experimental)</string>
-    <string name="llama_processor_summary">The other processors are not faster on every phone: compare the time shown under Language model.</string>
-    <string name="llama_processor_no_choice">This phone or its Android version offers the engine no other processor.</string>
-    <string name="llama_processor_none">The engine cannot use this processor on this phone. The CPU is used.</string>
-    <string name="llama_processor_failed">This processor failed, gave other words than the CPU, or the keyboard stopped while trying it. The CPU is used. Choose the processor again to retry.</string>
     <string name="llama_swipe_unavailable">Not available with the llama.cpp prediction engine.</string>
     <string-array name="llama_engine_entries">
         <item>@string/llama_engine_nuance</item>

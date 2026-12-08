@@ -11,7 +11,6 @@ import android.preference.Preference;
 import android.preference.PreferenceFragment;
 import android.text.format.Formatter;
 import android.widget.Toast;
-import com.blackberry.inputmethod.core.settings.SeekBarDialogPreference;
 import com.blackberry.inputmethod.core.settings.Settings;
 import com.blackberry.keyboard.R;
 import java.io.File;
@@ -19,7 +18,7 @@ import java.io.File;
 /**
  * Not in the original app: the "Prediction engine" part of Settings, Prediction and correction.
  * Chooses between Nuance XT9 and the llama.cpp engine, downloads, shows and deletes the language
- * model the latter needs, and sets how readily it corrects a typed word.
+ * model the latter needs.
  */
 public final class LlamaSettings {
     private static final String KEY_MODEL = "pref_llama_model";
@@ -28,8 +27,6 @@ public final class LlamaSettings {
     private final ListPreference mEngine;
     private final Preference mModel;
     private final EditTextPreference mUrl;
-    private final SeekBarDialogPreference mCorrection;
-    private final ListPreference mProcessor;
     private final Handler mHandler = new Handler(Looper.getMainLooper());
     private final Runnable mUpdate = this::update;
     private final Runnable mPostUpdate = () -> this.mHandler.post(this.mUpdate);
@@ -48,68 +45,6 @@ public final class LlamaSettings {
         if (this.mUrl != null) {
             this.mUrl.setOnPreferenceChangeListener((preference, value) -> onUrlEntered(String.valueOf(value)));
         }
-        this.mProcessor = (ListPreference) fragment.findPreference(LlamaEngine.PREF_PROCESSOR);
-        if (this.mProcessor != null) {
-            // Only what this device and this build of the app can try is offered.
-            Activity activity = fragment.getActivity();
-            String[] values = {LlamaEngine.PROCESSOR_CPU, LlamaEngine.PROCESSOR_GPU, LlamaEngine.PROCESSOR_NPU};
-            int[] names = {R.string.llama_processor_cpu, R.string.llama_processor_gpu, R.string.llama_processor_npu};
-            java.util.ArrayList<CharSequence> entries = new java.util.ArrayList<>();
-            java.util.ArrayList<CharSequence> entryValues = new java.util.ArrayList<>();
-            for (int i = 0; i < values.length; i++) {
-                if (LlamaEngine.isProcessorSupported(activity, values[i])) {
-                    entries.add(activity.getString(names[i]));
-                    entryValues.add(values[i]);
-                }
-            }
-            this.mProcessor.setEntries(entries.toArray(new CharSequence[0]));
-            this.mProcessor.setEntryValues(entryValues.toArray(new CharSequence[0]));
-            if (this.mProcessor.getEntry() == null) {
-                this.mProcessor.setValue(LlamaEngine.PROCESSOR_CPU);
-            }
-            this.mProcessor.setOnPreferenceChangeListener((preference, value) -> {
-                if (String.valueOf(value).equals(this.mProcessor.getValue())) {
-                    LlamaEngine.getInstance().retryProcessor();
-                }
-                return true;
-            });
-        }
-        this.mCorrection = (SeekBarDialogPreference) fragment.findPreference(LlamaEngine.PREF_CORRECTION_LEVEL);
-        if (this.mCorrection != null) {
-            this.mCorrection.setInterface(new SeekBarDialogPreference.ValueProxy() {
-                @Override
-                public String getValueText(int level) {
-                    int text = level < LlamaEngine.DEFAULT_CORRECTION_LEVEL ? R.string.llama_correction_cautious
-                            : level < LlamaEngine.MAX_CORRECTION_LEVEL ? R.string.llama_correction_balanced
-                            : R.string.llama_correction_eager;
-                    return fragment.getResources().getString(text, level);
-                }
-
-                @Override
-                public void writeValue(int level, String key) {
-                    prefs().edit().putInt(key, level).apply();
-                }
-
-                @Override
-                public void writeDefaultValue(String key) {
-                    prefs().edit().remove(key).apply();
-                }
-
-                @Override  // the current value
-                public int mo4918b(String key) {
-                    return LlamaEngine.getCorrectionLevel(prefs());
-                }
-
-                @Override  // the default value
-                public int mo4920c(String key) {
-                    return LlamaEngine.DEFAULT_CORRECTION_LEVEL;
-                }
-
-                @Override
-                public void feedbackValue(int level) {
-                }
-            });
-        }
     }
 
     public void onResume() {
@@ -125,7 +60,7 @@ public final class LlamaSettings {
     }
 
     public void onSharedPreferenceChanged(String key) {
-        if (LlamaModel.PREF_ENGINE.equals(key) || LlamaModel.PREF_MODEL_URL.equals(key) || LlamaEngine.PREF_PROCESSOR.equals(key)) {
+        if (LlamaModel.PREF_ENGINE.equals(key) || LlamaModel.PREF_MODEL_URL.equals(key)) {
             update();
         }
     }
@@ -166,20 +101,6 @@ public final class LlamaSettings {
         this.mEngine.setSummary(available ? this.mEngine.getEntry() : activity.getString(R.string.llama_unavailable));
         this.mModel.setEnabled(available && selected);
         this.mUrl.setEnabled(available && selected && !downloader.isRunning());
-        if (this.mCorrection != null) {
-            this.mCorrection.setEnabled(available && selected);
-        }
-        if (this.mProcessor != null) {
-            boolean choice = this.mProcessor.getEntries().length > 1;
-            boolean cpu = LlamaEngine.PROCESSOR_CPU.equals(this.mProcessor.getValue());
-            String note = !choice ? activity.getString(R.string.llama_processor_no_choice)
-                    : cpu ? activity.getString(R.string.llama_processor_summary)
-                    : LlamaEngine.getInstance().hasProcessorFailed() ? activity.getString(R.string.llama_processor_failed)
-                    : status == LlamaEngine.Status.READY && LlamaEngine.getInstance().getDevice().isEmpty() ? activity.getString(R.string.llama_processor_none)
-                    : activity.getString(R.string.llama_processor_summary);
-            this.mProcessor.setEnabled(available && selected && choice);
-            this.mProcessor.setSummary(this.mProcessor.getEntry() + "\n" + note);
-        }
         // "Predictions on the keys" is only offered while typing by swiping is off, which it is
         // with the llama.cpp engine.
         Preference onKeyPredictions = this.mFragment.findPreference("on_key_predictions");
@@ -205,9 +126,8 @@ public final class LlamaSettings {
         } else if (model.isFile()) {
             String state;
             if (status == LlamaEngine.Status.READY) {
-                String device = LlamaEngine.getInstance().getDevice();
                 int ms = LlamaEngine.getInstance().getAverageListMs();
-                state = (device.isEmpty() ? activity.getString(R.string.llama_status_ready) : activity.getString(R.string.llama_status_ready_gpu, device))
+                state = activity.getString(R.string.llama_status_ready)
                         + (ms < 0 ? "" : " " + activity.getString(R.string.llama_status_speed, ms));
             } else if (status == LlamaEngine.Status.FAILED) {
                 state = activity.getString(R.string.llama_status_failed, LlamaEngine.getInstance().getLoadError());

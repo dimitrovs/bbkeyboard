@@ -6,7 +6,7 @@ covered by the disclaimer in [README.md](README.md).
 ## llama.cpp and ggml
 
 Source: https://github.com/ggml-org/llama.cpp (git submodule `third_party/llama.cpp`, release
-v1.1.1), compiled into `libbbllama.so` and `libbbllama_gpu.so`. Its license is `third_party/llama.cpp/LICENSE`; the licenses
+v1.1.1), compiled into `libbbllama.so`. Its license is `third_party/llama.cpp/LICENSE`; the licenses
 of the libraries it bundles are in `third_party/llama.cpp/licenses`.
 
 ```
@@ -33,18 +33,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Vulkan-Headers and SPIRV-Headers
-
-Sources: https://github.com/KhronosGroup/Vulkan-Headers and
-https://github.com/KhronosGroup/SPIRV-Headers (git submodules under `third_party`, both at the
-`vulkan-sdk-1.4.363.0` release), header files used to compile llama.cpp's Vulkan back end into
-`libbbllama_gpu.so`. Copyright The Khronos Group Inc.; Apache License 2.0 or MIT. The license texts
-are `third_party/Vulkan-Headers/LICENSE.md` and `third_party/SPIRV-Headers/LICENSE`.
-
 ## Lokey
 
-Source: https://github.com/Ninnix/lokey. No code of it is included, but the word search in
-`app/src/main/cpp/llama_engine.cpp` follows its approach closely.
+Source: https://github.com/Ninnix/lokey. No code of it is included, but the plain-text prompt and the
+saved model state in `app/src/main/cpp/llama_engine.cpp` follow its approach.
 
 ```
 MIT License

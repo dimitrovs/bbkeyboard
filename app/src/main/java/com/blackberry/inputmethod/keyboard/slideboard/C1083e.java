@@ -219,8 +219,6 @@ public class C1083e implements Settings.a, InterfaceC1082d.a {
         if (z2 || (mainKeyboardView.getKeyboard() != null && mainKeyboardView.getKeyboard().m6599a())) {
             if (this.f6439n == 0.0f && f != 0.0f) {
                 this.f6427b.m4026E();
-                // Not in the original app: phrases from the language model, if that engine is in use.
-                this.f6429d.onSlideStarted();
             }
             this.f6439n = f;
             if (this.f6439n == (-this.f6438m)) {

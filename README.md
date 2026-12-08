@@ -50,49 +50,40 @@ Settings → Prediction and correction → Prediction engine chooses what predic
 
 What to expect from the language model engine:
 
-- Better next-word and word-completion suggestions. The keyboard shows at most five words on the
-  keys, one per key, so the likeliest word for each key is listed first, and time left over after
-  the likeliest words are found goes into finding words for other keys. Where the model is all but
-  sure what follows a word, the two are offered together ("results of", "want to").
-- Whole phrases: slide the keyboard aside (the quick phrases panel) and the model offers up to four
-  ways the text could go on, a few words each, above your own quick phrases. They continue the text
-  before the cursor, a half-typed word included. In an empty field only your own phrases are shown.
-  The default model is small, so expect plain phrases.
-- Typing errors are corrected with the context in mind. The model cannot tell an unusual word or a
-  name ("stork", "Anja") from a common misspelling ("goign", "adress"), so *Correction strength* on
-  the same screen lets you choose: cautious (only clear typing errors), balanced (the default:
-  unusual words are kept, some misspellings too) or eager (more misspellings are corrected, unusual
-  words may be changed). The engine does not know where on a key the finger landed.
-- It runs on the CPU. *Run the model on* can move it to the **graphics processor** (llama.cpp's
-  Vulkan back end, Android 9 and later; this is also the only way to anything but the CPU on Google
-  Tensor chips, whose neural processor llama.cpp has no back end for). Experimental: it was tested
-  on an emulator only, and for a model this small it is not necessarily faster, so the settings show
-  how long a list of predictions takes for comparison. Before the graphics processor is used, the
-  CPU and the graphics processor answer the same four questions; if the answers differ (a Pixel 10's
-  driver computed nonsense), the driver fails or the keyboard stops while trying it, the engine goes
-  back to the CPU by itself.
-- The **neural processor of Snapdragon chips** (llama.cpp's Hexagon back end, Snapdragon 8 Gen 2 and
-  later) is not in the release builds: it needs Qualcomm's Hexagon SDK to build. Run
-  `llamanpu/build.sh` (Docker, Qualcomm's toolchain container, about 10 GB) before the Gradle build
-  and the APK includes it; the same setting then offers it on Qualcomm devices. It builds and the
-  library loads on Android, but it has never been run on a Snapdragon phone.
+- Next-word and word-completion suggestions that follow the meaning of the text. The model runs
+  **once per word**: when a new word begins, one run gives the likelihood of every token in its
+  vocabulary, and the tokens that are words starting with the letters typed so far are the
+  suggestions. Each further letter only filters that same answer, without running the model again.
+  The keyboard shows at most five words on the keys, one per key, so the likeliest word for each key
+  is listed first.
+- What one run cannot do: a word the model writes as several tokens ("don't" is "don" + "'t") is not
+  offered, and once the typed letters go past what a single token covers (usually long or rare words)
+  there are no suggestions, only the word as typed. A token is offered whether or not it is a whole
+  word, so pieces of words ("don") sometimes show up.
+- **No auto-correction.** A finished word is always left as typed: a misspelling ("becuase") is not
+  fixed, and an unusual word or name ("stork", "Anja") is never changed. Auto-correction with Nuance
+  XT9 is unaffected.
+- It runs on the CPU only.
 - It answers the same calls as XT9 for typing by tapping. **Typing by swiping is not available** with
   it (the setting is switched off while it is chosen), it does not learn new words, and Chinese,
   Japanese and Korean stay with XT9.
-- Each key press runs the model for up to a quarter of a second on four CPU cores, and the keyboard
-  uses about 200 MB of memory more, plus the model file. Expect it to be slow on old phones.
+- Each new word runs the model once on four CPU cores: 10–30 ms on an Apple M3, measured; expect
+  several times that on a phone. Letters typed within a word cost about 1 ms. The keyboard uses about
+  200 MB of memory more, plus the model file.
 - Nothing typed leaves the phone. The only network access is the model download, when you start it.
 
-The engine is `app/src/main/cpp` (native; built once more with Vulkan by the `llamagpu` module)
-and `com.blackberry.inputmethod.llama` (Java);
+The engine is `app/src/main/cpp` (native) and `com.blackberry.inputmethod.llama` (Java);
 `NuanceSDK` hands the prediction calls over to it while it is active, and it asks nothing of XT9.
-The word search follows the approach of the [Lokey keyboard](https://github.com/Ninnix/lokey).
+The plain-text prompt and the saved model state follow the [Lokey keyboard](https://github.com/Ninnix/lokey).
 
 ### Nuance XT9 and the language model compared
 
 Measured on 2026-12-06 on the Android 17 emulator (arm64, CPU), same build, same text field, the
-keys tapped at their centres; the default model (Qwen3.5 0.8B). Twenty short sentences, each with
-one or two typing errors or one unusual word, were typed with each engine:
+keys tapped at their centres; the default model (Qwen3.5 0.8B). This was before the language model
+engine was cut down to one run of the model per word without auto-correction or whole phrases
+(2026-12-07): the correction columns, the phrases panel and the cost below describe that earlier
+version. Twenty short sentences, each with one or two
+typing errors or one unusual word, were typed with each engine:
 
 | Sentence typed | Nuance XT9 | llama.cpp, balanced (4) | llama.cpp, eager (8) |
 |---|---|---|---|
@@ -144,7 +135,7 @@ What this shows, plainly:
   Where the sentence says what kind of word comes next, the model follows it (a day or a month after
   "moved to", a person after "birthday to"); XT9 offers the same common words. Neither is clearly
   ahead after "send me the".
-- **Whole phrases: only the model has them.** With XT9 the quick phrases panel shows your five
+- **Whole phrases (since removed): only the model had them.** With XT9 the quick phrases panel shows your five
   fixed phrases whatever you are writing. With the model the first rows continue your text. Most
   are usable, some are not ("very very very very", "text of the following"):
 
@@ -154,8 +145,8 @@ What this shows, plainly:
   download, about 200 MB more memory and about 120 ms of four CPU cores per key press (emulator on an
   Apple M3), and it offers no typing by swiping.
 
-In short: choose the language model for suggestions that follow the meaning of the text and for
-whole phrases; keep XT9 if fixing ordinary misspellings quickly matters more. Twenty sentences are a
+In short: choose the language model for suggestions that follow the meaning of the text; keep XT9
+if fixing misspellings matters (the language model engine no longer corrects at all). Twenty sentences are a
 small sample, and a bigger model would likely correct better, but has not been measured.
 
 ## Disclaimer
@@ -175,9 +166,8 @@ If you are a rights holder and want this repository changed or removed, please o
 
 ## Build
 
-Requires JDK 17, the Android SDK (platform 34, NDK 28.2.13676358, CMake 3.22.1) and a C++ compiler
-for the build machine itself (llama.cpp compiles its GPU shaders with a small program it builds
-first). llama.cpp and the Khronos Vulkan and SPIR-V headers are git submodules, so clone with
+Requires JDK 17 and the Android SDK (platform 34, NDK 28.2.13676358, CMake 3.22.1). llama.cpp is a
+git submodule, so clone with
 `--recurse-submodules` (or run `git submodule update --init` afterwards).
 Point `local.properties` at the SDK (`sdk.dir=...`), then:
 
