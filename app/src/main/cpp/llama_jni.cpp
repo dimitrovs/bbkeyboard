@@ -85,15 +85,31 @@ JNIEXPORT void JNICALL BBLLAMA_JNI(nSetKeys)(JNIEnv *env, jclass, jintArray lett
 }
 
 // The words a swipe means, in the same form as nComplete. Points as x0, y0, x1, y1, ...
-JNIEXPORT jbyteArray JNICALL BBLLAMA_JNI(nSwipe)(JNIEnv *env, jclass, jbyteArray context, jbyteArray language, jfloatArray points, jint limit) {
-    const jsize n = env->GetArrayLength(points) / 2;
-    std::vector<jfloat> flat((size_t) n * 2);
-    env->GetFloatArrayRegion(points, 0, n * 2, flat.data());
-    std::vector<float> xs((size_t) n), ys((size_t) n);
-    for (jsize i = 0; i < n; i++) { xs[(size_t) i] = flat[(size_t) i * 2]; ys[(size_t) i] = flat[(size_t) i * 2 + 1]; }
+JNIEXPORT jboolean JNICALL BBLLAMA_JNI(nLoadSwipeModel)(JNIEnv *env, jclass, jbyteArray data) {
+    const jsize n = env->GetArrayLength(data);
+    std::vector<uint8_t> bytes((size_t) n);
+    env->GetByteArrayRegion(data, 0, n, reinterpret_cast<jbyte *>(bytes.data()));
+    try {
+        return bbllama::load_swipe_model(bytes) ? JNI_TRUE : JNI_FALSE;
+    } catch (const std::exception &) {
+        return JNI_FALSE;
+    }
+}
+
+JNIEXPORT jbyteArray JNICALL BBLLAMA_JNI(nSwipe)(JNIEnv *env, jclass, jbyteArray context, jbyteArray language, jfloatArray points, jboolean finished,
+                                                  jint limit) {
+    const jsize n = env->GetArrayLength(points) / 3;
+    std::vector<jfloat> flat((size_t) n * 3);
+    env->GetFloatArrayRegion(points, 0, n * 3, flat.data());
+    std::vector<float> xs((size_t) n), ys((size_t) n), ts((size_t) n);
+    for (jsize i = 0; i < n; i++) {
+        xs[(size_t) i] = flat[(size_t) i * 3];
+        ys[(size_t) i] = flat[(size_t) i * 3 + 1];
+        ts[(size_t) i] = flat[(size_t) i * 3 + 2];
+    }
     std::vector<bbllama::Candidate> words;
     try {
-        words = bbllama::swipe(to_string(env, context), to_string(env, language), xs, ys, limit, nullptr);
+        words = bbllama::swipe(to_string(env, context), to_string(env, language), xs, ys, ts, finished, limit, nullptr);
     } catch (const std::exception &) {
         return nullptr;
     }

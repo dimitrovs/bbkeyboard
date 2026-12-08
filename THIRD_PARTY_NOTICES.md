@@ -1,6 +1,6 @@
 # Third-party notices
 
-Open-source software used by the llama.cpp prediction engine. Everything else in this repository is
+Open-source software and models used by the llama.cpp prediction engine. Everything else in this repository is
 covered by the disclaimer in [README.md](README.md).
 
 ## llama.cpp and ggml
@@ -42,6 +42,31 @@ saved model state in `app/src/main/cpp/llama_engine.cpp` follow its approach.
 MIT License
 
 Copyright (c) 2026 Nicolo' D'Evangelista
+```
+
+(Same terms as above.)
+
+## OpenSwipe swipe network
+
+Source: https://github.com/itsdestin/swipe-keyboard (`engine/src/swipe_net.cpp`,
+`engine/include/swipekb/swipe_net.hpp`), adapted in `app/src/main/cpp/swipe_net.cpp` and
+`swipe_net.h`. The trained model `app/src/main/assets/swipe/swipe-model.bin` is
+https://huggingface.co/youcoded/swipe-typing (SHA-256
+`941272a7017229a73e07d1c0bd766757e739174db3a42fb622c26256b8c46110`), also MIT.
+
+```
+MIT License
+
+SPDX-FileCopyrightText: 2026 Destin Moss <https://youcoded.ai>
+```
+
+(Same terms as above.) The model was trained on FUTO's swipe recordings,
+https://huggingface.co/datasets/futo-org/swipe.futo.org, whose licence asks to be kept with it:
+
+```
+MIT License
+
+Copyright (c) 2025 FUTO
 ```
 
 (Same terms as above.)

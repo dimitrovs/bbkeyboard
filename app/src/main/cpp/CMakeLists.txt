@@ -26,12 +26,12 @@ add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../../../third_party/llama.cpp l
 if(ANDROID)
     # See android_compat.h. Set here, not in the submodule, so llama.cpp stays unmodified.
     target_compile_options(llama PRIVATE -include ${CMAKE_CURRENT_SOURCE_DIR}/android_compat.h)
-    add_library(bbllama SHARED llama_engine.cpp llama_jni.cpp)
+    add_library(bbllama SHARED llama_engine.cpp swipe_net.cpp llama_jni.cpp)
     target_link_libraries(bbllama PRIVATE llama log)
     # Devices with 16 KB memory pages (Android 15 and later) refuse libraries aligned to 4 KB.
     target_link_options(bbllama PRIVATE -Wl,-z,max-page-size=16384)
 else()
     # Command-line harness for trying the engine on a development machine.
-    add_executable(bbllama_host_test llama_engine.cpp host_test.cpp)
+    add_executable(bbllama_host_test llama_engine.cpp swipe_net.cpp host_test.cpp)
     target_link_libraries(bbllama_host_test PRIVATE llama)
 endif()

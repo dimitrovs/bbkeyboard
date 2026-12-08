@@ -26,7 +26,6 @@ Gradle project for the BlackBerry Keyboard Android app (`com.blackberry.keyboard
   app asked for none, which some apps do for ordinary text (browser address bars, search fields,
   some chat inputs). They are now shown anyway, in every text field except password fields. Settings
   → Prediction and correction → *Follow app hints for predictions* brings the old behaviour back.
-  Auto-correction still follows the app: a field that does not ask for it is not corrected.
 - **Removed: integrations that only work on BlackBerry devices.** BlackBerry Password Keeper (replaced
   by the suggestions above), usage and diagnostics reporting, the personal/work profile bridge
   (BlackBerry Hybrid Agent: shared clipboard, work contacts and work word list), learning from
@@ -38,7 +37,7 @@ Gradle project for the BlackBerry Keyboard Android app (`com.blackberry.keyboard
 
 ## Prediction engines
 
-Settings → Prediction and correction → Prediction engine chooses what predicts and corrects words:
+Settings → Prediction and correction → Prediction engine chooses what predicts words:
 
 - **Nuance XT9** (default): the engine of the original app.
 - **llama.cpp language model**: predicts from the whole text before the cursor instead of the last
@@ -56,24 +55,22 @@ What to expect from the language model engine:
   suggestions. Each further letter only filters that same answer, without running the model again.
   The keyboard shows at most five words on the keys, one per key, so the likeliest word for each key
   is listed first.
-- What one run cannot do: a word the model writes as several tokens ("don't" is "don" + "'t") is not
-  offered, and once the typed letters go past what a single token covers (usually long or rare words)
-  there are no suggestions, only the word as typed. A token is offered whether or not it is a whole
-  word, so pieces of words ("don") sometimes show up.
-- **No auto-correction.** A finished word is always left as typed: a misspelling ("becuase") is not
-  fixed, and an unusual word or name ("stork", "Anja") is never changed. Auto-correction with Nuance
-  XT9 is unaffected.
+- Words of more than one token cost at most one more step. Typing: once the typed letters run past
+  one token ("giraf" is "gir" + "af"), the first tokens are added to the text and read once more, so
+  giraffe, toothbrush and don't are offered. A token is offered whether or not it is a whole word,
+  so pieces of words ("don") sometimes show up.
 - It runs on the CPU only.
-- It answers the same calls as XT9. **Typing by swiping** works without XT9: the swipe is compared
-  with the line through the keys of each word the model's one run allows, and the best mix of shape
-  and likelihood is entered. It is limited to single-token words, like the suggestions above, and a
-  word the model finds unlikely needs a cleaner swipe. On simulated swipes about 96% of words in
-  everyday sentences came out right, 73% in sentences of unexpected words; a swipe costs a few
-  milliseconds more than the model run. It does not learn new words, and Chinese, Japanese and Korean
-  stay with XT9.
+- It answers the same calls as XT9. **Typing by swiping** works without XT9 and without a word
+  list: a small network trained on real swipes ([OpenSwipe's](https://huggingface.co/youcoded/swipe-typing),
+  2 MB, a few milliseconds) tells how likely the swipe spells each token the model's one run allows,
+  and the best mix of that and the model's likelihood is entered. When the best fit looks like the
+  start of a longer word, the likeliest first pieces are tried in one more batched run, once the
+  finger lifts, which finds words of two tokens (giraffe, juggling). It does not learn new words, and
+  Chinese, Japanese and Korean stay with XT9.
 - Each new word runs the model once on four CPU cores: 10–30 ms on an Apple M3, measured; expect
   several times that on a phone. Letters typed within a word cost about 1 ms. The keyboard uses about
-  200 MB of memory more, plus the model file.
+  200 MB of memory more, plus the model file, and about 125 MB more once a swipe has needed the
+  extra step for longer words.
 - Nothing typed leaves the phone. The only network access is the model download, when you start it.
 
 The engine is `app/src/main/cpp` (native) and `com.blackberry.inputmethod.llama` (Java);
@@ -82,76 +79,39 @@ The plain-text prompt and the saved model state follow the [Lokey keyboard](http
 
 ### Nuance XT9 and the language model compared
 
-Measured on 2026-12-06 on the Android 17 emulator (arm64, CPU), same build, same text field, the
-keys tapped at their centres; the default model (Qwen3.5 0.8B). This was before the language model
-engine was cut down to one run of the model per word without auto-correction or whole phrases
-(2026-12-07): the correction columns, the phrases panel and the cost below describe that earlier
-version. Twenty short sentences, each with one or two
-typing errors or one unusual word, were typed with each engine:
+Measured 2026-12-07/08. Words of one letter are left out (they are tapped).
 
-| Sentence typed | Nuance XT9 | llama.cpp, balanced (4) | llama.cpp, eager (8) |
-|---|---|---|---|
-| i dont know waht to do | ✓ | ✓ | ✓ |
-| teh meeting is tomorow afternoon | ✓ | ✓ | ✓ |
-| can you recieve the pacakge for me | ✓ | ✗ recieve | ✗ recieve |
-| we went to the beach becuase it was sunny | ✓ | ✓ | ✓ |
-| i am goign to the store | ✓ | ✓ | ✓ |
-| please send me the adress | ✓ | ✗ adress | ✓ |
-| that is realy wierd | ✓ | ✗ realy wierd | ✓ |
-| i beleive she is right | ✓ | ✓ | ✓ |
-| thank you for your hlep | ✓ | ✓ | ✓ |
-| the weather is nice todya | ✓ | ✓ | ✓ |
-| lets meet at the restaurnat at seven | ✓ | ✓ | ✓ |
-| i would like a cuo of tes | ✓ | ✗ copy of tes | ✗ copy of tes |
-| she plays the piani every day | ✗ pianist | ✗ piani | ✗ piani |
-| my phone battery is almost deas | ✓ | ✓ | ✓ |
-| he scored a goal in the lasr minute | ✓ | ✓ | ✓ |
-| can you pick up some milk on yoir way home | ✓ | ✓ | ✓ |
-| i left my keys in the cat | ✗ cat | ✗ cat | ✓ car |
-| the train was delayed by twenty minites | ✓ | ✓ | ✓ |
-| we will meet anja at the pub | ✗ Anna | ✓ anja | ✗ Anna |
-| i saw a stork near the lake | ✗ store | ✓ stork | ✗ story |
-| **Sentences right** | **16** | **14** | **15** |
+**Swiping real swipes.** 1,671 recorded swipes from FUTO's public test set
+([swipe.futo.org](https://huggingface.co/datasets/futo-org/swipe.futo.org), MIT), each given the
+sentence before it, run through the engine on a Mac. These cannot be replayed into XT9.
 
-What this shows, plainly:
+| Language model engine | First guess right | Right word in the top 3 |
+|---|---|---|
+| Matching the swipe's shape (r9) | 84.4% | 90.4% |
+| With the swipe network (this release) | 91.7% | 94.9% |
 
-- **Ordinary misspellings: XT9 is better.** Its dictionary fixes "recieve", "adress", "realy",
-  "wierd" and "cuo of tes" every time; the small model leaves some of them or, once, makes them worse
-  ("cuo" → "copy").
-- **Words and names XT9 does not know: the language model is better.** XT9 turns "stork" into
-  "store" and "Anja" into "Anna" because they are not in its dictionary. At the default strength the
-  model keeps them. Eager strength trades that back for more corrections ("cat" → "car", which only
-  the context can tell).
-- **Next words: the model reads the whole sentence, XT9 the last word or two.** Words on the keys
-  after typing a sentence start and a space:
+**Swiping on the emulator, XT9 against the language model.** 30 sentences swiped by an injected
+finger (20 everyday ones and 10 with unexpected words such as giraffe, plumber, juggling), the same
+gestures for both engines, XT9's learned words cleared first.
 
-  | Text before the cursor | Nuance XT9 | llama.cpp |
-  |---|---|---|
-  | I will be there in | the, about, five, like, my | the, person, September, July, my |
-  | Thank you very | well, important, very, much, little | well, first, highly, very, much |
-  | Can you send me the | info, link, address, cat, most, little | exact, text, source, following, latest |
-  | Happy birthday to | you, do, be, my, put | you, John, Brother, me |
-  | The meeting has been moved to | the, another, do, be, make | the, Friday, June, one, be |
+| | XT9 | Language model |
+|---|---|---|
+| Everyday sentences, 154 words | 152 (99%) | 150 (97%) |
+| Sentences of unexpected words, 73 words | 62 (85%) | 69 (95%) |
 
-  ![Words on the keys, Nuance XT9](docs/comparison/next-xt9.png)
-  ![Words on the keys, llama.cpp](docs/comparison/next-llama.png)
+**Predictions on the keys while typing**, the same 30 sentences tapped letter by letter: how often
+the word was on a key before its first letter, after one or two letters, or at any point before it
+was finished, and the share of letters that need not be typed. Measured with r9, before longer words
+were offered; XT9's learned words had not been cleared and had seen these sentences while being
+swiped, which favours it.
 
-  Where the sentence says what kind of word comes next, the model follows it (a day or a month after
-  "moved to", a person after "birthday to"); XT9 offers the same common words. Neither is clearly
-  ahead after "send me the".
-- **Whole phrases (since removed): only the model had them.** With XT9 the quick phrases panel shows your five
-  fixed phrases whatever you are writing. With the model the first rows continue your text. Most
-  are usable, some are not ("very very very very", "text of the following"):
-
-  ![Quick phrases panel, Nuance XT9](docs/comparison/panel-xt9.png)
-  ![Quick phrases panel, llama.cpp](docs/comparison/panel-llama.png)
-- **Cost: XT9 is far cheaper.** XT9 answers at once; the model needs a 530 MB
-  download, about 200 MB more memory and about 120 ms of four CPU cores per key press (emulator on an
-  Apple M3), and at the time it offered no typing by swiping.
-
-In short: choose the language model for suggestions that follow the meaning of the text; keep XT9
-if fixing misspellings matters (the language model engine no longer corrects at all). Twenty sentences are a
-small sample, and a bigger model would likely correct better, but has not been measured.
+| | XT9 | Language model (r9) |
+|---|---|---|
+| Before the first letter | 55% | 41% |
+| After 1 letter | 87% | 68% |
+| After 2 letters | 92% | 84% |
+| Before the word is finished | 98% | 95% |
+| Letters saved | 83% | 71% |
 
 ## Disclaimer
 

@@ -1,7 +1,8 @@
 // Command-line harness for the prediction engine; not part of the app.
 //   bbllama_host_test model.gguf [threads]   then lines of:
 //     language|context|prefix          words that begin with the typed letters
-//     language|context|@x,y x,y ...    words a swipe through those touch points means
+//     language|context|@x,y x,y ...    words a swipe through those touch points means (x,y,t: with times in ms)
+//   BBNET=swipe-model.bin: use the swipe network
 //     keys|width|a x y|b x y|...       where the letter keys are (needed before a swipe)
 // The context ends with the space typed before the word, as the keyboard passes it.
 #include <cstdio>
@@ -35,6 +36,9 @@ int main(int argc, char **argv) {
         fprintf(stderr, "load failed: %s\n", error.c_str());
         return 1;
     }
+    if (const char *net = getenv("BBNET")) {  // the swipe network
+        if (!bbllama::load_swipe_model(net)) fprintf(stderr, "swipe network not loaded: %s\n", net);
+    }
     std::string line;
     while (std::getline(std::cin, line)) {
         const std::vector<std::string> parts = split(line, '|');
@@ -54,19 +58,21 @@ int main(int argc, char **argv) {
         bbllama::Stats stats;
         std::vector<bbllama::Candidate> words;
         if (!prefix.empty() && prefix[0] == '@') {
-            std::vector<float> xs, ys;
+            std::vector<float> xs, ys, ts;
             for (const std::string &point : split(prefix.substr(1), ' ')) {
-                float x = 0, y = 0;
-                if (sscanf(point.c_str(), "%f,%f", &x, &y) == 2) { xs.push_back(x); ys.push_back(y); }
+                float x = 0, y = 0, t = 0;
+                const int read = sscanf(point.c_str(), "%f,%f,%f", &x, &y, &t);
+                if (read >= 2) { xs.push_back(x); ys.push_back(y); }
+                if (read == 3) ts.push_back(t);
             }
-            words = bbllama::swipe(context, language, xs, ys, 5, &stats);
+            words = bbllama::swipe(context, language, xs, ys, ts, true, 5, &stats);
             printf("[%s] + swipe of %zu points", context.c_str(), xs.size());
         } else {
             words = bbllama::complete(context, language, prefix, 8, &stats);
             printf("[%s] + \"%s\"", context.c_str(), prefix.c_str());
         }
-        printf("  (%d tokens, %d run through the model in %.1f ms; words picked in %.1f ms)\n   ", stats.context_tokens,
-               stats.decoded_tokens, stats.context_ms, stats.filter_ms);
+        printf("  (%d tokens, %d run through the model in %.1f ms; words picked in %.1f ms; %d more tokens in %.1f ms)\n   ",
+               stats.context_tokens, stats.decoded_tokens, stats.context_ms, stats.filter_ms, stats.branches, stats.branch_ms);
         for (const auto &word : words) printf(" %s(%.1f)", word.word.c_str(), word.score);
         printf("\n");
     }

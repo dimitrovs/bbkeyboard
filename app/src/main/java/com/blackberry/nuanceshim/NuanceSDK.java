@@ -695,7 +695,7 @@ public class NuanceSDK {
 
     public boolean touchStart(long j, float f, float f2, long j2) {
         if (this.mLlama.isActive()) {
-            return this.mLlama.touchStart(j, f, f2);
+            return this.mLlama.touchStart(j, f, f2, j2);
         }
         boolean z;
         synchronized (sMutex) {
@@ -706,7 +706,7 @@ public class NuanceSDK {
 
     public boolean touchMove(long j, float f, float f2, long j2) {
         if (this.mLlama.isActive()) {
-            return this.mLlama.touchMove(j, f, f2);
+            return this.mLlama.touchMove(j, f, f2, j2);
         }
         boolean z;
         synchronized (sMutex) {
@@ -717,7 +717,7 @@ public class NuanceSDK {
 
     public boolean touchEnd(long j, float f, float f2, long j2) {
         if (this.mLlama.isActive()) {
-            return this.mLlama.touchEnd(j, f, f2);
+            return this.mLlama.touchEnd(j, f, f2, j2);
         }
         boolean z;
         synchronized (sMutex) {

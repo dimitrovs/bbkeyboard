@@ -116,6 +116,7 @@ class InputLogicHandler implements Handler.Callback {
         synchronized (this.mLock) {
             if (this.mInBatchInput) {
                 this.mInputLogic.f3470f.m4358k();
+                com.blackberry.inputmethod.llama.LlamaEngine.getInstance().setSwipeFinished(z);  // not in the original app
                 getSuggestedWords(z ? 3 : 2, i, new Suggest.OnGetSuggestedWordsCallback() { // from class: com.blackberry.inputmethod.core.c.b.2
                     @Override // com.blackberry.inputmethod.core.Suggest.OnGetSuggestedWordsCallback
                     /* JADX INFO: renamed from: a */

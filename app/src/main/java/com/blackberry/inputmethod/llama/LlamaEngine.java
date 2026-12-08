@@ -64,9 +64,11 @@ public final class LlamaEngine {
     private String mAnchoredContext = "";
     private ArrayList<WordInfo> mList = new ArrayList<>();
     // The swipe being made or just made: touch points as x0, y0, x1, y1, ... of one finger.
-    private float[] mStroke = new float[256];
+    private float[] mStroke = new float[384];  // x, y, milliseconds since the swipe began
+    private long mStrokeStart;
     private int mStrokeLength;
     private long mStrokePointer = -1;
+    private volatile boolean mStrokeEnded;  // the keyboard asks for the word of a finished swipe
     private boolean mBatch;  // the keyboard reads the current word as a swipe
 
     private Context mAppContext;
@@ -195,6 +197,7 @@ public final class LlamaEngine {
                 this.mAverageListMs = 0;
                 this.mTimedLists = 0;
                 if (problem == null) {
+                    loadSwipeModel();
                     this.mLoaded = true;
                     this.mLoadedFile = wanted;
                     Log.i(TAG, "Model loaded in " + (System.currentTimeMillis() - started) + " ms");
@@ -208,6 +211,29 @@ public final class LlamaEngine {
             this.mLoading = false;
             notifyStatus();
         });
+    }
+
+    private boolean mSwipeModelLoaded;
+
+    /**
+     * The swipe network shipped in the APK (assets/swipe/swipe-model.bin, OpenSwipe's model, MIT
+     * licence: see THIRD_PARTY_NOTICES.md). Without it swipes are matched by their shape alone.
+     */
+    private void loadSwipeModel() {
+        if (this.mSwipeModelLoaded) {
+            return;
+        }
+        try (java.io.InputStream in = this.mAppContext.getAssets().open("swipe/swipe-model.bin")) {
+            java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream(1 << 21);
+            byte[] buffer = new byte[1 << 16];
+            for (int n; (n = in.read(buffer)) > 0; ) {
+                bytes.write(buffer, 0, n);
+            }
+            this.mSwipeModelLoaded = LlamaNative.loadSwipeModel(bytes.toByteArray());
+        } catch (java.io.IOException e) {
+            Log.w(TAG, "Swipe model not read", e);
+        }
+        Log.i(TAG, "Swipe model " + (this.mSwipeModelLoaded ? "loaded" : "not loaded"));
     }
 
     private void notifyStatus() {
@@ -306,17 +332,19 @@ public final class LlamaEngine {
         String typed;
         String context;
         float[] stroke = null;
+        boolean ended = false;
         synchronized (this.mLock) {
+            ended = this.mStrokeEnded;
             typed = this.mTyped.toString();
             context = anchorContext(this.mContext);
-            if (this.mBatch && this.mStrokeLength >= 4) {
+            if (this.mBatch && this.mStrokeLength >= 6) {
                 stroke = java.util.Arrays.copyOf(this.mStroke, this.mStrokeLength);
             }
         }
         long started = System.currentTimeMillis();
         ArrayList<WordInfo> list = new ArrayList<>();
         if (stroke != null) {
-            list = swipeList(context, stroke);
+            list = swipeList(context, stroke, ended);
         } else if (typed.codePointCount(0, typed.length()) <= MAX_WORD_CHARS) {
             if (typed.length() > 0) {
                 list.add(newWord(typed, typed, 0));
@@ -438,26 +466,35 @@ public final class LlamaEngine {
     }
 
     /** A finger touched the keyboard: a tap or the start of a swipe. */
-    public boolean touchStart(long pointer, float x, float y) {
+    public boolean touchStart(long pointer, float x, float y, long time) {
         synchronized (this.mLock) {
             this.mStrokePointer = pointer;
             this.mStrokeLength = 0;
-            addPoint(x, y);
+            this.mStrokeStart = time;
+            addPoint(x, y, time);
         }
         return true;
     }
 
-    public boolean touchMove(long pointer, float x, float y) {
+    public boolean touchMove(long pointer, float x, float y, long time) {
         synchronized (this.mLock) {
             if (pointer == this.mStrokePointer) {
-                addPoint(x, y);
+                addPoint(x, y, time);
             }
         }
         return true;
     }
 
-    public boolean touchEnd(long pointer, float x, float y) {
-        return touchMove(pointer, x, y);
+    public boolean touchEnd(long pointer, float x, float y, long time) {
+        return touchMove(pointer, x, y, time);
+    }
+
+    /**
+     * Not one of XT9's calls: whether the next words asked for are those of a finished swipe (the
+     * one to enter) or a preview while the finger moves. Set before the keyboard asks.
+     */
+    public void setSwipeFinished(boolean finished) {
+        this.mStrokeEnded = finished;
     }
 
     public boolean touchCancel(long pointer) {
@@ -469,15 +506,16 @@ public final class LlamaEngine {
         return true;
     }
 
-    private void addPoint(float x, float y) {
-        if (this.mStrokeLength + 2 > this.mStroke.length) {
-            if (this.mStroke.length >= 4096) {
+    private void addPoint(float x, float y, long time) {
+        if (this.mStrokeLength + 3 > this.mStroke.length) {
+            if (this.mStroke.length >= 6144) {
                 return;  // a very long swipe: the rest is not needed to tell the word
             }
             this.mStroke = java.util.Arrays.copyOf(this.mStroke, this.mStroke.length * 2);
         }
         this.mStroke[this.mStrokeLength++] = x;
         this.mStroke[this.mStrokeLength++] = y;
+        this.mStroke[this.mStrokeLength++] = (float) (time - this.mStrokeStart);
     }
 
     /** Not one of XT9's calls: whether the keyboard reads the current word as a swipe. */
@@ -491,10 +529,10 @@ public final class LlamaEngine {
      * The words the swipe means, best first; the keyboard enters the first. From the same one run
      * of the model as the next-word predictions for this text, so a swipe costs a few milliseconds.
      */
-    private ArrayList<WordInfo> swipeList(String context, float[] points) {
+    private ArrayList<WordInfo> swipeList(String context, float[] points, boolean ended) {
         ArrayList<WordInfo> list = new ArrayList<>();
         pushLayout();
-        byte[] answer = LlamaNative.swipe(context.getBytes(StandardCharsets.UTF_8), languageName().getBytes(StandardCharsets.UTF_8), points, LIST_LIMIT);
+        byte[] answer = LlamaNative.swipe(context.getBytes(StandardCharsets.UTF_8), languageName().getBytes(StandardCharsets.UTF_8), points, ended, LIST_LIMIT);
         for (String line : answer == null ? new String[0] : new String(answer, StandardCharsets.UTF_8).split("\n")) {
             int tab = line.indexOf('\t');
             String word = tab < 0 ? line : line.substring(0, tab);

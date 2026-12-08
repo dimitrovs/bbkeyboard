@@ -52,16 +52,27 @@ final class LlamaNative {
         nSetKeys(letters, centres, keyWidth);
     }
 
-    /** The words a swipe through {@code points} (x0, y0, x1, y1, ...) means, as {@link #complete}. */
-    static byte[] swipe(byte[] context, byte[] language, float[] points, int limit) {
-        return nSwipe(context, language, points, limit);
+    /** Loads the swipe network (the contents of swipe-model.bin). False if it is not one. */
+    static boolean loadSwipeModel(byte[] data) {
+        return nLoadSwipeModel(data);
+    }
+
+    /**
+     * The words a swipe through {@code points} (x0, y0, t0, x1, y1, t1, ...; t in milliseconds)
+     * means, as {@link #complete}.
+     * Words of two tokens only once the swipe is {@code finished}.
+     */
+    static byte[] swipe(byte[] context, byte[] language, float[] points, boolean finished, int limit) {
+        return nSwipe(context, language, points, finished, limit);
     }
 
     private static native byte[] nLoad(byte[] path, int threads);
 
+    private static native boolean nLoadSwipeModel(byte[] data);
+
     private static native void nSetKeys(int[] letters, float[] centres, float keyWidth);
 
-    private static native byte[] nSwipe(byte[] context, byte[] language, float[] points, int limit);
+    private static native byte[] nSwipe(byte[] context, byte[] language, float[] points, boolean finished, int limit);
 
     private static native void nUnload();
 
